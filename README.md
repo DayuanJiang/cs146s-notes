@@ -20,7 +20,7 @@
 - `lectures/lectureNN/content/*.html`：各页的正文，改这里。
 - `lectures/lectureNN/img/pNN.jpg`：正文用到的配图，编号是课程 PDF 的页码。正文里写 `{{fig 13 |}}` 就会插入 `img/p13.jpg`。
 - `assets/`：全站共用的样式和脚本。
-- `build.py`：把上面这些生成到 `_site/`。
+- `build.py`：把上面这些生成到 `_site/`。左边的课程目录、右边的本页内容、顶部和底部的上一页下一页，都由它根据 `course.json` 和各讲的 `lecture.json` 自动生成，不用手写。
 - `src/`：课程的原始材料、核对记录 `facts.md`、写作和核对的要求，不进仓库。
 - `scripts/fetch_decks.sh`、`prep_decks.sh`、`pptx_notes.py`：下载配图文件，拆成图片和文字，提取备注。
 - `scripts/enlarge.py lectureNN 页码`：图上的字太小时，换成幻灯片里嵌的原图。现在用在第 11 讲第 12 页、第 16 讲第 9 页、第 18 讲第 17 页。
