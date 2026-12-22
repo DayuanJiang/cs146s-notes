@@ -12,7 +12,7 @@
 <section class="sec" id="context">
   <h2>上下文窗口里好用的部分</h2>
   {{fig 13 |}}
-  <p>上下文窗口里大约只有一半、最多四分之三的 token 好用，再往后就进了图上说的 dumb zone（变笨的区域），模型的表现开始变差。系统提示、AGENTS.md 或 CLAUDE.md、和任务有关的上下文，都要占用好用的这部分。这个比例更多是凭直觉，来自大家发现模型开始出错的时候。<a href="https://langwatch.ai/blog/context-tax-when-to-compact">一篇分析</a>的建议是，上下文到了 25 万到 45 万 token 之间就压缩（compaction，把对话换成一段摘要再继续）。</p>
+  <p>上下文窗口里大约只有一半、最多四分之三的 token 好用，再往后就进了图上说的 dumb zone（变笨的区域），模型的表现开始变差。系统提示词、AGENTS.md 或 CLAUDE.md、和任务有关的上下文，都要占用好用的这部分。这个比例更多是凭直觉，来自大家发现模型开始出错的时候。<a href="https://langwatch.ai/blog/context-tax-when-to-compact">一篇分析</a>的建议是，上下文到了 25 万到 45 万 token 之间就压缩（compaction，把对话换成一段摘要再继续）。</p>
   <aside class="supp">
     <p>图上的比例没有写出处。Dex Horthy 在<a href="https://ai.engineer/talks/rmvDxxNubIg-context-engineering-for-complex-codebases">讲 dumb zone 的演讲</a>里以 Claude Code 为例，说大约用到 40% 效果就可能开始变差，具体随模型和任务变化。讲解时说压缩的位置取决于模型，那篇分析的原文是按工作的种类分的，比如写代码是 30 万到 45 万 token，数据全部来自作者自己的使用记录。</p>
   </aside>

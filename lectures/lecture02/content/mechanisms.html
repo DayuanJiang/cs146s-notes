@@ -4,7 +4,7 @@
     <li>计划模式先写方案，用户批准之后才改代码。</li>
     <li>技能是写下来的一套做法，用到时才把全文放进上下文。</li>
     <li>子 agent 在全新的上下文里工作，只把最后的结果交回来。</li>
-    <li>hook 在固定的时机运行，压缩用摘要替换过长的历史。</li>
+    <li>钩子（hook）在固定的时机运行，压缩用摘要替换过长的历史。</li>
     <li>好的 harness 力求简单，并且节省上下文窗口。</li>
   </ul>
 </section>
@@ -31,9 +31,9 @@ configs or making commits), or otherwise make any changes to the system.</code><
 </section>
 
 <section class="sec" id="hooks">
-  <h2>hook</h2>
+  <h2>钩子</h2>
   {{fig 14 |}}
-  <p>hook 是插在 harness 运行过程中不同时机的提示词或代码，适合在某一步之前或之后做处理。</p>
+  <p>钩子是插在 harness 运行过程中不同时机的提示词或代码，适合在某一步之前或之后做处理。</p>
   <aside class="supp">
     <p><a href="https://code.claude.com/docs/en/hooks-guide">Claude Code 的文档</a>举了两个例子。<code>PostToolUse</code> 在工具成功执行后触发，可以在每次改完文件后自动整理格式；<code>PreToolUse</code> 在工具执行前触发，可以拦下对 <code>.env</code> 这类文件的修改。</p>
   </aside>

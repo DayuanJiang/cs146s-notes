@@ -15,7 +15,7 @@
   {{fig 5 |}}
   <p>拆的对象是 Claude Code 搭配 <a href="https://www.anthropic.com/news/claude-opus-5-5">Opus 5.5</a>，这个模型当时刚发布大约两天。在 Anthropic 公布的成绩里，图上的六项它有五项领先，只有测业务流程的 AutomationBench 略低于 GPT-6 Astra，是 40.0% 对 41.4%。</p>
   {{fig 6 |}}
-  <p>harness 的设计大概是编程 agent 里最难、也最重要的问题之一，很多原则放到销售、法律、客服的 agent 上也适用。图上列了常见的八个部分：系统提示词、自定义的配置文件（AGENTS.md 等）、工具列表、计划模式、子 agent、技能、hook、上下文压缩。</p>
+  <p>harness 的设计大概是编程 agent 里最难、也最重要的问题之一，很多原则放到销售、法律、客服的 agent 上也适用。图上列了常见的八个部分：系统提示词、自定义的配置文件（AGENTS.md 等）、工具列表、计划模式、子 agent、技能、钩子、上下文压缩。</p>
   {{fig 7 |}}
   <p>中间是核心的循环：上下文窗口里的全部内容交给模型，模型选下一步动作，harness 执行工具，结果再回到上下文窗口。左边是送进上下文窗口的内容：系统提示词、AGENTS.md、工具列表、按需加载的技能。右边是 harness 的机制：压缩用来缩短历史，计划模式限定只用只读的工具，子 agent 在隔离的上下文里工作。</p>
 </section>
@@ -42,7 +42,7 @@
 if a step was skipped, say that; when something is done and verified,
 state it plainly without hedging.</code></pre>
   <aside class="supp">
-    <p>讲解时说系统提示词在大约一个月前删掉了大约 8%。<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">Anthropic 2026 年 7 月的文章</a>写的是，针对 Opus 5 和 Fable 5 这类模型删掉了 80% 以上，编程评测的成绩没有可测出的下降。按行数算，从 250 行减到大约 50 行，也接近 80%。</p>
+    <p>文字记录里写着，系统提示词大约一个月前删掉了约 8%，这里很可能是把 80% 听错了。讲解时还说，以前有 200 到 250 行，现在大约 50 行，算下来少了 75% 到 80%。<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">Anthropic 2026 年 7 月的文章</a>也说，针对 Opus 5 和 Fable 5 这类模型删掉了 80% 以上，编程评测的成绩没有可测出的下降。</p>
   </aside>
 </section>
 

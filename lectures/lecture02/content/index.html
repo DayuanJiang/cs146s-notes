@@ -2,7 +2,7 @@
   <h2>先看结论</h2>
   <p class="lead-in">真实的编程 agent 里，第 1 讲的那个循环还在，外面多了一层 harness，也就是包在模型外面的整套程序和提示词。<mark>用户打的一句话只占请求的一小部分，其余的由 harness 放进去：工具的定义、系统提示词、项目的说明文件</mark>。</p>
   <ul class="takeaways">
-    <li>harness 常见的部分有八个：系统提示词、配置文件、工具列表、计划模式、子 agent、技能、hook（在固定时机运行的代码或提示词）、上下文压缩。</li>
+    <li>harness 常见的部分有八个：系统提示词、配置文件、工具列表、计划模式、子 agent、技能、钩子（hook，在固定时机运行的代码或提示词）、上下文压缩。</li>
     <li>工具的名字、说明和参数都是提示词的一部分，无关的内容越多，agent 越容易做不好。</li>
     <li>系统提示词由 harness 写好，CLAUDE.md 和 AGENTS.md 由用户自己写。</li>
     <li>计划模式、技能和压缩靠放进一段提示词来实现，子 agent 靠一次工具调用来启动。</li>
@@ -15,7 +15,7 @@
   <h2>按部分阅读</h2>
   <div class="modlist">
     <a href="harness.html"><span class="m">第一部分</span><span><b>每次请求里都带着什么</b><p>harness 的组成，怎样截下请求来看，工具列表、系统提示词和配置文件。</p></span></a>
-    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>用到时才启用的五种机制</b><p>计划模式、技能、子 agent、hook、上下文压缩，以及设计 harness 的三条原则。</p></span></a>
+    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>用到时才启用的五种机制</b><p>计划模式、技能、子 agent、钩子、上下文压缩，以及设计 harness 的三条原则。</p></span></a>
   </div>
 </section>
 

@@ -23,6 +23,7 @@
 - `build.py`：把上面这些生成到 `_site/`。
 - `src/`：课程的原始材料、核对记录 `facts.md`、写作和核对的要求，不进仓库。
 - `scripts/fetch_decks.sh`、`prep_decks.sh`、`pptx_notes.py`：下载配图文件，拆成图片和文字，提取备注。
+- `scripts/enlarge.py lectureNN 页码`：图上的字太小时，换成幻灯片里嵌的原图。现在用在第 11 讲第 12 页、第 16 讲第 9 页、第 18 讲第 17 页。
 - `scripts/check_site.py`：检查站内链接、锚点和图片。
 - `scripts/check_text.py lectureNN`：检查正文有没有违反写法规则。
 - `scripts/coverage.py lectureNN`：列出没放、重复和顺序不对的配图，超过四句的地方，以及汉字数。

@@ -41,7 +41,7 @@
 <section class="sec" id="context">
   <h2>这些内容在上下文里的顺序</h2>
   {{fig 13 |}}
-  <p>图上从上到下是上下文里依次放的内容：系统 prompt、Memory.md、环境信息、MCP 工具、技能、全局的 <code>AGENTS.md</code>、局部的 <code>AGENTS.md</code>。</p>
+  <p>图上从上到下是上下文里依次放的内容：系统提示词、Memory.md、环境信息、MCP 工具、技能、全局的 <code>AGENTS.md</code>、局部的 <code>AGENTS.md</code>。</p>
   <aside class="supp">
     <p>图上没有写明是哪个 agent，这个顺序和 <a href="https://code.claude.com/docs/en/context-window">Claude Code 文档</a>里的示例一致：Memory.md 是 Claude 自己记下的笔记，全局和局部的 <code>AGENTS.md</code> 对应用户主目录和项目里的 <code>CLAUDE.md</code>。MCP 工具在开始时只加载名字，技能只加载说明。文档的示例会话里，这七项一共约 7,850 个 token，实际的数量因项目而异。</p>
   </aside>

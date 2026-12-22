@@ -31,7 +31,7 @@
 <section class="sec" id="router">
   <h2>省钱的办法</h2>
   {{fig 16 |}}
-  <p>模型路由按任务的难度选模型，例如审文档用 Kimi 2.7，审查和安全有关的架构用 Opus 4.8，可以省 20% 到 50%。工程师对模型的信任建立在他们熟悉的那个模型上，悄悄换掉很危险，他们不会注意到质量下降。AI 产品上线后的 token 花费可能远远超过开发人员的花费，要靠严格的评测、多模型路由和训练自己的模型来管，为每个任务选对模型可以成为产品的竞争优势。</p>
+  <p>模型路由按任务的难度选模型，例如审文档用 Kimi 2.7，评审和安全有关的架构用 Opus 4.8，可以省 20% 到 50%。工程师对模型的信任建立在他们熟悉的那个模型上，悄悄换掉很危险，他们不会注意到质量下降。AI 产品上线后的 token 花费可能远远超过开发人员的花费，要靠严格的评测、多模型路由和训练自己的模型来管，为每个任务选对模型可以成为产品的竞争优势。</p>
   <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week6">第 6 周作业</a>列了九类可以调的地方：模型、路由、推理强度、上下文、任务拆分、工具、验证、缓存、停止条件，例如中等模型诊断、小模型改代码，检查不通过时才升级。</p>
   <aside class="supp">
     <p>20% 到 50% 是卖路由产品的公司自己报的：<a href="https://factory.ai/news/factory-router">Factory</a> 报 20% 到 25%，<a href="https://ramp.com/router">Ramp</a> 报 30%，<a href="https://cursor.com/blog/router">Cursor</a> 报三家早期客户省了 30% 到 50%。其中 Factory 和 Cursor 是和所有请求都用 Opus 的花费比。</p>
@@ -47,7 +47,7 @@
   <h2>衡量工程团队的四类指标</h2>
   {{fig 18 |}}
   <p>使用范围（Adoption）看活跃用户和覆盖了哪些岗位，Cloudflare 用十一个月做到研发部门 93%、全公司 60%。产出数量（Throughput）看合并的 PR 和上线的功能，Cloudflare 每周的合并请求从约 5,600 个升到 8,700 多个。</p>
-  <p>单位成本（Unit economics）看每个 PR 花多少钱，不看总花费，还看等待审查的时间有没有大幅缩短，Cloudflare 的一次 AI 审查中位数是 0.98 美元、3 分 39 秒。结果质量（Outcome quality）看线上事故是否保持平稳，还有客户的反馈。</p>
+  <p>单位成本（Unit economics）看每个 PR 花多少钱，不看总花费，还看等待评审的时间有没有大幅缩短，Cloudflare 的一次 AI 评审中位数是 0.98 美元、3 分 39 秒。结果质量（Outcome quality）看线上事故是否保持平稳，还有客户的反馈。</p>
   <aside class="supp">
     <p>课程的备注还有两组数字，没有查到公开的出处。备注说 Amplitude 合并 PR 的速度从 1 月以来到了 4.5 到 5 倍，<a href="https://amplitude.com/3x">Amplitude 自己的文章</a>写的是六个月 3 倍。备注说 Uber 的用户里工程师占 65%、非工程师占 35%，它引用的 <a href="https://www.uber.com/us/en/blog/efficient-software-factory/">Uber 文章</a>里没有这个比例。</p>
   </aside>
