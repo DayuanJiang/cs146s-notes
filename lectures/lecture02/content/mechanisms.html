@@ -1,0 +1,55 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>计划模式先写方案，用户批准之后才改代码。</li>
+    <li>技能是写下来的一套做法，用到时才把全文放进上下文。</li>
+    <li>子 agent 在全新的上下文里工作，只把最后的结果交回来。</li>
+    <li>hook 在固定的时机运行，压缩用摘要替换过长的历史。</li>
+    <li>好的 harness 力求简单，并且节省上下文窗口。</li>
+  </ul>
+</section>
+
+<section class="sec" id="plan">
+  <h2>计划模式</h2>
+  {{fig 11 |}}
+  <p>计划模式让 agent 先为一次改动写出方案，适合比较大的任务。Claude Code 有一个进入计划模式的工具 <code>EnterPlanMode</code>，进入之后，harness 放进<a href="https://drive.google.com/file/d/1ben7eiAjEre_6lNl_QrIVyJZF9X3hPKZ/view">一段提示词</a>，规定除了计划文件以外什么都不许改。工作分五个阶段：了解需求、设计、复查、写出最终计划、调用 <code>ExitPlanMode</code> 请用户批准。中间随时可以向用户提问，把需求问清楚。</p>
+  <pre class="code"><code>you MUST NOT make any edits (with the exception of the plan file
+mentioned below), run any non-readonly tools (including changing
+configs or making commits), or otherwise make any changes to the system.</code></pre>
+</section>
+
+<section class="sec" id="skills">
+  <h2>技能</h2>
+  {{fig 12 |}}
+  <p>技能（skill）是写给 agent 的一套做法，用提示词把多次工具调用和本地脚本串起来，写在 SKILL.md 文件里。用户可以点名调用，agent 也可以按情况自己调用，比如任务做完后自动用代码评审的技能。一开始上下文里只有一小段描述，用到时 harness 才把全文放进来，这叫逐步展开（progressive disclosure）。MCP 工具像一次 API 调用，技能则是由多步组成的流程。</p>
+</section>
+
+<section class="sec" id="subagents">
+  <h2>子 agent</h2>
+  {{fig 13 |}}
+  <p>主 agent 通过一次工具调用启动子 agent，子 agent 做完后把最后的结果交回来。它有自己的系统提示词和全新的上下文，不继承主 agent 的对话，探索的过程也不占主 agent 的上下文。多个子 agent 可以并行，代价是 token 花得更多。演示里派了一个子 agent 去查待办工具的性能，<a href="https://drive.google.com/file/d/17HypCtg5px_B_RwoqOWJ27OhoQGQKZdK/view">任务说明</a>里写着不许改仓库里的文件，主要的代码文件各做什么，要查哪五个方面，报告用什么格式。</p>
+</section>
+
+<section class="sec" id="hooks">
+  <h2>hook</h2>
+  {{fig 14 |}}
+  <p>hook 是插在 harness 运行过程中不同时机的提示词或代码，适合在某一步之前或之后做处理。</p>
+  <aside class="supp">
+    <p><a href="https://code.claude.com/docs/en/hooks-guide">Claude Code 的文档</a>举了两个例子。<code>PostToolUse</code> 在工具成功执行后触发，可以在每次改完文件后自动整理格式；<code>PreToolUse</code> 在工具执行前触发，可以拦下对 <code>.env</code> 这类文件的修改。</p>
+  </aside>
+</section>
+
+<section class="sec" id="compaction">
+  <h2>上下文压缩</h2>
+  {{fig 15 |}}
+  <p>压缩（compaction）把到目前为止的对话写成一份摘要，用它替换原来的历史，比如把 50 万 token 变成 15 万。它在上下文快满时自动触发，用户也可以手动触发。<a href="https://drive.google.com/file/d/1RU5Gi9olltNQV-qs2_MEwzmYfRiY2_FC/view">压缩用的提示词</a>要求摘要写九项内容，包括列出用户的全部消息、原样保留安全方面的要求、写明正在做的工作和下一步。压缩可能会丢信息，所以可以考虑改成适合自己的版本。</p>
+</section>
+
+<section class="sec" id="rules">
+  <h2>好的 harness 有什么原则</h2>
+  {{fig 16 |}}
+  <p>第一条是简单：工具要少而强，SQL 和 bash 就是例子；早期 GitHub 的 MCP 服务器大约有 110 个工具，占掉很多上下文。第二条是留意上下文窗口：工具太多会让模型进入 dumb zone，这是一个非正式的说法，指模型开始变差的那一段。第三条是提示词的内容和长度会一直变，要做到容易修改，眼下的趋势是变短。该把功夫花在模型上还是 harness 上，看法一直在来回变，现在更倾向于让模型多做、让 harness 尽量简单。</p>
+  <aside class="supp">
+    <p>GitHub 在 2025 年 10 月公布的数字是 <a href="https://github.com/github/github-mcp-server/discussions/1182">101 个工具，占 6.46 万 token</a>，同时改成默认只开最常用的五组。讲解时说 Claude Code 现在的内置工具比以前的版本少，<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">Anthropic 的文章</a>说现在的工具多了很多，其中一部分延迟加载。</p>
+  </aside>
+</section>

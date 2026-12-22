@@ -1,0 +1,42 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>改进代码库的目标，是让人和 agent 都能看明白里面在发生什么。</li>
+    <li>缺测试、缺文档、构建不可靠、看不到程序的运行情况、安装复杂、缺安全检查，这六个问题会挡住 agent。</li>
+    <li>就绪清单有五条：足够的测试覆盖，每次结果都一样的构建系统，一致的设计模式，能验证结果的检查，给 agent 的说明。</li>
+    <li>可以用一份自动生成的报告给代码库打分，再决定先改什么。</li>
+  </ul>
+</section>
+
+<section class="sec" id="context">
+  <h2>agent 的上下文里有什么</h2>
+  {{fig 3 |}}
+  <p>图上把 agent 的上下文画成七层，从上到下是系统提示、Memory.md、环境信息、MCP 工具、技能、全局的 AGENTS.md 和本地的 AGENTS.md。</p>
+</section>
+
+<section class="sec" id="why">
+  <h2>为什么要先准备代码库</h2>
+  {{fig 5 |}}
+  <p>大多数代码库还没有为 agent 做好准备。LLM 弄不清情况，很大一部分原因是它要在一个杂乱或者不完整的开发环境里把任务做完。改进代码库和环境的目标，是让人和 agent 都能看明白里面在发生什么。</p>
+  {{fig 6 |}}
+  <p>图上的八个问题，人都有办法绕过去。测试覆盖不够，就手动测；文档过时、安装配置复杂，就去问同事；没有 linter（自动检查代码写法的工具），就自己看有没有漏分号；构建时好时坏，就重试。可观测性（observability，从程序输出的数据看出它内部在做什么）很差或者没有，就翻日志；没有安全扫描，就先不管；写法不统一，就靠团队里没有写下来的惯例。</p>
+  {{fig 7 |}}
+  <p>图上的六个问题会挡住 agent。没有测试，它无法验证结果对不对；没有文档和规范，它无法保证写法一致；构建不可靠，它无法验证改动；没有可观测性，它无法调试；安装配置复杂，环境就无法重现；没有安全检查，它会引入漏洞。代码库的「乱」可以是很小的事，比如访问数据库有几种不同的写法，变量命名不统一，好几个函数做同一件事。</p>
+</section>
+
+<section class="sec" id="checklist">
+  <h2>就绪清单</h2>
+  {{fig 8 |}}
+  <p>一个准备好的环境有五样东西：足够的测试覆盖；封闭的构建系统（hermetic build，同样的源代码在哪台机器上都构建出同样的结果）；写清楚、前后一致的设计模式，README 不能过时；能验证结果的检查；专门给 agent 的说明，比如 <a href="https://agents.md">AGENTS.md</a>。</p>
+  {{fig 9 |}}
+  <p>环境准备好以后，可以交给 agent 的工作有五类：迁移这样的大任务，团队里多个人各自用多个 agent，自动的代码评审，结果可以验证的长时间任务，在已有的老代码库（brownfield codebase）里的工作。</p>
+</section>
+
+<section class="sec" id="score">
+  <h2>给就绪程度打分</h2>
+  <p>Factory 公司的 <a href="https://factory.ai/news/agent-readiness">Agent Readiness</a> 是一套给代码库打分的标准。在代码库的根目录打开它的命令行工具 Droid，运行 <code>/readiness-report</code>，它会自动检查 60 多项标准，分成八个方面：风格和检查（Style &amp; Validation）、构建系统（Build System）、测试（Testing）、文档（Documentation）、开发环境（Dev Environment）、代码质量（Code Quality）、可观测性（Observability）、安全和治理（Security &amp; Governance）。</p>
+  <p>报告给出五个成熟度等级里的一级，列出每项标准有没有通过，再给出改进建议。<a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week5">第 5 周的作业</a>要求从报告里记下四样东西：等级和挡住下一级的标准，每个方面的得分，按方面归类的没通过的标准，报告排在最前面的建议。</p>
+  <aside class="supp">
+    <p>按 Factory <a href="https://docs.factory.com/web/agent-readiness/overview">现在的文档</a>，五个等级依次是 Functional、Documented、Standardized、Optimized、Autonomous，通过前一级 80% 的标准才能升到下一级。作业说明里写的是八个方面，这份文档已经改成九个：去掉了代码质量，加上了任务发现（Task Discovery）和产品与实验（Product &amp; Experimentation）。</p>
+  </aside>
+</section>

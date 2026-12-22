@@ -1,0 +1,40 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>工作的单位是工作区：一段对话、一个沙箱，加上它自己的工具和记忆。</li>
+    <li>状态和计算分开放：对话和计划长期保存，沙箱坏了就换。</li>
+    <li>agent 以用户的名义做事，访问令牌存在单独的网关里，从不进沙箱。</li>
+    <li>沙箱发出的每个请求都经过出口代理，每次模型调用都经过同一个入口。</li>
+    <li>没有人盯着，所以计划、分派和检查都由软件来做。</li>
+  </ul>
+</section>
+
+<section class="sec" id="overview">
+  <h2>整张图：三个入口，一个控制平面</h2>
+  {{fig 10 |}}
+  <p>这是 Cloudflare OS（Cloudflare 内部的 AI 工作平台）第一版的后台 agent 架构，4 月试点，2026 年 5 月全公司使用。工作的单位是工作区（workspace）：一段对话、一个沙箱，加上它自己的工具和记忆。左边是三个入口：浏览器、命令行和聊天线程；中间的虚线框是控制平面（control plane，接收请求、安排工作的部分），里面有路由（Routing）、工作区 agent（Workspace Agent）和用户对象（User Object）三块。虚线框右边的沙箱负责动手干活，用完可以丢掉。</p>
+</section>
+
+<section class="sec" id="trigger">
+  <h2>触发和状态</h2>
+  {{fig 11 |}}
+  <p>第一项工作是触发：什么都可以让 agent 开工。浏览器、命令行、聊天、webhook（别的系统在有事发生时发来的 HTTP 通知）和内置的定时器，在系统看来都只是事件。定时用的是 <a href="https://developers.cloudflare.com/agents/">Agents SDK</a>（Cloudflare 用来写 agent 的开发库）里的 <code>schedule()</code>。</p>
+  {{fig 12 |}}
+  <p>第二项是状态：图上紫色的工作区 agent 就是「大脑」，它的状态长期保存。每个工作区有一个 Durable Object，带着自己的 SQLite 数据库，代码里用 <code>this.sql</code> 读写。没事的时候它就休眠，几乎不花钱。</p>
+</section>
+
+<section class="sec" id="compute">
+  <h2>计算和身份</h2>
+  {{fig 13 |}}
+  <p>第三项是计算：图上把动手干活的部分叫作「手」，它可以丢弃。<a href="https://opencode.ai">OpenCode</a>（一个开源的编程 agent）和项目的开发服务器在容器里运行，沙箱管理程序（sandbox supervisor）负责恢复和备份这个容器。</p>
+  {{fig 14 |}}
+  <p>第四项是身份：agent 以用户的名义做事，但拿不到用户的密钥。用户对象保存授权和配置。访问令牌由 OAuth 网关保管，从不放进沙箱（OAuth 是一种授权标准，用户不用交出密码，就能让程序代表自己访问某个服务）。</p>
+</section>
+
+<section class="sec" id="network">
+  <h2>网络和监督</h2>
+  {{fig 15 |}}
+  <p>第五项是网络：从沙箱出去的每个字节都要经过中间一层。这一层是出口代理（egress proxy），它给请求加上凭证，并记录每一个请求。不认识的主机，永远拿不到凭证。</p>
+  {{fig 16 |}}
+  <p>第六项是监督：没有人看着，就把监督做成软件。agent 自己制定计划、分派任务、检查结果，每次模型调用都经过 <a href="https://developers.cloudflare.com/ai-gateway/">AI Gateway</a>（所有模型调用共用的入口，可以记录和限制用量）。这张图给每个部件上了颜色，右下角的图例说明哪种颜色对应六项工作里的哪一项。</p>
+</section>

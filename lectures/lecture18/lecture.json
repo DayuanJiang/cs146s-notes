@@ -1,0 +1,26 @@
+{
+  "brand": "第 18 讲 · AI 原生团队",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 18 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["infra", "一 基础设施和安全"],
+    ["spend", "二 花费和指标"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 18 讲 · AI 原生团队",
+      "title": "全公司都用 AI 编程时，<br>怎么管",
+      "lede": "公司要搭哪些基础设施、防哪些安全问题，怎样管 token 花费，又用哪些指标看出花的钱换来了产出。"
+    },
+    "infra": {
+      "eyebrow": "第一部分",
+      "title": "三个基础设施部件，<br>和编程 agent 的安全问题",
+      "lede": "模型、工具和内部知识各由什么来统一管理，供应链和 agent 自己会带来哪些威胁，怎么防。"
+    },
+    "spend": {
+      "eyebrow": "第二部分",
+      "title": "token 花费怎么管，<br>产出怎么量",
+      "lede": "公司怎样在鼓励使用的同时控制花费，换模型和换工具能省多少，该看哪些指标。"
+    }
+  }
+}

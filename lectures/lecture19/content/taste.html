@@ -1,0 +1,51 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>品味体现在长远的架构决定上，尤其是那些做了就很难退回的决定。</li>
+    <li>agent 写的软件在这方面似乎还不太好，需要人在合适的时候来引导，人也同样不完美。</li>
+    <li>看任务有没有做成的两个基准测试，最高分是 99% 以上和约 75%。</li>
+    <li>另外两个还看维护者愿不愿意合并、代码会不会越改越乱，最高分是 50% 和 16.3%。</li>
+    <li>要让 agent 有品味，缺的是更好的评测和训练数据。</li>
+  </ul>
+</section>
+
+<section class="sec" id="recap">
+  <h2>回顾全课程</h2>
+  {{fig 4 |}}
+  <p>软件工程正在经历过去 60 年里最大的变化，这里要回答的问题是：人在其中处在什么位置。</p>
+  {{fig 5 |}}
+  <p>全课程分四块：</p>
+  <ul>
+    <li>编程 agent 的内部结构：<a href="../lecture01/index.html">怎样做一个编程 agent</a>、<a href="../lecture02/index.html">现代 agent 的 harness</a>（包在模型外面、负责拼上下文和调用工具的程序）、<a href="../lecture04/index.html">MCP 基础</a>。</li>
+    <li>现代的十倍开发者：<a href="../lecture03/index.html">进阶的上下文工程</a>（RePPIT 等方法）、<a href="../lecture05/index.html">技能的进阶用法</a>、<a href="../lecture07/index.html">定制自己的 agent</a>、安全开发。</li>
+    <li>AI 原生团队：<a href="../lecture09/index.html">适合 agent 工作的代码库</a>、<a href="../lecture11/index.html">agent 代码审查</a>、<a href="../lecture14/patterns.html">多 agent 管理</a>。</li>
+    <li>AI 原生组织：<a href="../lecture14/platform.html">后台 agent 平台</a>、<a href="../lecture16/index.html">软件工厂</a>、<a href="../lecture18/index.html">公司的基础设施和大规模的高效使用</a>。</li>
+  </ul>
+</section>
+
+<section class="sec" id="what">
+  <h2>什么是软件的品味</h2>
+  {{fig 6 |}}
+  <p>品味（taste）是做出好的架构决定的能力，这些决定让软件长期可靠、能扩展、好维护。它要回答的问题有：现在用什么数据库、以后用什么，要不要迁移数据库或者改表结构，哪些核心组件以后还会用到、值得重构，哪些决定是单向门（one-way door，做了就很难退回的决定）。会写入状态、会销毁数据、有别人依赖的，就是单向门，例如 ID 的格式、数据的表示方式、公开的 API 和 webhook 的格式。</p>
+  {{fig 7 |}}
+  <p>agent 写的软件在这方面似乎还不太好，所以需要人在合适的时候来引导。人在这方面同样不完美。</p>
+  {{fig 8 |}}
+  <p>练品味有四个办法。第一个是大量地动手做东西，第二个是 LLM 给出建议时往深处问：它给出一个架构，就问它为什么，这样短期慢一些，长期更快。第三个是研究好的架构，读 Ramp、Cognition、Cloudflare 这些公司的技术博客，<a href="https://github.com/binhnguyennus/awesome-scalability">awesome-scalability</a> 这样的仓库收集了很多这类文章。第四个是找一个更有经验的导师，请对方审查规格说明和代码。</p>
+</section>
+
+<section class="sec" id="bench">
+  <h2>品味是一个数据问题</h2>
+  {{fig 9 |}}
+  <p>图上的两个基准测试（benchmark，一组题目加一个打分的办法）看任务有没有做成。<a href="https://arxiv.org/abs/2509.16941">SWE-Bench Pro</a> 有约 1,800 道题，来自 41 个代码库，给 agent 一个代码库和一个 issue，让隐藏的测试通过，最高分在 99% 以上。<a href="https://www.tbench.ai/">Terminal-Bench 4.1</a> 有 66 道题，包括软件和其他领域，它持续更新，模型都已经能做对的题会被去掉，最高分约 75%。</p>
+  <aside class="supp">
+    <p>SWE-Bench Pro 的几个数字来自两个版本：约 1,800 道题、41 个代码库是最初版本的总数，99% 以上和<a href="https://labs.scale.com/blog/swe-bench-pro-v2">新版 V2</a> 公开部分的成绩对得上，那里有 642 道题，来自 11 个代码库，Claude Opus 5 做对 638 道。同一个模型在 V2 不公开的 272 道题上只做对约 82%，发布方认为公开题的高分可能有一部分靠模型记住了答案。</p>
+    <p>Terminal-Bench 4.1 官方排行榜的最高分是 71.2%（2026 年 12 月 22 日查），比图上的约 75% 低。</p>
+  </aside>
+  {{fig 10 |}}
+  <p>另外两个基准测试除了对错，还看代码好不好。<a href="https://cognition.com/blog/frontier-code-2.0">FrontierCode 2.0</a> 有 132 道不公开的长任务，由 20 位开源项目的维护者编写，问的是维护者愿不愿意合并这个 PR，最高分 50%。<a href="https://scbench.ai/">SlopCodeBench</a> 有 36 道题、196 个检查点，让 agent 一次次扩展自己写的代码，除了看对不对，还看代码有没有变得复杂（erosion）和冗余（verbosity），最高分 16.3%。</p>
+  <aside class="supp">
+    <p>16.3% 只算对错，复杂和冗余另外打分。它用的是<a href="https://snorkel.ai/leaderboard/slopcode-bench/">最严的算法</a>：一个检查点的全部测试都通过才算过，包括检查旧功能有没有被弄坏的测试；同一次运行里，只看核心功能的通过率是 69.4%。FrontierCode 2.0 的<a href="https://cognition.com/frontiercode">排行榜</a>后来有了更高的分数，2026 年 12 月 22 日查到的最高分是 57.6%。</p>
+  </aside>
+  {{fig 11 |}}
+  <p>agent 能不能有品味，不属于根本的能力问题。缺的是能衡量进步的评测，和能推动进步的训练数据。数据可能来自两个地方：一个是正火热的专家数据市场，另一个是买下破产公司的私有代码库，从中学到架构决定随着时间带来的好结果和坏结果。</p>
+</section>

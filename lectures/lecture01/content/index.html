@@ -1,0 +1,31 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">编程 agent 的核心是一个循环：<mark>程序把对话发给模型，模型需要工具时提出请求，程序执行工具，再把结果加进对话</mark>。这个循环用不到 200 行 Python 就能写出来，写成的 agent 能读文件、列目录、改文件。</p>
+  <ul class="takeaways">
+    <li>模型只输出文字，读文件和改文件都由模型外面的程序执行。</li>
+    <li>系统提示词里写着每个工具的名字、说明和参数，模型据此决定什么时候用哪一个。</li>
+    <li>程序每次调用模型，都把从头到尾的整段对话发过去。</li>
+    <li>行业对开发者的要求提高了，值得练的是系统层面的思考、对业务和产品的理解，以及沟通。</li>
+    <li>模型的表现取决于使用它的人：上下文好，代码才好。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容、课程的备注和课程公开的代码。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="agent.html"><span class="m">全讲内容</span><span><b>从零写一个编程 agent</b><p>行业的变化，这门课的三条要点，编程 agent 的循环，以及实现这个循环的代码。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://docs.google.com/presentation/d/1uztIhjHAG6O_9QOD1N_3wdhwhABml1fANXEN2dGwdbg/edit">课程原图</a></li>
+    <li><a href="https://drive.google.com/file/d/1DxKa_autBOu9s8DvItodgUAwH_pBg7aR/view">课程公开的完整代码 coding_agent_from_scratch.py</a></li>
+    <li><a href="https://youtube.com/watch?v=s7ZzkdvCMDY">阅读材料：Building a Coding Agent</a></li>
+    <li><a href="https://arxiv.org/abs/2604.14228">阅读材料：Dive into Claude Code</a></li>
+    <li><a href="https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/">Fortune：Anthropic 和 OpenAI 的工程师说代码全部由 AI 写</a></li>
+    <li><a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">OpenAI：模型评测期间的安全事件</a></li>
+  </ul>
+</section>

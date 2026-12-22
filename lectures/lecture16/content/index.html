@@ -1,0 +1,38 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">软件工厂是一套系统：一批云端的后台 agent 接任务、做完、交回 PR，每一份产出都按同一个标准检查，漏掉的缺陷用来改进系统。<mark>人的工作从动手执行转向定意图、做判断和改进这套系统。</mark></p>
+  <ul class="takeaways">
+    <li>一个任务依次经过分诊（弄清问题并决定怎么处理）、写规格、实现、评审、验证、上线和监控，监控发现的问题再回到分诊。</li>
+    <li>人守三道关：看规格，按风险看代码，看产品。上线的东西始终由人负责。</li>
+    <li>工厂靠打分和测量来改进：AI 裁判给运行打分，用自己过去的 PR 比较不同的模型和配置。</li>
+    <li>衡量工厂看每个 PR 的成本、从开始到交付的时间、人介入的次数和经过工厂的 PR 占多大比例，不看代码行数和 token 数。</li>
+    <li>从杂活和测试做得好的仓库开始，跑通一个简单的产品，再用到复杂的仓库。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="factory.html"><span class="m">第一部分</span><span><b>软件工厂长什么样</b><p>软件工厂的定义和前提，它的整体结构，一个任务从进来到上线的完整流程。</p></span></a>
+    <a href="running.html"><span class="m">第二部分</span><span><b>怎样运行、衡量和改进工厂</b><p>工厂里的任务和人的职责，打分、基准测试和指标，两种搭法，分三步采用。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://docs.google.com/presentation/d/1hxlLspHQ2WOs2tZmCN3gdDi7dfbbRorxzPr65HyyE6Y/edit?usp=sharing">课程原图</a></li>
+    <li>阅读材料：<a href="https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr">From Issue to Pull Request: A Warp Factory Example</a></li>
+    <li>阅读材料：<a href="https://software-factory.dev/">The Software Factory</a></li>
+    <li>阅读材料：<a href="https://openinspect.dev/">OpenInspect</a></li>
+    <li>阅读材料：<a href="https://warp.dev/factories/benchmarks/warpbench">WarpBench: Evaluating Coding Agents</a></li>
+    <li>配图出处：<a href="https://x.com/zachlloydtweets/status/2099941244063432720">Zach Lloyd, Adopting the software factory model: crawl, walk, run</a></li>
+    <li>配图出处：<a href="https://x.com/zachlloydtweets/status/2069789929073262945">Zach Lloyd, We are now factory engineers, not product engineers</a></li>
+    <li>配图出处：<a href="https://www.warp.dev/blog/rolling-out-software-factories">Warp, Tactics for rolling out software factories</a></li>
+    <li>配图出处：<a href="https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3">Spotify, Honk 系列第 3 篇</a></li>
+    <li>配图出处：<a href="https://www.youtube.com/watch?v=rnDm57Py54A">Eric Zakariasson, Building your own software factory</a></li>
+    <li>配图出处：<a href="https://www.youtube.com/watch?v=nKjPBAw_N_0">Zach Lloyd, How to Build a Software Factory That Improves Itself</a></li>
+    <li>配图出处：<a href="https://www.youtube.com/watch?v=tUPPVhBBcoM">Zach Lloyd, Software Engineering Is Becoming Factory Engineering</a></li>
+  </ul>
+</section>

@@ -1,0 +1,26 @@
+{
+  "brand": "第 2 讲 · 拆开一个真实的编程 agent",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 2 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["harness", "一 每次请求带什么"],
+    ["mechanisms", "二 用到时才启用"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 2 讲 · 拆开一个真实的编程 agent",
+      "title": "拆开 Claude Code：<br>循环外面还有什么",
+      "lede": "真实的编程 agent 比 200 行代码多了什么？这一讲截下 Claude Code 发给模型的请求，逐块看里面的工具、系统提示词和其他内容。"
+    },
+    "harness": {
+      "eyebrow": "第一部分",
+      "title": "每次请求里<br>都带着什么",
+      "lede": "用户只打了一句话，模型实际收到了什么？这一部分看工具列表、系统提示词和配置文件。"
+    },
+    "mechanisms": {
+      "eyebrow": "第二部分",
+      "title": "用到时才启用的<br>五种机制",
+      "lede": "计划模式、技能、子 agent、hook 和上下文压缩各做什么，好的设计要守住哪几条原则。"
+    }
+  }
+}

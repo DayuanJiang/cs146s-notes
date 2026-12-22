@@ -1,0 +1,47 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>后台 agent 的效率提升来自并行：在异步的环境里同时启动很多个任务。</li>
+    <li>开发环境搬到云端以后，环境可以复现、可以控制，测试在专门的机器上跑。</li>
+    <li>后台 agent 平台接到任务后启动一个接近生产环境的开发环境，走完整个流程，交回一个 PR。</li>
+    <li>沙箱（跟其他环境隔开的运行环境）有现成的服务可以用。</li>
+    <li>持续运行的环境、能长期保存的上下文和工具加在一起，Slack 机器人就能做超出一轮对话的工作。</li>
+  </ul>
+</section>
+
+<section class="sec" id="why">
+  <h2>为什么要后台 agent</h2>
+  {{fig 4 |}}
+  <p>编程 agent 的能力分三步增长：2021 年的 Tab 补全，效率提高约 15%；2024 年的同步完成单个任务，提高约 25% 到 35%；2026 年起在后台完成多个任务，提高到两倍以上。最后一步的提升来自并行：在异步的环境里同时启动很多个任务。让 agent 评审代码，已经是这种做法的一个例子。图上没有写这几个数字的出处。</p>
+  {{fig 5 |}}
+  <p>开发不再依赖自己的电脑（localhost 指本机），好处有四个。不用再收拾装依赖的麻烦，也就没有「本机能跑，换台机器就不行」的问题；一切都可以复现、可以控制；测试在专门的机器上跑；任务可以「无限」并行。</p>
+</section>
+
+<section class="sec" id="build">
+  <h2>自己搭一个后台 agent 平台</h2>
+  {{fig 6 |}}
+  <p>后台 agent 平台接到一个任务，启动一个接近生产环境的开发环境，从头到尾走完整个流程，交回一个 PR。许多公司都在这样做，图上写的规模是每周完全自主地交付一千多个 PR。平台有三个组成部分：用完就丢、可以复现的开发环境；对完整的代码库、服务、构建系统、文档、代码搜索、日志、指标的访问权限，常常还有来自生产环境的只读数据；构建、代码检查、跑测试和推送改动，这些由平台顺带做完。大量 agent 能够并行，关键就在这样的平台。</p>
+  <aside class="supp">
+    <p>图上写的是完全自主，没有写是哪家公司。这次课的阅读材料里，<a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe</a> 说自己每周合并一千多个完全由 agent 写出的 PR，里面没有人写的代码，但都经过人评审。从 Slack 里的一条消息到一个通过 CI、等人评审的 PR，中间通常没有人参与。</p>
+  </aside>
+  {{fig 7 |}}
+  <p>这是一个现成的例子，LangChain 的开源项目 <a href="https://github.com/langchain-ai/open-swe">Open SWE</a>：任务从左边的六种入口进来，变成一个 PR，先由 reviewer 评审，再到 Slack 里请人评审。中间是三种运行：agent 写代码、测试、开 PR；reviewer 只读代码，给出评审；review-scout 给人准备一份看懂这个 PR 的导览。右边是沙箱，每个会话一台 Linux，闲置 2 小时停下，7 天后删除，写代码的沙箱不会被悄悄换掉；从命令行和桌面程序进来的任务不用沙箱。下面两行是给 agent 的上下文和限制，比如修改工作流文件要先经过批准。</p>
+  <aside class="supp">
+    <p>这个项目现在改名叫 Robin，代码里还留着 open-swe 这个旧名字。图上写沙箱 7 天后删除，现在的<a href="https://github.com/langchain-ai/open-swe/blob/main/docs/CUSTOMIZATION.md">文档</a>写的默认设置是一直保留，删除会话时才一起删掉。图右下角的 <code>/baby-sit</code> 让它盯着一个 PR 的 CI：失败时诊断原因，有证据说明某项检查时好时坏，才重跑它。</p>
+  </aside>
+</section>
+
+<section class="sec" id="sandbox">
+  <h2>沙箱用现成的服务</h2>
+  {{fig 8 |}}
+  <p>提供沙箱的服务有 <a href="https://coder.com/">Coder</a>、<a href="https://vercel.com/sandbox">Vercel 的沙箱</a>、<a href="https://www.daytona.io/">Daytona</a>、<a href="https://e2b.dev/">E2B</a> 和 <a href="https://modal.com/">Modal</a> 等。Coder 可以用作搭平台的底层，<a href="https://github.com/gitpod-io/gitpod">Gitpod</a> 过去也是一个选择。</p>
+  <aside class="supp">
+    <p>它们都给 agent 一个隔开的环境来跑代码，区别在环境由谁来管。Coder 要装在自己的服务器或云账户里。另外四家提供托管的云上沙箱，写几行代码就能创建，其中 Daytona 和 E2B 也可以放进客户自己的云。</p>
+  </aside>
+</section>
+
+<section class="sec" id="slackbot">
+  <h2>一个 Slack 机器人的结构</h2>
+  {{fig 9 |}}
+  <p>持续运行的环境、能长期保存的上下文，再加上工具，机器人就能做超出一轮对话的工作。图上的机器人叫 HAL，用 <a href="https://openclaw.ai/">OpenClaw</a>（一个开源的 AI agent）跑在 AWS 的服务器上，模型是 Amazon Bedrock 上的 Claude，会话、文件和记忆都存下来。有人在 Slack 里提到它、发私信或在消息串里回复，就启动一轮 agent 循环：推理、用工具、看结果，再重复；它通过 MCP 和命令行使用 GitHub、Linear（任务管理工具）等系统，查生产环境的数据时只能读，最后把答复、报告或分支链接发回 Slack。界限有三条：凭证只给有限的权限；写代码用互相隔开的 worktree（同一个仓库的另一份工作目录），每个消息串一份；代码改动由人评审。</p>
+</section>

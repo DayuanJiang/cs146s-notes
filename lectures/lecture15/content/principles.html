@@ -1,0 +1,72 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>空闲时的花费决定了能同时维持多少个 agent，所以等待要免费。</li>
+    <li>工作从哪里来，结果就回到哪里；每次醒来，先核对外面的实际情况。</li>
+    <li>密钥不进沙箱，安全检查放在模型外面，设计时就假定模型会被骗。</li>
+    <li>只有需要决定和出了故障时才打断人。</li>
+    <li>重复的工作写成代码，模型只处理变化的部分。</li>
+  </ul>
+</section>
+
+<section class="sec" id="seven">
+  <h2>七条原则</h2>
+  {{fig 17 |}}
+  <p>架构图背后有七条经受住考验的原则，下面一条一条讲。</p>
+  <ol>
+    <li>等待要免费（Make waiting free）</li>
+    <li>工作从哪里来，就回复到哪里（Reply where the work came from）</li>
+    <li>每次醒来都核对实际情况（Check the world on every wake）</li>
+    <li>密钥不进沙箱（Keep keys out of the sandbox）</li>
+    <li>安全检查放在模型外面（Enforce security outside the model）</li>
+    <li>只为决定和故障打断人（Interrupt only for decisions and failures）</li>
+    <li>重复的工作写成代码（Turn repeat work into code）</li>
+  </ol>
+</section>
+
+<section class="sec" id="run">
+  <h2>原则一到三：等待、回复、核对</h2>
+  {{fig 18 |}}
+  <p>原则一：等待要免费。「大脑」用 Durable Objects 搭成，存着对话、计划和事件，等待时几乎不花钱；「手」用容器搭成，装着仓库、工具和开发服务器，运行时要花钱。空闲时的花费，决定了能同时维持多少个 agent。</p>
+  <aside class="supp">
+    <p>agent 的大部分时间都在<a href="https://developers.cloudflare.com/agents/concepts/agentic-patterns/long-running-agents/">等待</a>：等人回复，等模型输出，等审批。Durable Object 空闲、可以休眠时，<a href="https://developers.cloudflare.com/durable-objects/platform/pricing/">不收运行时长的费用</a>，存储仍然另外计费。</p>
+  </aside>
+  {{fig 19 |}}
+  <p>原则二：工作从哪里来，就回复到哪里。聊天、命令行、webhook、定时器和邮件都可以让 agent 开工，对它来说都是同一种事件：醒来，计划，行动。答案原路送回，可能是同一个聊天线程、那个 PR，或者收件箱。聊天线程就是工作区。</p>
+  {{fig 20 |}}
+  <p>原则三：每次醒来都核对实际情况。图上的例子里，「大脑」把 41 号任务发给 7 号沙箱，7 号崩溃，换成了 8 号；「大脑」一查，还没有结果，就把任务再发一次。7 号的结果迟到了，被忽略，采用的是 8 号的结果。已经崩溃的沙箱发来的事件只算历史记录，不能当作指令。</p>
+</section>
+
+<section class="sec" id="security">
+  <h2>原则四和五：把安全放在外面</h2>
+  {{fig 21 |}}
+  <p>原则四：密钥不进沙箱。沙箱里运行的是普通的 <code>git push</code>，代理核对用户的授权、加上密钥、记下这次请求，GitHub 看到的就是用户本人发出的正常请求。图上的代码运行在沙箱外面的 Worker 里，<code>outboundByHost</code> 规定发往某个主机的请求交给哪个函数处理。控制了沙箱的人只得到一个沙箱，得不到密钥。</p>
+  <aside class="supp">
+    <p>图上的代码注明是简化过的，里面写的主机是 GitHub 的 API，api.github.com。用 HTTPS 做 <code>git push</code> 时，连接的主机是 <a href="https://docs.github.com/en/get-started/git-basics/about-remote-repositories">github.com</a>，Cloudflare <a href="https://developers.cloudflare.com/sandbox/sdk/guides/outbound-traffic/">文档里的例子</a>写的也是 github.com。</p>
+  </aside>
+  {{fig 22 |}}
+  <p>原则五：安全检查放在模型外面。先假定模型会被骗，再把系统设计成被骗了也没关系。一个请求要经过七步：发出请求（Request）、拦截（Intercept）、分类（Classify）、防护（Guard）、决定（Decide）、注入（Inject）、审计（Audit），图上突出的是防护和决定两步。</p>
+  <aside class="supp">
+    <p>模型读到的数据里可能藏着别人写的指令，写在 prompt 里的禁令<a href="https://blog.cloudflare.com/the-agent-access-model/">只能影响模型的行为，挡不住访问</a>。图上的「注入」，按 Cloudflare <a href="https://developers.cloudflare.com/sandbox/sdk/guides/outbound-traffic/">文档</a>里的用法，指给请求加上凭证。</p>
+  </aside>
+</section>
+
+<section class="sec" id="attention">
+  <h2>原则六和七：省下注意力和 token</h2>
+  {{fig 23 |}}
+  <p>原则六：只为决定和故障打断人。图上是一个管理成群 agent 的收件箱，2 个需要人，3 个在运行，4 个已完成；排在最前面的两条，一条等人批准向 payments-api 推送，一条因为缺少写入 Drive 的权限停住了。「正在做第 4 步」不值得发通知，每一条「需要你」都要能在 30 秒内决定，其余的攒在一起再看。</p>
+  {{fig 24 |}}
+  <p>原则七：重复的工作写成代码。同一份报告每天早上重做一遍，每天都花同样多的 token。把每次都一样的部分写成脚本，模型只读有变化的内容，更便宜、更快，答案一样。最便宜的 token，是从来没有花掉的那个。</p>
+</section>
+
+<section class="sec" id="applied">
+  <h2>两个应用：Code Mode 和成群的 agent</h2>
+  {{fig 25 |}}
+  <p>普通的工具调用要先把每个工具的说明放进上下文；Code Mode 让模型写代码去调用 API，把原则七用在了工具上。Cloudflare 的 API 有 2,500 多个接口，各做成一个工具，约占 117 万 token；GitLab 的 MCP 服务器（MCP 是 agent 连接外部工具的通用协议）有 34 个工具，约占 1.5 万；Code Mode 只有 <code>search()</code> 和 <code>execute()</code> 两个工具，约占 1,000，API 再大也不变。</p>
+  <p>图上那段代码是模型写的，用来找出超过 14 天没更新的 MR（merge request，GitLab 里的 PR），草稿除外。它在 isolate（一种很轻的隔离环境）里运行，回到模型那里的只有 6 条，不用读全部 400 条。</p>
+  <aside class="supp">
+    <p>两个工具的分工见 <a href="https://blog.cloudflare.com/code-mode-mcp">Cloudflare 的博客</a>：模型先写代码交给 <code>search()</code>，在 API 的说明里查到要用的接口，再写代码交给 <code>execute()</code> 去调用。完整的 API 说明始终不进上下文，所以占用的 token 不随接口数量增加。</p>
+  </aside>
+  {{fig 26 |}}
+  <p>原则一用在成群的 agent 上，就是一个调度者（orchestrator）带很多个会话。调度者负责计划、分派、纠正方向和检查结果，每件工作开一个会话。等待是免费的，所以一个人可以同时运行几十个 agent。会话做完时发出事件，把调度者叫醒，调度者从不轮询（poll，反复去问做完没有）。</p>
+</section>

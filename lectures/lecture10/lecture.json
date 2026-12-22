@@ -1,0 +1,38 @@
+{
+  "brand": "第 10 讲 · 能验证的事，agent 就能做成",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 10 讲整理，配图来自该课程的材料。这一讲的内容来自嘉宾 Eno Reyes。",
+  "nav": [
+    ["index", "总览"],
+    ["history", "一 人类的例子"],
+    ["checks", "二 猜测和检查"],
+    ["readiness", "三 就绪程度"],
+    ["beyond", "四 代码以外"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 10 讲 · 嘉宾 Eno Reyes",
+      "title": "能验证的事，<br>agent 就能做成",
+      "lede": "这一讲的主张是，agent 做不好时，问题大多在它工作的环境。下面讲为什么环境比模型更要紧，怎样给代码库的就绪程度打分，从哪几件事开始改进。"
+    },
+    "history": {
+      "eyebrow": "第一部分",
+      "title": "从人类的历史<br>看环境的作用",
+      "lede": "人的大脑三十万年里几乎没有变，人能做的事却猛增。中间变了什么，这对 agent 有什么启发。"
+    },
+    "checks": {
+      "eyebrow": "第二部分",
+      "title": "模型负责猜，<br>环境负责检查",
+      "lede": "agent 在基准测试上的成绩为什么那么好。什么样的检查能让它独立把事做成。"
+    },
+    "readiness": {
+      "eyebrow": "第三部分",
+      "title": "agent 就绪程度：<br>代码库有多容易检查",
+      "lede": "代码库里缺什么会让 agent 失败，Factory 怎样给代码库打分，一个下午能先做哪六件事。"
+    },
+    "beyond": {
+      "eyebrow": "第四部分",
+      "title": "代码以外的领域，<br>和留给人的工作",
+      "lede": "同样的道理放到数学、法律、医学这些领域会怎样，人最该做的是什么。"
+    }
+  }
+}

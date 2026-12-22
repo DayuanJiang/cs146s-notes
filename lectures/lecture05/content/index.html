@@ -1,0 +1,39 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">技能（skill）是一套写成文件的做法：<mark>原来每次都要粘贴进对话的步骤和检查清单，写进一个文件夹，agent 需要时再加载</mark>。</p>
+  <ul class="takeaways">
+    <li>MCP（Model Context Protocol，让 agent 用统一的方式调用外部工具的协议）适合接入第三方的服务，技能适合让 agent 照着一套较长的流程做事。</li>
+    <li>技能的核心是一个 <code>SKILL.md</code> 文件，开头写名字和说明，正文写步骤，旁边可以再放别的文件。</li>
+    <li>技能分四类：理解代码和做计划，验证，代码风格，其他。</li>
+    <li>说明里要写清哪些情况、哪些说法应该触发这个技能，因为多数技能失败在从来没有被触发。</li>
+    <li>一个技能只管一件事，长的参考资料放进单独的文件，再备一个验证技能让 agent 检查自己的工作。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注，以及课程公开的技能文件和作业说明。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="kinds.html"><span class="m">第一部分</span><span><b>技能是什么，有哪四类</b><p>技能和 MCP 的分工，一个真实的技能文件，四类技能各自的例子。</p></span></a>
+    <a href="writing.html"><span class="m">第二部分</span><span><b>怎样写好一个技能</b><p>七条做法，作业说明里的四条要求，API、MCP、技能三者的区别。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="practice">
+  <h2>动手练习</h2>
+  <p>选一个会做不止一次、中间至少有一处需要判断的工作流程，先自己动手做一遍，再把它写成技能，用在一个开源仓库上。写好后用三条应该触发它的 prompt 和一条看着相似、但不该触发它的 prompt 测试，记下实际的结果，再在选定的仓库上从头到尾用一遍。做得好的技能，说明能可靠地触发，正文写出了怎样判断，命令准确，正文简短。</p>
+  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week3">第 3 周的作业说明</a></p>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://docs.google.com/presentation/d/15bPu5c-i8D8McTh6l7SpUPk2n9M_Y-CdDQLfyzL8RD8/edit?usp=sharing">课程原图</a></li>
+    <li><a href="https://drive.google.com/drive/folders/1aEHCXzZKkokuA4AYjD_2i6OrcM5iQosW">课程公开的技能文件</a></li>
+    <li><a href="https://github.com/cursor/plugins/tree/main/pstack">pstack</a></li>
+    <li><a href="https://github.com/mattpocock/skills">Matt Pocock 的技能</a></li>
+    <li><a href="https://browse.sh/">browse.sh</a></li>
+    <li><a href="https://agentskills.io/">Agent Skills 标准</a></li>
+    <li><a href="https://code.claude.com/docs/en/skills">Claude Code 的技能文档</a></li>
+  </ul>
+</section>

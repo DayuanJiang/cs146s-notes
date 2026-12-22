@@ -1,0 +1,39 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">这一讲的内容来自 Lee Robinson 2026 年 10 月 8 日的演讲，Lee Robinson 在 SpaceX 做模型行为（Model Behavior）方面的工作。主线是一句话：要让 agent 一直在线（always-on），就<mark>把它的循环和全部状态放到服务器上，给它一台可以休眠、可以重建的云端电脑，再由各种事件唤醒它</mark>。</p>
+  <ul class="takeaways">
+    <li>一直在线的意思是随时能唤醒：没有事情时什么都不运行，要紧的状态都存着。</li>
+    <li>系统分成应用、服务器和 agent 的电脑三部分，每一步都有记录，崩溃后从中断的地方继续。</li>
+    <li>harness（模型外面的那层程序，负责循环、工具和 prompt）里只有一个工具对用户说话，费时的工作交给帮手 agent（也叫 subagent）。</li>
+    <li>对话要长期进行下去，靠的是用好缓存、及时总结旧消息、把记忆分层存放。</li>
+    <li>做产品时假设模型会变得强很多，围绕它的东西尽量少做，模型不再需要的就删掉。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和讲解时说的话。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="background.html"><span class="m">第一部分</span><span><b>从终端里的循环，到一直在线</b><p>两种 agent 的对比，开发者和 AI 协作的四个阶段，模型的六种新能力。</p></span></a>
+    <a href="architecture.html"><span class="m">第二部分</span><span><b>一直在线的 agent 内部是什么样</b><p>唤醒和休眠，系统的三个部分，消息怎样送到，崩溃后怎样继续。</p></span></a>
+    <a href="harness.html"><span class="m">第三部分</span><span><b>harness 和上下文工程</b><p>工具的设计和选用，帮手 agent，安全措施，缓存、总结和记忆。</p></span></a>
+    <a href="future.html"><span class="m">第四部分</span><span><b>接下来往哪里走</b><p>产品和模型互相改进的两个循环，六个预测，六个没有解决的问题。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://drive.google.com/file/d/1b8WiBk_lcB3ue-jZMLijSUMLj6SDiF6Z/view">课程原图</a></li>
+    <li><a href="https://www.youtube.com/watch?v=L1OBRtfPS34">Lee Robinson 演讲的录像</a></li>
+    <li><a href="https://github.com/cursor/plugins/tree/main/pstack">第 3 周阅读材料：pstack</a></li>
+    <li><a href="https://github.com/mattpocock/skills">第 3 周阅读材料：Matt Pocock's Skills</a></li>
+    <li><a href="https://browse.sh/">第 3 周阅读材料：browse.sh</a></li>
+    <li><a href="https://docs.grok.com/grok-bot/how-grok-bot-works">Grok Bot 的文档：How Grok Bot works</a></li>
+    <li><a href="https://cursor.com/blog/dynamic-context-discovery">Cursor 的文章：Dynamic context discovery</a></li>
+    <li><a href="https://firecracker-microvm.github.io/">Firecracker</a></li>
+    <li><a href="https://temporal.io/">Temporal</a></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Claude API 的文档：Prompt caching</a></li>
+    <li><a href="https://platform.openai.com/docs/guides/prompt-caching">OpenAI API 的文档：Prompt caching</a></li>
+  </ul>
+</section>

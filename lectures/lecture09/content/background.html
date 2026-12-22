@@ -1,0 +1,42 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>编程 agent 的能力走过三个阶段：自动补全，人等着它做完一个任务，在后台同时做多个任务。</li>
+    <li>后台 agent 的要求和就绪清单几乎一样，多出来的一条是隔离的开发环境。</li>
+    <li>隔离可以用 git worktree，也可以用多 agent 编排工具，但数据库和端口这类共用的资源没有完全隔开。</li>
+    <li>云端 agent 替人准备好环境，可以从浏览器、代码评审、聊天工具、手机和任务管理软件里启动。</li>
+  </ul>
+</section>
+
+<section class="sec" id="stages">
+  <h2>为什么要让 agent 在后台工作</h2>
+  {{fig 12 |}}
+  <p>图上把编程 agent 的能力分成三个阶段，各给了一个大概的效率提升：2021 年的 Tab 补全约 15%；2024 年的同步完成单个任务，也就是人等着它做完，约 25% 到 35%；2026 年起在后台同时完成多个任务，可以达到 2 倍以上。</p>
+  <aside class="supp">
+    <p>图上没有写这些数字的出处，公开的实验结果差别也很大。Google 2024 年的<a href="https://arxiv.org/abs/2410.12944">随机对照实验</a>估计，用 AI 做一项任务的时间少了约 21%，误差范围很大；METR 2025 年初的<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">实验</a>里，有经验的开源开发者用 AI 后多花了 19% 的时间。METR 在 2026 年 2 月<a href="https://metr.org/blog/2026-02-24-uplift-update/">补充说</a>，开发者现在用 AI 很可能比那时更快，但它的数据说不准快了多少。</p>
+  </aside>
+</section>
+
+<section class="sec" id="needs">
+  <h2>后台 agent 需要什么</h2>
+  {{fig 13 |}}
+  <p>这份清单和<a href="ready.html#checklist">第一部分的就绪清单</a>几乎一样，只在最前面多了一条：隔离的开发环境。</p>
+</section>
+
+<section class="sec" id="isolation">
+  <h2>怎样把 agent 隔开</h2>
+  {{fig 14 |}}
+  <p>第一种做法是 git worktree：图上的命令新建一个分支，并把它检出到旁边的一个新目录。第二种做法是多 agent 编排工具，它替人做好建 worktree 这类底层的准备，图上的选择有 <a href="https://www.conductor.build/">Conductor</a>、<a href="https://cursor.com/docs/configuration/worktrees">Cursor 的并行 agent</a>、<a href="https://code.claude.com/docs/en/agent-teams">Claude Code Swarms</a>，也可以<a href="https://builders.ramp.com/post/why-we-built-our-background-agent">自己写一套</a>。这类工具的缺点是：界面有时不够灵活；数据库、端口这类共用的资源没有完全隔开；在终端、IDE 和云端之间切换也可能不方便。</p>
+  <aside class="supp">
+    <p>Claude Code Swarms 的链接指向 Claude Code 的 agent teams：一个会话当组长，给几个各自独立的会话分派任务，再汇总结果。它和图上说的「替人建 worktree」不一样：文档提醒，两个组员改同一个文件会互相覆盖，要给每个组员分不同的文件。</p>
+  </aside>
+</section>
+
+<section class="sec" id="cloud">
+  <h2>云端 agent</h2>
+  {{fig 15 |}}
+  <p>云端 agent 把准备环境、启动 agent 的麻烦全部接过去，还可以从很多地方启动。图上列了五类入口：浏览器（<a href="https://developers.openai.com/codex/cloud/">Codex</a>、<a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude Code</a>、<a href="https://devin.ai/">Devin</a>），代码评审（<a href="https://graphite.com/">Graphite</a>、<a href="https://code.claude.com/docs/en/github-actions">Claude</a>、<a href="https://cognition.ai/blog/devin-review">Devin Review</a>），聊天工具（Slack 里的 <a href="https://code.claude.com/docs/en/slack">Claude Code</a> 和 <a href="https://developers.openai.com/codex/integrations/slack/">Codex</a>），手机（原生应用，或者借助 Slack 这类第三方应用），任务管理软件（<a href="https://www.atcyrus.com/">Linear 的任务单</a>）。</p>
+  <aside class="supp">
+    <p>图上写的 Slack 版 Claude Code 已经停用，Team 和 Enterprise 用户改用 Claude Tag。Linear 的链接指向 Cyrus，它接收 Linear、GitHub、Slack 等工具里的事件，再交给 Claude Code、Codex 这类编程 agent 去做。</p>
+  </aside>
+</section>

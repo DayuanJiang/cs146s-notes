@@ -1,0 +1,59 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>把 API 的每个接口都变成一个工具，效果不好：工具太多，上下文太大，模型容易弄混。</li>
+    <li>第一种设计按结果来定工具，并把参数、说明、报错和名字都当作写给模型的 prompt。</li>
+    <li>第二种设计只提供搜索和执行两个工具，接多少个服务器都不会让上下文变大。</li>
+    <li>公司可以用一个统一的入口管理所有 MCP 服务器，集中记录日志、执行规定。</li>
+    <li>技能是可以反复使用的做事步骤，agent 需要时才加载。</li>
+  </ul>
+</section>
+
+<section class="sec" id="outcome">
+  <h2>第一种设计：按结果来定工具</h2>
+  {{fig 11 |}}
+  <p>MCP 服务器不能只是把 REST API 照搬过来，否则小工具太多，上下文又大又复杂，agent 还要花很多精力把它们串起来。四条做法里的第一条是按结果设计：<code>send_payment(user_email)</code> 一次就能付款，照搬接口要先查用户、再列账户、最后付款，三次都得做对，更贵、更慢，也更容易出错。另外三条是参数写明类型，不用嵌套的字典；说明文字和报错信息也是模型会读的 prompt；工具名加上服务的前缀，方便模型找到。一开始很难想得周全，常见的情况是先做了很多工具，再看模型的运行记录，把相近的合并起来。</p>
+</section>
+
+<section class="sec" id="search">
+  <h2>第二种设计：只提供搜索和执行</h2>
+  {{fig 12 |}}
+  <p>MCP 服务器越来越多时，可以在它们前面加一个服务器，只提供 <code>search</code> 和 <code>execute</code> 两个工具。agent 先用 search 找到相关的工具和定义，再用 execute 运行一段生成的代码，把几次调用串起来。上下文因此大大减少，也不受服务器数量的影响，有研究说 token 减少了 90% 以上。这种做法的一个常见名字是 code mode。</p>
+  <aside class="supp">
+    <p>图上说由 execute 生成代码。下一张图的代码出自 <a href="https://blog.cloudflare.com/enterprise-mcp">Cloudflare 的一篇文章</a>，文章里的说法是代码由模型来写，execute 负责在隔离的环境里运行它。文章给的例子是 52 个工具的定义从大约 9,400 token 减到大约 600，少了 94%，算的只是工具定义占的部分。</p>
+  </aside>
+  {{fig 13 |}}
+  <p>任务是找到一张 Jira 工单，用 Google Drive 里的内容更新它。第一段代码从所有工具里挑出名字带 jira 或 drive 的，返回它们的名字和参数名，这里靠的是关键词，也可以换成按意思搜索。第二段代码先搜到工单，再读出文件，最后把文件内容接在工单描述的后面。两段代码都是针对这个请求临时生成的，在模型之外运行，所以整套工具的定义从来没有进入上下文。</p>
+</section>
+
+<section class="sec" id="portal">
+  <h2>公司怎样统一管理 MCP 服务器</h2>
+  {{fig 14 |}}
+  <p>在这个架构里，员工的 MCP 客户端只连一个入口（MCP server portal），就能看到自己有权使用的全部服务器，包括公司内部的和第三方的。从入口出去有两条路：一条经过远程 MCP 服务器，到 ClickHouse、Snowflake 这样的内部服务；另一条直接到 Slack、GitHub 这样的外部公司的 MCP 服务器。这个入口还统一记录日志、执行规定，并设有防止数据泄露的检查。</p>
+  <aside class="supp">
+    <p>图里的 ZTNA（Access）是 Cloudflare 的身份验证服务。按 <a href="https://blog.cloudflare.com/enterprise-mcp">Cloudflare 的那篇文章</a>，它负责员工的登录，并发放访问内部服务用的令牌。</p>
+  </aside>
+</section>
+
+<section class="sec" id="skills">
+  <h2>技能，和 API、MCP 的区别</h2>
+  {{fig 15 |}}
+  <p>技能是一种标准，让 agent 在需要时才加载某个领域的能力，里面可以同时有代码和提示词。常见的用途有写文档、做 PowerPoint、分析数据，<a href="https://github.com/anthropics/skills/tree/main/skills">Anthropic 公开的技能</a>里还有更多。</p>
+  <aside class="supp">
+    <p>按 <a href="https://agentskills.io/home">Agent Skills 标准的说明</a>，agent 启动时只读每个技能的名字和描述，任务和描述对得上时，才把完整的 SKILL.md 读进上下文。</p>
+  </aside>
+  {{fig 16 |}}
+  <p>图上是一个技能文件的写法，用的是 Markdown：开头写名字和描述，描述要说清它做什么、什么时候用，正文写详细的指令。课程公开的 <a href="https://drive.google.com/file/d/1Xq8Iv341zoMSukZ2KUBpnU-h9F5aJXDX/view">implement</a> 技能是一个很短的例子，描述里先说按计划文件写代码，再说用户要求执行计划时使用，正文只有一句话。</p>
+  <pre class="code"><code>---
+name: implement
+description: Implements the plan described in a plan markdown file. Use when the user asks to implement a plan, execute a plan file, or invokes /implement.
+disable-model-invocation: true
+---
+
+Implement the plan described in /path/to/plan_md.</code></pre>
+  <aside class="supp">
+    <p>按 <a href="https://code.claude.com/docs/en/skills">Claude Code 的文档</a>，<code>disable-model-invocation: true</code> 这一行让模型不能自己调用这个技能，只有用户输入 <code>/implement</code> 才会运行。</p>
+  </aside>
+  {{fig 17 |}}
+  <p>三者的使用者和用途不同。API 是给开发者调用的接口，认证、重试、分页、检查输入都由开发者决定。MCP 是服务器提供给模型的工具定义，模型用统一的方式调用，是接触外部资源、数据和服务的主要途径。技能教 agent 怎样完成一件事，常常要用到好几个工具，相当于一套可以重复的步骤。</p>
+</section>

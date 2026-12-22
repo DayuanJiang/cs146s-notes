@@ -1,0 +1,26 @@
+{
+  "brand": "第 11 讲 · 代码评审 agent 的架构和设计",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 11 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["why", "一 评审要跟上"],
+    ["design", "二 架构和设计"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 11 讲 · 代码评审 agent 的架构和设计",
+      "title": "代码评审 agent<br>的架构和设计",
+      "lede": "写代码的速度变快以后，代码评审怎样跟上，一套由多个 agent 组成的评审系统怎样搭起来。"
+    },
+    "why": {
+      "eyebrow": "第一部分",
+      "title": "代码评审的作用，<br>和它为什么成了瓶颈",
+      "lede": "代码评审最重要的作用是什么，生成代码变快以后它要经过哪几个阶段的改进。"
+    },
+    "design": {
+      "eyebrow": "第二部分",
+      "title": "评审 agent<br>怎么搭",
+      "lede": "Augment 和 Cloudflare 怎样安排多个评审 agent，自己设计一个时要考虑哪五件事。"
+    }
+  }
+}

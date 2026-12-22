@@ -1,0 +1,41 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">要让编程 agent 发挥最大的作用，就要<mark>自己掌握它的配置</mark>。定制的办法有四种：行为说明文件（<code>CLAUDE.md</code> 或 <code>AGENTS.md</code>）、钩子、技能、子 agent。</p>
+  <ul class="takeaways">
+    <li><code>AGENTS.md</code> 是写给 agent 看的 README，写项目概况、命令、代码风格、测试和安全，长度控制在 300 行以内。</li>
+    <li>钩子（hook）是在规定的事件发生时自动运行的脚本，可以用来拦住敏感的操作、格式化代码、运行测试。</li>
+    <li>技能（skill）把常用的 prompt 存成文件，交给 agent 执行。</li>
+    <li>子 agent（subagent）在单独的上下文里做一项工作，只把最后一条消息交回来。</li>
+    <li>MCP（Model Context Protocol，让 agent 用统一的方式调用外部工具的协议）服务器把 agent 接到 Jira、Notion、Datadog 这类外部软件上。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注，以及课程公开的作业说明。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="files.html"><span class="m">第一部分</span><span><b>为什么要定制，AGENTS.md 怎么写</b><p>MCP 的另外四个好处，四种定制的办法，AGENTS.md 的结构和作业说明里的要求。</p></span></a>
+    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>钩子、技能、子 agent 和 MCP 服务器</b><p>每一种适合做什么，它们和 AGENTS.md 在上下文里的顺序。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="practice">
+  <h2>动手练习</h2>
+  <p>找一个别人写的、自己不熟悉的开源仓库，先弄清它怎样构建、测试和运行，有哪些没有写明的约定，再给它写一份 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>。写好后让 agent 带着这份文件做两个小任务，看它有没有用里面的命令、遵守里面的约定，再提出一处改进。做得好的文件覆盖作业要求的五项内容，命令准确，每一行都是这个仓库特有的，篇幅大约一页。</p>
+  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week4">第 4 周的作业说明</a></p>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://docs.google.com/presentation/d/152VaUifBKH4T6hxd6fCKKM9kJTSAuBmkF8zSYwuTYAo/edit?usp=sharing">课程原图</a></li>
+    <li><a href="https://david.coffee/i-still-prefer-mcp-over-skills">I Still Prefer MCP Over Skills</a></li>
+    <li><a href="https://docs.factory.com/harness/agents-md">AGENTS.md（Factory 的文档）</a></li>
+    <li><a href="https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more">Steering Claude Code: Skills, Hooks, Rules, Subagents, and More</a></li>
+    <li><a href="https://hlyr.dev/blog/writing-a-good-claude-md">Writing a Good CLAUDE.md</a></li>
+    <li><a href="https://agents.md/">AGENTS.md 的格式说明</a></li>
+    <li><a href="https://github.com/vercel/next.js/blob/canary/AGENTS.md">Next.js 仓库的 AGENTS.md</a></li>
+    <li><a href="https://x.com/bcherny/status/2007179852047335529">Boris Cherny 讲钩子的帖子</a></li>
+    <li><a href="https://x.com/bcherny/status/2007179850139000872">Boris Cherny 讲子 agent 的帖子</a></li>
+  </ul>
+</section>

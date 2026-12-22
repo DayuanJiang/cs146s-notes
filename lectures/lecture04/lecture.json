@@ -1,0 +1,26 @@
+{
+  "brand": "第 4 讲 · 用 MCP 把外部工具接给 agent",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 4 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["basics", "一 MCP 基础"],
+    ["design", "二 设计和技能"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 4 讲 · 用 MCP 把外部工具接给 agent",
+      "title": "把外部的工具和数据，<br>接到 agent 上",
+      "lede": "MCP 解决了什么问题，它怎样工作，怎样设计一个 agent 用得好的 MCP 服务器，它和 API、技能有什么区别。"
+    },
+    "basics": {
+      "eyebrow": "第一部分",
+      "title": "MCP 解决什么问题，<br>一次调用怎样完成",
+      "lede": "为什么需要 MCP，它省掉了哪些重复的工作，一个请求从用户到外部服务要经过哪几步。"
+    },
+    "design": {
+      "eyebrow": "第二部分",
+      "title": "设计好用的 MCP 服务器，<br>再看技能",
+      "lede": "工具太多时怎么设计 MCP 服务器，公司怎样统一管理它们，技能又是什么。"
+    }
+  }
+}

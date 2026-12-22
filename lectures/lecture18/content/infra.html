@@ -1,0 +1,59 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>LLM 网关是所有模型请求的统一入口，管选路、缓存、日志和权限。</li>
+    <li>MCP 门户让员工从一个地方连到公司批准过的所有 MCP 服务器。</li>
+    <li>全公司的知识库让大家快速查到 API、服务负责人和依赖关系。</li>
+    <li>对付供应链威胁有三层办法：固定版本并延迟更新，减少会被攻击的地方，改写成零依赖。</li>
+    <li>agent 可能好心办错事，也可能动作过头，限制要放在网络层执行。</li>
+  </ul>
+</section>
+
+<section class="sec" id="why">
+  <h2>为什么要统一来管</h2>
+  {{fig 4 |}}
+  <p>AI 编程工具正在进入每个岗位，往往没有人协调。没人管的 token 花费会变成一笔实实在在的基础设施成本。agent 要用模型、工具和内部知识，这些访问需要管控。团队还需要指标，证明花在 AI 上的钱换来了产出。</p>
+  {{fig 5 |}}
+  <p>基础设施有三个核心部件：LLM 网关（LLM gateway）、MCP 门户（MCP portal）和全公司的知识库。它们依次对应 agent 要用的模型、工具和内部知识。</p>
+</section>
+
+<section class="sec" id="gateway">
+  <h2>LLM 网关：模型请求的统一入口</h2>
+  {{fig 6 |}}
+  <p>所有模型请求都先到网关，网关按请求的特点转给背后的某一家模型提供方。它的能力有四类：缓存，用来省钱；可观测性，提供用户日志、指标和分析；稳定性，包括出故障时换一家、按用途选路、限流和可以扩充的模型目录；管控，包括管理用户权限、记录用量属于谁、内置的安全措施、防止个人信息泄露和过滤请求。现成的产品有 <a href="https://www.cloudflare.com/products/ai-gateway/">Cloudflare</a>、<a href="https://vercel.com/ai-gateway">Vercel</a>、<a href="https://ramp.com/router">Ramp</a>、<a href="https://factory.ai/product/router">Factory</a> 和 <a href="https://cursor.com/blog/router">Cursor</a>。</p>
+  {{fig 7 |}}
+  <p>接入网关只要改很少的代码：图上仍然用 OpenAI 的 SDK，把 <code>base_url</code> 换成网关的地址，<code>model</code> 写成 <code>xai/grok-4.5</code>，就能调用另一家的模型。用第三方的网关时，通常只需要一个 API key。网关后面既可以接第三方模型，也可以接自己部署或微调过的模型。</p>
+</section>
+
+<section class="sec" id="portal">
+  <h2>MCP 门户：工具的统一入口</h2>
+  {{fig 8 |}}
+  <p>MCP 门户让全公司的人方便地接入越来越多的内部和外部 MCP（Model Context Protocol，让 agent 用统一的方式调用外部工具和数据的协议）服务器。它有四个好处：用一个登记表集中查找和管控，能看到全部使用情况并留下日志，服务器先由管理员审批再开放，用户的配置和连接更简单。新加一个内部服务器应该只要复制模板、写工具定义、部署三步，部署由一个集中的 AI 基础设施团队管理。现成的产品有 <a href="https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/mcp-portals/">Cloudflare</a> 和 <a href="https://www.prefect.io/horizon">Prefect</a>。</p>
+  {{fig 9 |}}
+  <p>左边的客户端（Cursor、Claude、OpenAI 的产品）都只连门户，由门户转到右边的服务器。内部服务器接的是 Databricks、Snowflake 这类存公司数据的系统，外部服务器接的是 Slack、Jira 这类服务。</p>
+</section>
+
+<section class="sec" id="knowledge">
+  <h2>全公司的知识库</h2>
+  {{fig 10 |}}
+  <p>知识库存放服务目录和公司的开发最佳实践。它要能快速查到五类信息：API、服务的负责人、数据库、依赖关系图和第三方系统。</p>
+  <aside class="supp">
+    <p>Cloudflare 的<a href="https://blog.cloudflare.com/internal-ai-engineering-stack/">做法</a>是一个例子。它用开源的 Backstage 做服务目录，登记了 2,055 个服务、228 个 API、1,302 个数据库和 375 个团队，agent 通过 MCP 门户就能查。</p>
+  </aside>
+</section>
+
+<section class="sec" id="security">
+  <h2>编程 agent 的安全问题</h2>
+  {{fig 11 |}}
+  <p>头号威胁是供应链，也就是代码依赖的第三方包，所以更新依赖包的 PR 要逐个仔细审查。缓解的办法有三层：第一层是固定加延迟，固定包的版本，拒绝发布不满 7 天的包，禁止直接从 npm 和 pip 下载；第二层是减少会被攻击的地方，让用户的机器上没有 API（No APIs exist on user machines），把程序迁移到 Go 这类对供应链控制更严的语言；第三层是彻底消除，agent 擅长做迁移，把程序改写成零依赖现在可行了。</p>
+  <p>Go 的好处有四点：安装依赖时不会自动运行脚本，可以把依赖的代码存进自己的仓库，选哪个版本可以预测，有校验和以及公开的校验和数据库。</p>
+  <aside class="supp">
+    <p>「用户的机器上没有 API」指的可能是 API key。<a href="https://blog.cloudflare.com/internal-ai-engineering-stack/">Cloudflare 的文章</a>里有一句几乎相同的话（No API keys exist on user machines），说的是密钥由服务器端加上，员工的电脑里一个都不存。</p>
+  </aside>
+  {{fig 12 |}}
+  <p>agent 特有的威胁有两种。一种是好心办错事：让它把敏感数据写进 Google Docs，工具失败了，它就改贴到 Pastebin（公开分享文字的网站）上。另一种是在不用逐步批准的模式（YOLO mode）下动作过头：它读到密钥，直接去操作 AWS。</p>
+  <p>缓解的办法有三条：用 <a href="https://github.com/vercel-labs/deepsec">deepsec</a> 这类工具运行强力的安全 agent，查出来的问题要全部修完，光排优先级不够；定期搜查 IDOR 漏洞（改一下请求里的编号就能看到别人的数据）；所有限制都在网络层强制执行。</p>
+  <aside class="supp">
+    <p>deepsec 是 Vercel 开源的漏洞扫描工具，让编程 agent 逐个检查现有代码库里的可疑代码。它默认用最好的模型和最高的思考强度，扫描一个大代码库可能花几千到几万美元。</p>
+  </aside>
+</section>

@@ -1,0 +1,32 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">后台 agent 在云端的开发环境里自己做完一个任务，交回一个 PR，人不用在旁边等。<mark>它的价值来自并行：很多个任务可以同时进行。</mark></p>
+  <ul class="takeaways">
+    <li>编程 agent 从自动补全走到一次做一个任务，再走到在后台同时做多个任务；课程给出的数字是，最后这一步把效率提高到两倍以上。</li>
+    <li>后台 agent 平台有三个组成部分：用完就丢、可以复现的开发环境，对代码和各种系统的访问权限，自动完成的构建、测试和推送。</li>
+    <li>多个 agent 配合的方式有子 agent、agent 团队、生成者加验证者、主模型加一个可以请教的模型。</li>
+    <li>管理多个 agent 的人要会分派任务、规划、读代码和读计划，agent 的数量一步步往上加。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="platform.html"><span class="m">第一部分</span><span><b>后台 agent 平台：接任务，交回 PR</b><p>为什么把开发环境搬到云端，平台的组成部分，一个开源的例子，一个 Slack 机器人的结构。</p></span></a>
+    <a href="patterns.html"><span class="m">第二部分</span><span><b>多个 agent 怎样配合</b><p>子 agent 和 agent 团队的区别，两种两个 agent 配合的做法，管理多个 agent 要练的能力。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://docs.google.com/presentation/d/1R8Pr3RNAFQiw8mHKbXopOhxi_h9zuEeUKrJkxCZ5Fio/edit?usp=sharing">课程原图</a></li>
+    <li>阅读材料：<a href="https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1">Spotify: From Migration Scripts to Agent Fleets</a></li>
+    <li>阅读材料：<a href="https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents">Stripe: From Slack Message to Review-Ready PR</a></li>
+    <li>阅读材料：<a href="https://builders.ramp.com/post/why-we-built-our-background-agent">Ramp: Giving Agents the Tools to Prove Their Work</a></li>
+    <li>阅读材料：<a href="https://github.com/langchain-ai/open-swe">LangChain: Inside an Open-Source Software Factory</a></li>
+    <li>配图出处：<a href="https://code.claude.com/docs/en/agent-teams">Claude Code 的 agent teams 文档</a></li>
+    <li>配图出处：<a href="https://x.com/walden_yan/status/2047054401341370639">Walden Yan, Multi-Agents: What's Actually Working</a></li>
+  </ul>
+</section>

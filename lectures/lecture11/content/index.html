@@ -1,0 +1,32 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">代码评审没有跟上生成代码的速度，成了新的瓶颈。许多公司正在走向同一种做法：<mark>由多个 agent 按风险分级评审，并且让评审系统不断自我改进</mark>。</p>
+  <ul class="takeaways">
+    <li>Blake Smith 的一篇文章给代码评审的作用排过顺序：让团队成员对系统的理解保持一致最重要，找 bug 排在第四。</li>
+    <li>评审是好几层检查里的一层，每一层都会漏掉一些问题，最后还要能快速回滚。</li>
+    <li>有两种架构可以参考：一种先按风险分流，低风险的 PR 自动批准；另一种让几个 agent 各看一个方面，再由一个 agent 汇总。</li>
+    <li>设计评审 agent 要考虑五件事：换一个模型来评审，给够上下文，运行代码来验证，按难度选模型，用真实的 bug 来评测。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="why.html"><span class="m">第一部分</span><span><b>代码评审的作用，和它为什么成了瓶颈</b><p>评审能发现的五类问题，它们的重要程度，评审的三个阶段，六层检查加上回滚。</p></span></a>
+    <a href="design.html"><span class="m">第二部分</span><span><b>评审 agent 怎么搭</b><p>按风险分流的流程，分工评审再汇总的架构，一段安全评审的提示词，设计时的五件事，现成的工具。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://docs.google.com/presentation/d/1u8WYtFj0O9yc4H4JX9D4URYKhDzvrAGKLzn38DXSrak/edit">课程原图</a></li>
+    <li><a href="https://x.com/addyosmani/status/2114604912520921136">阅读材料：How the Claude Code team does code review（Addy Osmani）</a></li>
+    <li><a href="https://blog.cloudflare.com/ai-code-review">阅读材料：Orchestrating AI Code Review at scale（Cloudflare）</a></li>
+    <li><a href="https://www.greptile.com/blog/how-to-build-a-code-review-agent">阅读材料：How to build a code review agent（Greptile）</a></li>
+    <li><a href="https://blakesmith.me/2015/02/09/code-review-essentials-for-software-teams.html">Blake Smith：Code Review Essentials for Software Teams</a></li>
+    <li><a href="https://www.augmentcode.com/blog/solving-code-review-with-cosmos">Augment：用 Cosmos 解决代码评审的瓶颈</a></li>
+    <li><a href="https://blog.cloudflare.com/internal-ai-engineering-stack/">Cloudflare：内部的 AI 工程工具</a></li>
+  </ul>
+</section>

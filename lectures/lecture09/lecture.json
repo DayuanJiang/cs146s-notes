@@ -1,0 +1,26 @@
+{
+  "brand": "第 9 讲 · 把代码库准备好交给 agent",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 9 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["ready", "一 准备好代码库"],
+    ["background", "二 后台 agent"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 9 讲 · 把代码库准备好交给 agent",
+      "title": "把代码库准备好<br>交给 agent",
+      "lede": "代码库缺什么会让 agent 做不好，怎样检查和改进，准备好之后怎样让 agent 在后台同时做多个任务。"
+    },
+    "ready": {
+      "eyebrow": "第一部分",
+      "title": "什么样的代码库<br>适合 agent 工作",
+      "lede": "哪些问题人能绕过去、agent 绕不过去，一个准备好的环境要有哪几样东西，怎样给就绪程度打分。"
+    },
+    "background": {
+      "eyebrow": "第二部分",
+      "title": "让 agent<br>在后台工作",
+      "lede": "后台 agent 和以前的用法有什么不同，它需要怎样的环境，怎样把同时工作的几个 agent 隔开。"
+    }
+  }
+}

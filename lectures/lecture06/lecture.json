@@ -1,0 +1,38 @@
+{
+  "brand": "第 6 讲 · 一直在线的 agent 怎样工作",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 6 讲整理，配图来自该课程的材料。这一讲的内容来自嘉宾 Lee Robinson。",
+  "nav": [
+    ["index", "总览"],
+    ["background", "一 由来"],
+    ["architecture", "二 架构"],
+    ["harness", "三 harness"],
+    ["future", "四 方向"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 6 讲 · 一直在线的 agent 怎样工作",
+      "title": "一直在线的 agent<br>怎样工作",
+      "lede": "在终端里运行的 agent，关掉终端就停了。这一讲讲怎样让它在服务器上连续工作几天甚至几个月，以及为此要搭哪些东西。"
+    },
+    "background": {
+      "eyebrow": "第一部分",
+      "title": "从终端里的循环，<br>到一直在线",
+      "lede": "一直在线的 agent 和第 1 周写的 agent 差在哪里，模型有了哪些新能力，才让它成为可能。"
+    },
+    "architecture": {
+      "eyebrow": "第二部分",
+      "title": "一直在线的 agent<br>内部是什么样",
+      "lede": "什么事情会唤醒它，它的电脑怎样休眠和恢复，一条消息发出去之后发生了什么，服务器崩溃了怎么办。"
+    },
+    "harness": {
+      "eyebrow": "第三部分",
+      "title": "harness 和<br>上下文工程",
+      "lede": "工具怎样设计、怎样交给模型，工作怎样分给帮手 agent，一个很长的对话怎样保持便宜、不丢要紧的信息。"
+    },
+    "future": {
+      "eyebrow": "第四部分",
+      "title": "接下来往哪里走",
+      "lede": "产品和模型怎样互相改进，未来 6 到 12 个月可能出现什么，还有哪些问题没有解决。"
+    }
+  }
+}

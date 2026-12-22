@@ -1,0 +1,37 @@
+<section class="sec" id="thesis">
+  <h2>先看结论</h2>
+  <p class="lead-in">这一讲的内容来自嘉宾 Eno Reyes，Factory（开发编程 agent 的公司）的首席技术官。核心的主张是一句话：<mark>能验证的事，agent 就能做成</mark>。agent 做不好时，人们习惯怪模型，这一讲认为原因大多在环境，也就是它工作的代码库，包括里面的测试、文档和开发环境。给代码库打分的方法是 Factory 自己的产品，讲到的等级和评分都由 Factory 自己报告。</p>
+  <ul class="takeaways">
+    <li>人的大脑三十万年里几乎没有变，人能做的事却猛增，因为人造出了让对错容易判断的工具。</li>
+    <li>agent 的工作方式是先猜测、再检查，模型负责猜，环境负责检查；检查越精确、越频繁、越快，agent 越能独立做成事。</li>
+    <li>代码库对 agent 的就绪程度（Agent Readiness）分九个方面、五个等级，一级的标准通过 80% 才能进下一级。</li>
+    <li>改进可以从六件事开始，比如写一份 AGENTS.md、让一条命令跑完测试，图上估计要一个下午。</li>
+    <li>代码以外的领域也一样，检查便宜的地方 agent 先到；稀缺的能力，是把「好」变成机器能验证的东西。</li>
+  </ul>
+  <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容。带底色、标着「补充」的框是另外查资料加的内容。</p>
+</section>
+
+<section class="sec" id="modules">
+  <h2>按部分阅读</h2>
+  <div class="modlist">
+    <a href="history.html"><span class="m">第一部分</span><span><b>从人类的历史看环境的作用</b><p>大脑没怎么变，能做的事却猛增，中间多出来的是能检查对错的工具。</p></span></a>
+    <a href="checks.html"><span class="m">第二部分</span><span><b>模型负责猜，环境负责检查</b><p>基准测试为什么适合 agent，检查的精确程度、次数和速度各有什么影响。</p></span></a>
+    <a href="readiness.html"><span class="m">第三部分</span><span><b>agent 就绪程度：代码库有多容易检查</b><p>九个方面，五个等级，两个开源项目的对比，六件可以马上做的事。</p></span></a>
+    <a href="beyond.html"><span class="m">第四部分</span><span><b>代码以外的领域，和留给人的工作</b><p>七个领域按检查的成本排开，人最该做的是造出检查的办法。</p></span></a>
+  </div>
+</section>
+
+<section class="sec" id="sources">
+  <h2>资料</h2>
+  <ul>
+    <li><a href="https://drive.google.com/file/d/1Nbi1QEdiLXFBFAu1lRKkTkd85QRGpWOx/view">课程原图</a></li>
+    <li><a href="https://www.youtube.com/watch?v=ShuJ_CN6zr4">阅读材料：Making Codebases Agent Ready（Eno Reyes）</a></li>
+    <li><a href="https://x.com/trybasis/status/2056881705269580023">阅读材料：Making Ergonomic Repositories（Basis）</a></li>
+    <li><a href="https://factory.com/news/agent-readiness">Factory：Introducing Agent Readiness</a></li>
+    <li><a href="https://factory.com/agent-readiness">Factory：开源项目的就绪程度报告</a></li>
+    <li><a href="https://docs.factory.com/web/agent-readiness/overview">Factory 的产品文档：Agent Readiness</a></li>
+    <li><a href="https://arxiv.org/abs/2310.06770">Jimenez 等，2023（SWE-bench）</a></li>
+    <li><a href="https://openai.com/index/introducing-swe-bench-verified/">OpenAI，2024（SWE-bench Verified）</a></li>
+    <li><a href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/">Google DeepMind，2024（AlphaProof）</a></li>
+  </ul>
+</section>

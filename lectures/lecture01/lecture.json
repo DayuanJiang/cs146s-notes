@@ -1,0 +1,20 @@
+{
+  "brand": "第 1 讲 · 用 200 行代码写一个 Claude Code",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 1 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["agent", "从零写一个 agent"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 1 讲 · 用 200 行代码写一个 Claude Code",
+      "title": "编程 agent 的核心：<br>一个循环，三个工具",
+      "lede": "编程 agent 普及之后，开发者该把精力放在哪里？编程 agent 内部又是怎样工作的？这一讲先简短回答第一个问题，再用一份不到 200 行的 Python 代码回答第二个。"
+    },
+    "agent": {
+      "eyebrow": "全讲内容",
+      "title": "从零写一个<br>编程 agent",
+      "lede": "先看 2026 年的行业对开发者提出了什么要求，再读一份完整的代码，看用户、程序、模型和工具之间怎样来回传消息。"
+    }
+  }
+}

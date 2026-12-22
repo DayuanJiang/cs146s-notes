@@ -1,0 +1,26 @@
+{
+  "brand": "第 5 讲 · agent 的技能",
+  "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 5 讲整理，配图来自该课程的材料。",
+  "nav": [
+    ["index", "总览"],
+    ["kinds", "一 是什么，有哪几类"],
+    ["writing", "二 怎样写好"]
+  ],
+  "pages": {
+    "index": {
+      "eyebrow": "第 5 讲 · agent 的技能",
+      "title": "agent 的技能：<br>分类和写法",
+      "lede": "技能是什么，有哪几类，怎样写出一个会被触发、用起来也可靠的技能。"
+    },
+    "kinds": {
+      "eyebrow": "第一部分",
+      "title": "技能是什么，<br>有哪四类",
+      "lede": "有了 MCP 为什么还需要技能，一个技能由哪些文件组成，技能分哪四类。"
+    },
+    "writing": {
+      "eyebrow": "第二部分",
+      "title": "怎样写好<br>一个技能",
+      "lede": "技能的内容从哪里来，怎样让它在该用的时候被触发，它和 API、MCP 有什么区别。"
+    }
+  }
+}

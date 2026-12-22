@@ -1,0 +1,54 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>公司用 AI 大致经过四个阶段，最后一个阶段有看板、有上限，但不挡住员工做事。</li>
+    <li>LLM 花费应该像 AWS 那样算作基础设施支出。</li>
+    <li>管花费有三种选择：固定价格的席位，容易提高的分级上限，只优化成本、不限制用量。</li>
+    <li>同一个模型放在不同的编程工具里运行，每个任务的花费可以差一倍。</li>
+    <li>衡量团队要看使用范围、产出数量、单位成本和结果质量。</li>
+  </ul>
+</section>
+
+<section class="sec" id="phases">
+  <h2>公司用 AI 的四个阶段</h2>
+  {{fig 13 |}}
+  <p>阶段 0 是怀疑者（Skeptic），不愿意大范围采用，这样的公司正在减少；阶段 1 是各自为政（Renegade），员工自己买 Cursor、Claude Code 这类订阅；阶段 2 是拼命用 token 的团队套餐（Tokenmaxxing Team Plan），统一付账，没有约束，鼓励大家放手花；阶段 3 是有产出、能问责（Productive and Accountable），用看板定期跟踪花费和产出，对花费上限、模型和申请提额有规定，但规定不挡住工作。</p>
+  <p>阶段 2 的 token 用量排行榜在 Cursor 这样的公司行得通，因为那里的人真的在做产品。做 AI 开发工具的公司是例外，对它们来说 token 花费本身就是成果。</p>
+</section>
+
+<section class="sec" id="policy">
+  <h2>怎样管 token 花费</h2>
+  {{fig 14 |}}
+  <p>难处在于分清浪费、失误和正当的大额使用。图上有三个例子：用 Fable 更新一份 README，用 Opus 5.5 每 5 分钟总结一次日志，花 2.5 万美元做完两周的产品待办。好的政策信任并鼓励员工去做东西，同时确保钱没有浪费，还要把 2.5 万美元这种实验得到的经验写回政策和指引。LLM 花费应该看作一类新的基础设施支出，和 AWS 一样，不要当成 GSuite 那样的日常办公开支。</p>
+  {{fig 15 |}}
+  <p>管法有三种：按席位付固定的价格，适合一定人数以内的团队；容易提高的分级上限，例子有 v0、Roblox 和 Notion；优化但不限制，靠选对模型降低每百万 token 的平均成本，明确不限制用量。</p>
+  <p>分级上限的起步额度是每天几百，往上的各级自动批准，或者只要简单说明理由。公司抽查花得最多的那些人，了解他们怎么用，教他们选合适的模型，也在工具的帮助文档里提示什么时候用哪个模型。销售和市场岗位设上限，工程岗位放得更宽。</p>
+  <aside class="supp">
+    <p>图上的「每天几百」没写货币单位。课程指定的<a href="https://substack.com/home/post/p-221357696">阅读材料</a>问了 27 家公司的人，其中几家按月设上限，例如每个开发者每月 1,000、1,500 或 4,000 美元。</p>
+  </aside>
+</section>
+
+<section class="sec" id="router">
+  <h2>省钱的办法</h2>
+  {{fig 16 |}}
+  <p>模型路由按任务的难度选模型，例如审文档用 Kimi 2.7，审查和安全有关的架构用 Opus 4.8，可以省 20% 到 50%。工程师对模型的信任建立在他们熟悉的那个模型上，悄悄换掉很危险，他们不会注意到质量下降。AI 产品上线后的 token 花费可能远远超过开发人员的花费，要靠严格的评测、多模型路由和训练自己的模型来管，为每个任务选对模型可以成为产品的竞争优势。</p>
+  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week6">第 6 周作业</a>列了九类可以调的地方：模型、路由、推理强度、上下文、任务拆分、工具、验证、缓存、停止条件，例如中等模型诊断、小模型改代码，检查不通过时才升级。</p>
+  <aside class="supp">
+    <p>20% 到 50% 是卖路由产品的公司自己报的：<a href="https://factory.ai/news/factory-router">Factory</a> 报 20% 到 25%，<a href="https://ramp.com/router">Ramp</a> 报 30%，<a href="https://cursor.com/blog/router">Cursor</a> 报三家早期客户省了 30% 到 50%。其中 Factory 和 Cursor 是和所有请求都用 Opus 的花费比。</p>
+  </aside>
+  {{fig 17 |}}
+  <p>横轴是每个任务的平均花费，纵轴是通过率，每个点是一种模型、harness（包在模型外面、负责拼上下文和调用工具的程序）和推理强度的组合。虚线连起来的红点，是花同样的钱能得到的最高通过率。同样是 Opus 4.8 的 high 档，用 pi 每个任务不到 1 美元，用 Claude Code 接近 2 美元，通过率只差两个百分点左右。花得多也不一定更好：Opus 4.8 在 pi 里开到 max，花费超过 3.5 美元，通过率反而比 high 低。</p>
+  <aside class="supp">
+    <p>这张图来自 <a href="https://www.databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase">Databricks</a>，任务取自它自己几百万行的代码库，用测试判断是否通过，换一个代码库结果可能不同。文章认为差别主要在上下文：pi 每一轮发给模型的内容大约只有另外两个 harness 的三分之一。</p>
+  </aside>
+</section>
+
+<section class="sec" id="metrics">
+  <h2>衡量工程团队的四类指标</h2>
+  {{fig 18 |}}
+  <p>使用范围（Adoption）看活跃用户和覆盖了哪些岗位，Cloudflare 用十一个月做到研发部门 93%、全公司 60%。产出数量（Throughput）看合并的 PR 和上线的功能，Cloudflare 每周的合并请求从约 5,600 个升到 8,700 多个。</p>
+  <p>单位成本（Unit economics）看每个 PR 花多少钱，不看总花费，还看等待审查的时间有没有大幅缩短，Cloudflare 的一次 AI 审查中位数是 0.98 美元、3 分 39 秒。结果质量（Outcome quality）看线上事故是否保持平稳，还有客户的反馈。</p>
+  <aside class="supp">
+    <p>课程的备注还有两组数字，没有查到公开的出处。备注说 Amplitude 合并 PR 的速度从 1 月以来到了 4.5 到 5 倍，<a href="https://amplitude.com/3x">Amplitude 自己的文章</a>写的是六个月 3 倍。备注说 Uber 的用户里工程师占 65%、非工程师占 35%，它引用的 <a href="https://www.uber.com/us/en/blog/efficient-software-factory/">Uber 文章</a>里没有这个比例。</p>
+  </aside>
+</section>

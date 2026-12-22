@@ -1,0 +1,30 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>代码只是能按规则检查的领域之一，别的领域可以按检查的成本排开。</li>
+    <li>检查便宜的地方，agent 先到：数学和代码走在前面，医学的一次检查要好几年。</li>
+    <li>一个领域想用好 agent，就要让自己的工作更容易检查。</li>
+    <li>稀缺的能力，是把「好」变成机器能验证的东西。</li>
+  </ul>
+</section>
+
+<section class="sec" id="fields">
+  <h2>按检查的成本给领域排队</h2>
+  {{fig 25 |}}
+  <p>图上引用了特朗普 2025 年坐在一辆特斯拉里说的话：「Everything's computer.」（什么都是电脑。）图上的评语是，这句话比说的人自己以为的更对。话题从这里转到代码以外的领域。</p>
+  {{fig 26 |}}
+  <p>代码只是形式化（把内容写成能按规则检查的样子）的一种。图上从左到右，检查越来越贵：数学靠证明检查器，代码靠测试和类型，会计靠账目平衡，芯片靠仿真，法律靠审查和判例，医学靠临床试验，品味只能靠直觉。任何领域想适合 agent 工作，都要把自己的工作往左移，也就是让检查变便宜。</p>
+  {{fig 27 |}}
+  <p>检查便宜的地方，agent 先到。数学有证明检查器给每一步打分：<a href="https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level/">AlphaProof</a> 用 <a href="https://lean-lang.org/">Lean</a>（一种能自动检查证明的语言）在 2024 年达到国际数学奥林匹克的银牌水平，2025 年又有系统达到金牌水平。代码有测试和类型给每次改动打分，能解决的真实 GitHub issue 大约两年里从约 2% 升到约 80%。医学最终的检查是临床试验，每次要好几年，机会在于找到更快、又让人信得过的检查。</p>
+  <aside class="supp">
+    <p>图上把 2024 年的银牌水平归给 AlphaProof，Google DeepMind 的说明是它和另一个系统 AlphaGeometry 2 合起来才达到。2025 年的金牌水平不全靠证明检查器：Google DeepMind 的 <a href="https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Gemini</a> 从读题到写证明都用自然语言，由竞赛的评分员打分；<a href="https://arxiv.org/abs/2510.01346">Aristotle</a> 则用了 Lean。</p>
+  </aside>
+</section>
+
+<section class="sec" id="job">
+  <h2>人的工作：造出检查的办法</h2>
+  {{fig 28 |}}
+  <p>图上说，每个人的工作是造出检查的工具（build the checker）。稀缺的能力，是把「好」变成机器能验证的东西。</p>
+  {{fig 29 |}}
+  <p>最后要记住三点：瓶颈在环境，不在大脑；能验证的事，agent 就能做成；让检查便宜、快，每次只查一小步。</p>
+</section>

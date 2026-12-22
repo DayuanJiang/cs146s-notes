@@ -1,0 +1,37 @@
+<section class="sec" id="key">
+  <h2>先看结论</h2>
+  <ul class="takeaways">
+    <li>子 agent 各做各的，只向主 agent 报告；agent 团队共用一张任务清单，队员之间还能互相发消息。</li>
+    <li>生成者加验证者：一个 agent 写代码、开 PR，另一个 agent 从代码看起，找出 bug 交回去讨论。</li>
+    <li>主模型加一个聪明的朋友：主模型遇到问题时去请教另一个模型，对方可以先要求补充上下文。</li>
+    <li>管理多个 agent 要先练好分派任务、规划、读代码和读计划，再一步步增加 agent 的数量。</li>
+  </ul>
+</section>
+
+<section class="sec" id="teams">
+  <h2>agent 团队</h2>
+  {{fig 11 |}}
+  <p>图上是两段用来组建 agent 团队的提示词，出自 Claude Code 的 <a href="https://code.claude.com/docs/en/agent-teams">agent teams 文档</a>。第一段用来查 bug：用户反映应用发完一条消息就退出，让 5 个 agent 各查一种假设，互相设法推翻对方的说法，再把达成的共识写进记录发现的文档。第二段用来评审 142 号 PR：三个 agent 分别看安全、性能和测试覆盖，各自报告发现。</p>
+  {{fig 12 |}}
+  <p>两种组织方式的区别在于干活的 agent 之间能不能直接联系。左边的子 agent 由主 agent 派出，各自做完，把结果报告给主 agent。右边的主 agent 是组长，它建好团队、分配任务；队员从共用的任务清单上领任务，还能直接互相沟通。</p>
+</section>
+
+<section class="sec" id="pairs">
+  <h2>两个 agent 配合的两种做法</h2>
+  {{fig 13 |}}
+  <p>这种做法叫生成者加验证者（generator-verifier）。左边的 agent 从规划做到开 PR，上下文越来越长，箭头旁边标着 context rot（上下文变长以后，模型的表现变差）。PR 交到 GitHub 以后，右边的 agent 从代码看起，找出 bug，再交回左边讨论。</p>
+  <aside class="supp">
+    <p>图出自 Cognition（做 Devin 的公司）的 Walden Yan 写的<a href="https://x.com/walden_yan/status/2047054401341370639">一篇文章</a>。文中说，两个 agent 事先不共享上下文时效果最好，评审的 agent 只看改动，需要什么再自己去找。写代码的 agent 则要根据用户的要求和之前的决定，筛选交回来的 bug，否则容易来回循环，或者去做范围以外的事。</p>
+  </aside>
+  {{fig 14 |}}
+  <p>这种做法叫主模型加一个聪明的朋友（smart friend）。左边的主模型带着上下文去问右边的模型，对方可以先要求补充上下文；主模型去读文件、搜代码，再问一次，拿到答案，然后给出自己的回答。</p>
+  <aside class="supp">
+    <p>同一篇文章说，聪明的朋友是更强也更贵的模型，主模型更小，由主模型判断什么时候值得去问；一个够用的做法是把主模型的上下文整份复制给对方。主模型太弱时，它不知道什么时候该问、该问什么，这套办法的效果就不好；两边都是强模型时，效果好。</p>
+  </aside>
+</section>
+
+<section class="sec" id="skills">
+  <h2>管理多个 agent 要练的能力</h2>
+  {{fig 15 |}}
+  <p>管理多个 agent 靠四种能力。第一是分派任务，同时推进几条线。第二是规划、划定范围和设计架构：掌控每个任务并了解它的来龙去脉，动手前花时间判断任务有多复杂，规划的窗口和做小任务的窗口搭配着用。第三是读代码和读计划，代码评审成了新的瓶颈；第四是一步步增加 agent 的数量。</p>
+</section>
