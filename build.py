@@ -13,6 +13,7 @@ Content shortcuts:
                                                          caption prefixed with the slide numbers
   {{fig 13 | caption}} or {{figs 18 19 | caption}}       same images, caption shown as written
 """
+import hashlib
 import json
 import re
 import shutil
@@ -192,6 +193,10 @@ def hero(meta):
             f'<h1>{meta["title"]}</h1><p class="lede">{meta["lede"]}</p>{chips_html}</div>')
 
 
+# Changes with the style or the script, so browsers never pair a new page with an old cached file
+VERSION = hashlib.sha1(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "app.js"))).hexdigest()[:8]
+
+
 def html_page(title, assets, body, layout="layout-single"):
     return f"""<!doctype html>
 <html lang="zh-CN">
@@ -199,11 +204,11 @@ def html_page(title, assets, body, layout="layout-single"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<link rel="stylesheet" href="{assets}/style.css">
+<link rel="stylesheet" href="{assets}/style.css?v={VERSION}">
 </head>
 <body class="{layout}">
 {body}
-<script src="{assets}/app.js"></script>
+<script src="{assets}/app.js?v={VERSION}"></script>
 </body>
 </html>
 """

@@ -22,6 +22,7 @@ for page in OUT.rglob("*.html"):
         if target.startswith(("http://", "https://", "mailto:")):
             continue
         path, _, anchor = target.partition("#")
+        path = path.split("?")[0]
         dest = (page.parent / path).resolve() if path else page
         if ONLY and not dest.parent.exists():
             continue  # another lecture, not part of this build
