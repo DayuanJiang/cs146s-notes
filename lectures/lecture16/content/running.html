@@ -1,45 +1,72 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>人从干活的变成管理的，高风险的改动由人评审，上线的东西由人负责。</li>
-    <li>AI 裁判对照规格给运行打分，反复失败说明要改进工厂。</li>
-    <li>用自己过去的 PR 来比较模型和配置，比公开的基准测试更有用。</li>
-    <li>指标看成本、时间、人介入的次数和经过工厂的比例，不看代码行数和 token 数。</li>
-    <li>采用工厂要一步步来，从杂活开始，鼓励大家用，不强制。</li>
+    <li>人从自己干活变成安排和把关。上线的东西出了问题，负责的还是人。</li>
+    <li>agent 每次做完都由 AI 打分。老是不及格，说明该改的是工厂。</li>
+    <li>想比较两个模型，拿自己以前做过的任务去试，比看公开的测试分数更有用。</li>
+    <li>工厂做得好不好，看花了多少钱、用了多久、人插手了几次，不看写了多少行代码。</li>
+    <li>先从杂活开始。鼓励大家用，不要强迫。</li>
   </ul>
 </section>
 
 <section class="sec" id="people">
-  <h2>工厂里的任务和人</h2>
+  <h2>工厂做什么，人做什么</h2>
   {{fig 10 |}}
-  <p>工厂里跑的任务有五类：PR 评审，CI 失败，合并冲突，生产事故的初步调查，安全漏洞。</p>
+  <p>工厂里常做的活有五种：评审 PR，修失败的 CI，解决合并冲突，线上出事故时先做初步调查，处理安全漏洞。</p>
   {{fig 11 |}}
-  <p>人从干活的变成管理的：规划时同步参与，执行时让 agent 异步去做。评审按风险分派，安全、数据和支付归人管。agent 跑偏了，说明工厂需要改进。上线的东西始终由人负责。</p>
+  <p>人的角色像是从员工变成了经理：先和 agent 一起把计划定好，然后放手让它去做。</p>
+  <p>代码评审按风险来分。和安全、数据、付款有关的改动，由人来看。</p>
+  <p>agent 要是做偏了，除了改这一次的结果，还要想想工厂哪里该改进。不管代码是谁写的，上线以后负责的都是人。</p>
 </section>
 
 <section class="sec" id="measure">
   <h2>怎样判断工厂做得好不好</h2>
   {{fig 12 |}}
-  <p>每次运行都由 AI 裁判对照规格打分，检查分三类：能否构建并通过测试，结果是否符合规格，还有自定义的检查，比如有没有写多余的测试。通过了就开 PR，没通过就否决、让 agent 改了再来，反复失败就要改进工厂。Spotify 的后台 agent 系统 Honk 也有<a href="https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3">这样的裁判</a>，它拿改动对照最初的 prompt，否决了大约四分之一的会话。被否决以后，agent 大约有一半能改对，最常见的否决原因是做了 prompt 以外的事。</p>
+  <p>agent 每次做完，都有一个 AI 裁判来打分。它看三件事：</p>
+  <ul>
+    <li>代码能不能构建，测试过没过。</li>
+    <li>做出来的，是不是方案里要的。</li>
+    <li>自己另外加的检查，比如有没有写一堆多余的测试。</li>
+  </ul>
+  <p>通过了就开 PR，没通过就打回去重做。老是通不过，就要回头改进工厂。</p>
+  <p>Spotify 的后台 agent 也有<a href="https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3">这样的裁判</a>，大约四分之一的任务会被它打回。打回以后，大约一半能改对。最常见的毛病，是 agent 做了没让它做的事。</p>
   <aside class="supp">
-    <p>图上写的是每次运行都打分。Warp 在<a href="https://www.warp.dev/blog/using-llm-as-a-judge-scoring-to-measure-your-software-factory">介绍打分的文章</a>里说，不一定要给每次运行打分，因为打分本身要花钱，可以抽样，他们自己的打分大约占 token 总成本的 3%。Spotify 也说明，他们还没有专门评测过这个裁判。</p>
+    <p>图上说每次都打分。Warp 在<a href="https://www.warp.dev/blog/using-llm-as-a-judge-scoring-to-measure-your-software-factory">一篇文章</a>里说，也可以只抽一部分来打，因为打分本身要花钱，他们大约把 3% 的 token 费用花在这上面。Spotify 也承认，还没有专门检验过这个裁判准不准。</p>
   </aside>
   {{fig 13 |}}
-  <p>自己的基准测试比公开的好用：过去的 PR 是真实的任务，结果也已经知道。把同一批任务在隔离的环境里重放给两种配置（模型加上运行它的程序），再比较质量和成本。图上的例子是加一道对抗式评审（adversarial review，让另一个 agent 专门挑错）：成本增加 140%，质量提高 7.5%，结论是「所以大概不用」。图上没有写这组数字的出处。</p>
+  <p>想知道哪个模型、哪种配置更好用，就拿自己以前的 PR 来试。这些任务是真实的，结果好不好也早就知道了。让两种配置各做一遍，比一比谁做得好、谁花得少。</p>
+  <p>图上有一个例子：多加一个 AI 评审，专门挑毛病。质量提高了 7.5%，花费却多了 140%，所以大概不值得。图上没有写这组数字从哪里来。</p>
   <aside class="supp">
-    <p>阅读材料里的 <a href="https://warp.dev/factories/benchmarks/warpbench">WarpBench</a> 就是这样一个基准。Warp 从过去的运行里挑了 30 个任务，恢复当时的代码，固定工厂的配置，换不同的模型重跑，质量由模型打分。跑一轮花了约 2,130 美元，所以他们建议有新模型或者改动较大时再跑。</p>
+    <p>阅读材料里的 <a href="https://warp.dev/factories/benchmarks/warpbench">WarpBench</a> 就是这样做的。Warp 从以前的任务里挑了 30 个，换不同的模型重做，再让模型来打分。跑一轮要花大约 2,130 美元，所以他们建议有了新模型或者改动比较大时再跑。</p>
   </aside>
   {{fig 14 |}}
-  <p>衡量工厂看四个数：每个 PR 的成本，周期时间（cycle time，一项改动从开始到交付用多久），每个 PR 里人介入的次数，合并的 PR 里有多大比例经过了工厂。代码行数和 token 数不用来衡量。Warp 的创始人 Zach Lloyd <a href="https://www.warp.dev/blog/rolling-out-software-factories">说</a>，公司改用工厂的做法以后，每个 PR 的成本在下降；不同来源给出的具体数字不一致，所以这里只当作趋势来看。</p>
+  <p>工厂做得好不好，看四个数：</p>
+  <ul>
+    <li>做一个 PR 花多少钱。</li>
+    <li>从开始到交付用多久。</li>
+    <li>每个 PR 要人插手几次。</li>
+    <li>合并的 PR 里，有多大比例是工厂做的。</li>
+  </ul>
+  <p>写了多少行代码、用了多少 token，都不算数。</p>
+  <p>Warp 的创始人 Zach Lloyd <a href="https://www.warp.dev/blog/rolling-out-software-factories">说</a>，改用工厂以后，他们每个 PR 的花费在下降。具体降了多少，几个地方给的数字对不上，所以这里只说趋势。</p>
 </section>
 
 <section class="sec" id="adopt">
   <h2>怎样搭，从哪里开始</h2>
   {{fig 15 |}}
-  <p>搭工厂有两种方式。第一种叫 Frankenstein（取自小说《弗兰肯斯坦》，里面的怪人是拼起来的）：把现有的流程拼在一起，比如 Claude 的自动化任务和 Devin。第二种叫基础设施即代码（infrastructure-as-code）：工厂的完整定义都写成代码，就像 Terraform（用代码描述云上资源的工具）那样，Warp 是一个例子。这时工厂是仓库里一份有版本的文件，可以看改了什么，可以评审，也可以回滚。</p>
+  <p>搭工厂有两种办法。</p>
+  <p>第一种是拼起来：手上有什么就用什么，比如 Claude 的自动任务加上 Devin。图上叫它 Frankenstein，就是小说里那个拼出来的怪人。</p>
+  <p>第二种是把整个工厂写成代码，放在仓库里，英文叫 infrastructure as code，Warp 就是这样做的。好处是改了什么看得见，合并之前可以评审，改坏了可以退回去。</p>
   <aside class="supp">
-    <p><a href="https://docs.warp.dev/factories/factory-as-code/">Warp 的工厂定义</a>是一组 YAML 和 Markdown 文件，从 <code>factory.yaml</code> 开始，写明有哪些 agent、什么事件触发它们、在什么机器上运行、怎样打分。阅读材料里有一个把 issue 一路做成 PR 的<a href="https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr">完整例子</a>。</p>
+    <p><a href="https://docs.warp.dev/factories/factory-as-code/">Warp 的工厂</a>就是一组配置文件，写明有哪些 agent、什么时候启动、在哪里运行、怎样打分。阅读材料里有一个<a href="https://github.com/warpdotdev/warp-factory-examples/tree/main/examples/sdlc-issue-to-pr">完整例子</a>，把一个 issue 一路做成 PR。</p>
   </aside>
   {{fig 16 |}}
-  <p>采用工厂分三步：爬、走、跑。爬，是在标准统一、测试做得好的仓库里自动化杂活，比如分诊、评审、修 Sentry 报的错、修好失败的 CI；走，是在一个简单的产品上跑通一条从头到尾的工厂；跑，是用到复杂的仓库。让大家在本来就用的 Slack、Linear、GitHub 里给工厂派活，不用另开一个新网站，鼓励但不强制。风险分级决定哪些还要人评审：低风险的改动自动批准，高风险的交给人。</p>
+  <p>不用一开始就全面铺开，可以分三步走：</p>
+  <ul>
+    <li>先挑测试写得好的仓库，让工厂做杂活，比如整理 issue、评审 PR、修失败的 CI。</li>
+    <li>再选一个简单的产品，让工厂从头做到尾。</li>
+    <li>最后才用到复杂的仓库上。</li>
+  </ul>
+  <p>大家平时在 Slack、Linear 还是 GitHub 里工作，就让他们在那里派活，不用再学一个新网站。可以鼓励，但不要强迫。</p>
+  <p>风险低的改动可以自动通过，风险高的还是要人看。</p>
 </section>
