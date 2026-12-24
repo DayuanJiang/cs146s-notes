@@ -1,79 +1,81 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>一条告警可以在没人醒着的时候变成草稿 PR，最后评审和合并的还是人。</li>
-    <li>信任来自对话记录：拿出证据，碰到任务边界时先问，承认估计错了。</li>
-    <li>平台的第二版从零权限开始，每项权限都要检查，规则跟着数据走。</li>
-    <li>另一家公司 Standard Agents 的平台和 Cloudflare OS 第一版面对同样的四个需求，做法也相近。</li>
-    <li>怎样验证、何时打断人、多人共用时用谁的权限，都还没有答案。</li>
+    <li>系统报了警，agent 可以自己查、自己改，开出一个草稿 PR。看代码和合并还是由人来。</li>
+    <li>agent 拿得出证据，超出任务的事先问人，估错了就承认，人才会信任它。</li>
+    <li>平台的第二版里，一开始什么权限都没有，每用一项都要检查。</li>
+    <li>不逐行读代码怎么知道它对不对，什么时候该问人，这些都还没有答案。</li>
   </ul>
 </section>
 
 <section class="sec" id="alert">
-  <h2>从告警到 PR</h2>
+  <h2>从报警到 PR</h2>
   {{fig 28 |}}
-  <p>这条流水线来自 Cloudflare 的试点，在大家醒来之前，就把一条告警变成了一个草稿 MR。前五步由 agent 做，第六步交给人。</p>
+  <p>这是 Cloudflare 试点时的例子。系统报警的时候大家还没醒，等人醒来，草稿 MR（GitLab 里的 PR）已经开好了。</p>
+  <p>前五步都是 agent 做的，最后一步交给人。</p>
   <ol>
-    <li><b>发现</b>（Detect）：告警唤醒一个工作区</li>
-    <li><b>弄懂</b>（Understand）：查调用链、部署记录和负责相关功能的代码</li>
-    <li><b>修改</b>（Change）：复现问题，修好，加一个测试</li>
-    <li><b>验证</b>（Verify）：跑测试和代码检查，再做 AI 评审</li>
-    <li><b>交回</b>（Hand back）：草稿 MR 加一份摘要</li>
-    <li><b>人</b>（Human）：评审、合并，或者让它换个方向</li>
+    <li>报警叫醒一个工作区。</li>
+    <li>先弄清出了什么事：请求经过了哪里，最近部署过什么，哪些代码管这个功能。</li>
+    <li>把问题重现出来，修好，再加一个测试。</li>
+    <li>跑测试和代码检查，再让 AI 评审一遍。</li>
+    <li>交回一个草稿 MR，附上一份摘要。</li>
+    <li>人来看，决定合并，或者让它换个方向。</li>
   </ol>
 </section>
 
 <section class="sec" id="good">
-  <h2>好的委托里，agent 会说什么话</h2>
+  <h2>agent 怎么说话，人才敢把活交给它</h2>
   {{fig 29 |}}
-  <p>人对 agent 的信任，来自它在对话记录里说的话，图上三句由试点里的对话改写而成。</p>
+  <p>人信不信任 agent，要看它在对话里怎么说。图上的三句话，是从试点的对话改写来的。</p>
   <ul>
-    <li><b>拿出证据</b>：「已完成：修复前跑 50 次失败 7 次，修复后跑 200 次失败 0 次，原因是共用了一个临时目录」</li>
-    <li><b>碰到任务边界时先问</b>：「这会改动一个公开的 API，任务里没有提到，继续，还是另开一个 issue？」</li>
-    <li><b>承认估计错了</b>：「提醒一下，改动范围是先前估计的 4 倍，小范围地修，重构，还是停下？」</li>
+    <li><b>拿得出证据。</b>它说修好了，还给出数字：修之前跑 50 次失败 7 次，修之后跑 200 次没有失败。</li>
+    <li><b>超出任务的事，先问。</b>它发现这样改会动到一个公开的 API，任务里没有提过。它就问：继续做，还是另开一个 issue？</li>
+    <li><b>估错了就承认。</b>要改的东西是它原先估计的 4 倍。它主动说出来，让人选：小修、重构，还是停下。</li>
   </ul>
 </section>
 
 <section class="sec" id="v2">
-  <h2>Cloudflare OS：从第一版到第二版</h2>
+  <h2>Cloudflare OS 的第二版改了什么</h2>
   {{fig 31 |}}
-  <p>第一版是放在容器里的一个 harness（让模型反复调用工具、直到做完任务的外层程序），第二版变成了一个操作系统，并且已经开源。图上列了四点。</p>
+  <p>第一版是在容器里跑一个程序，让模型反复调用工具，直到做完任务。这种程序英文叫 harness。</p>
+  <p>第二版做成了一个操作系统，已经开源。改动有四点，前三点都和权限有关：</p>
   <ul>
-    <li><b>从零开始</b>（Start with nothing）：默认没有任何权限</li>
-    <li><b>守门的 Worker</b>（Gatekeeper Workers）：使用每项权限都要按规则检查</li>
-    <li><b>规则跟着数据走</b>（Policy follows data）：私有的数据一直是私有的</li>
-    <li><b>应用就是 Worker</b>（Apps are Workers）：每个应用有自己的 SQLite</li>
+    <li>一开始什么权限都没有。</li>
+    <li>每用一项权限，都有专门的程序按规则检查。</li>
+    <li>规则跟着数据走，私有的数据一直是私有的。</li>
+    <li>每个应用都是一个单独的程序，有自己的数据库。</li>
   </ul>
   <aside class="supp">
-    <p><a href="https://blog.cloudflare.com/cloudflare-os">介绍第二版的博客</a>说得更具体。Gatekeeper 位于平台和一个外部服务之间，保管凭证，例如可以限定 agent 只能读某一个仓库的 issue。「规则跟着数据走」指系统记下 agent 读过的每一项资源，别人要打开这个工作区或看它的产出时，先核对那个人能不能看这些资源。</p>
+    <p>检查权限的程序能管到多细？<a href="https://blog.cloudflare.com/cloudflare-os">介绍第二版的博客</a>里有个例子：agent 只能读某一个仓库的 issue。系统还会记下 agent 读过什么，别人想打开这个工作区，要先核对那个人能不能看这些内容。</p>
   </aside>
 </section>
 
 <section class="sec" id="takeaways">
-  <h2>要点和没有解决的问题</h2>
+  <h2>要记住什么，还有哪些问题没有答案</h2>
   {{fig 32 |}}
   <p>如果明天就要动手搭一个，要记住的还是<a href="principles.html#seven">那七条原则</a>。</p>
   {{fig 33 |}}
-  <p>Standard Agents 的 Justin Schroeder 在 Cloudflare Connect 2026 大会的<a href="https://www.youtube.com/watch?v=VBsqp3NutAE">演讲</a>里说：「大家搭的东西都差不多。」图上拿 Standard Agents 和 Cloudflare OS 第一版对比，四个需求相同，做法也相近。</p>
+  <p>别的公司也是这样做的吗？Standard Agents 的 Justin Schroeder 在<a href="https://www.youtube.com/watch?v=VBsqp3NutAE">演讲</a>里说：「大家搭的东西都差不多。」</p>
+  <p>图上拿这家公司和 Cloudflare 的第一版来比。四个需求一样，做法也很接近：</p>
   <ul>
-    <li><b>持久的状态</b>：前者每个线程一个 Durable Object，后者每个工作区一个 agent</li>
-    <li><b>自己醒来</b>：前者在 SQLite 里排一个闹钟（alarm，到时间叫醒 Durable Object 的功能）队列，后者的 <code>schedule()</code> 建在一个闹钟上</li>
-    <li><b>部署新版本后继续运行</b>：前者有一个看护程序（watchdog）重新触发闹钟，后者每次醒来都核对一遍</li>
-    <li><b>运行不可信的代码</b>：前者用 Dynamic Workers（运行时临时创建的 Worker），后者用 Code Mode 和沙箱</li>
+    <li><b>记住做到哪里。</b>Standard Agents 按对话记，Cloudflare 按工作区记。</li>
+    <li><b>自己醒来。</b>两家都靠定好的闹钟叫醒 agent。</li>
+    <li><b>更新版本以后接着做。</b>Standard Agents 另有一个程序盯着，闹钟没响，就补响一次。Cloudflare 是每次醒来都核对一遍。</li>
+    <li><b>运行信不过的代码。</b>两家都给这种代码准备了单独的运行环境。</li>
   </ul>
   <aside class="supp">
-    <p>Standard Agents 是 Schroeder 的公司，它的 agent 平台也<a href="https://www.cloudflare.com/connect/2026/session/building-durable-agents-with-durable-objects">完全搭在 Cloudflare 上</a>。一个 Durable Object <a href="https://developers.cloudflare.com/durable-objects/api/alarms/">同一时间只能设一个闹钟</a>，所以要排队。Schroeder 还说，更新代码时，Durable Object 常常运行到一半就停掉，下一个闹钟可能因此不响，要再用一个 Durable Object 盯着它，也就是图上的看护程序。</p>
+    <p>闹钟为什么会不响？<a href="https://www.cloudflare.com/connect/2026/session/building-durable-agents-with-durable-objects">Schroeder 说</a>，更新代码的时候，agent 常常运行到一半就停掉，下一个闹钟可能因此不响。Standard Agents 是 Schroeder 的公司，它的平台也完全搭在 Cloudflare 上。</p>
   </aside>
   {{fig 34 |}}
-  <p>还有六个问题没有解决。</p>
+  <p>还有六个问题没有解决：</p>
   <ul>
-    <li><b>验证</b>（Verification）：不逐行读代码，怎样知道它是对的</li>
-    <li><b>打断的规则</b>（Interrupt policy）：什么时候该问人，什么时候该自己决定</li>
-    <li><b>信息流控制</b>（Information-flow control）：数据可以去哪里</li>
-    <li><b>多人共用时的权限</b>（Multiplayer authority）：三个人用一个 agent，按谁的权限</li>
-    <li><b>只发生一次的副作用</b>（Exactly-once side effects）：发邮件、部署这类操作，怎样安全地重试</li>
-    <li><b>自我修复的环境</b>（Self-healing environments）：工作区能自己修好自己</li>
+    <li>不逐行读代码，怎么知道它是对的？</li>
+    <li>什么时候该问人，什么时候可以自己决定？</li>
+    <li>数据可以送到哪里去？</li>
+    <li>三个人一起用一个 agent，它该按谁的权限做事？</li>
+    <li>发邮件和部署失败了要重试，怎么保证不会做两遍？</li>
+    <li>工作区出了问题，怎么让它自己修好？</li>
   </ul>
   {{fig 35 |}}
-  <p>后台 agent 是一个分布式系统的问题，里面装着一个语言模型。到了这一步，它不再是助手，开始成为一个系统。</p>
+  <p>后台 agent 里面装着一个语言模型，要解决的却是分布式系统的问题，比如程序崩溃了怎么接着做。到了这一步，它就从一个助手变成了一个系统。</p>
 </section>

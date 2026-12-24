@@ -1,12 +1,12 @@
 <section class="sec" id="thesis">
   <h2>先看结论</h2>
-  <p class="lead-in">要让编程 agent 发挥最大的作用，就要<mark>自己掌握它的配置</mark>。定制的办法有四种：行为说明文件（<code>CLAUDE.md</code> 或 <code>AGENTS.md</code>）、钩子、技能、子 agent。</p>
+  <p class="lead-in">想让编程 agent 发挥最大的作用，就要<mark>自己掌握它怎么配置</mark>。办法有四种：写说明文件，加钩子，写技能，用子 agent。</p>
   <ul class="takeaways">
-    <li><code>AGENTS.md</code> 是写给 agent 看的 README，写项目概况、命令、代码风格、测试和安全，长度控制在 300 行以内。</li>
-    <li>钩子（hook）是在规定的事件发生时自动运行的脚本，可以用来拦住敏感的操作、格式化代码、运行测试。</li>
-    <li>技能（skill）把常用的 prompt 存成文件，交给 agent 执行。</li>
-    <li>子 agent（subagent）在单独的上下文里做一项工作，只把最后一条消息交回来。</li>
-    <li>MCP（Model Context Protocol，让 agent 用统一的方式调用外部工具的协议）服务器把 agent 接到 Jira、Notion、Datadog 这类外部软件上。</li>
+    <li>说明文件叫 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>，是写给 agent 看的 README。控制在 300 行以内。</li>
+    <li>钩子（hook）是到了规定的时刻就自动运行的脚本。比如 agent 要做敏感的操作，它可以拦住。</li>
+    <li>技能（skill）是存成文件的常用 prompt，交给 agent 照着做。</li>
+    <li>子 agent（subagent）在单独的上下文里做一件事，只交回最后一条消息。</li>
+    <li>想让 agent 用上 Jira、Notion 这类外部软件，就接一个 MCP（Model Context Protocol，让 agent 调用外部工具的统一协议）服务器。</li>
   </ul>
   <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注，以及课程公开的作业说明。带底色、标着「补充」的框是另外查资料加的内容。</p>
 </section>
@@ -14,14 +14,15 @@
 <section class="sec" id="modules">
   <h2>按部分阅读</h2>
   <div class="modlist">
-    <a href="files.html"><span class="m">第一部分</span><span><b>为什么要定制，AGENTS.md 怎么写</b><p>MCP 的另外四个好处，四种定制的办法，AGENTS.md 的结构和作业说明里的要求。</p></span></a>
-    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>钩子、技能、子 agent 和 MCP 服务器</b><p>每一种适合做什么，它们和 AGENTS.md 在上下文里的顺序。</p></span></a>
+    <a href="files.html"><span class="m">第一部分</span><span><b>为什么要定制，AGENTS.md 怎么写</b><p>MCP 还有哪些好处，定制 agent 有哪四种办法，AGENTS.md 里该写什么。</p></span></a>
+    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>钩子、技能、子 agent 和 MCP 服务器</b><p>每一种适合做什么，上下文里的东西按什么顺序放。</p></span></a>
   </div>
 </section>
 
 <section class="sec" id="practice">
   <h2>动手练习</h2>
-  <p>找一个别人写的、自己不熟悉的开源仓库，先弄清它怎样构建、测试和运行，有哪些没有写明的约定，再给它写一份 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>。写好后让 agent 带着这份文件做两个小任务，看它有没有用里面的命令、遵守里面的约定，再提出一处改进。做得好的文件覆盖作业要求的五项内容，命令准确，每一行都是这个仓库特有的，篇幅大约一页。</p>
+  <p>找一个别人写的、你不熟悉的开源仓库。先弄清它怎样构建、测试和运行，有哪些没有写明的约定。再给它写一份 <code>AGENTS.md</code> 或 <code>CLAUDE.md</code>。</p>
+  <p>写好以后，让 agent 带着这份文件做两个小任务。看它有没有用里面的命令、守里面的约定，再说出文件里一处可以改进的地方。</p>
   <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week4">第 4 周的作业说明</a></p>
 </section>
 

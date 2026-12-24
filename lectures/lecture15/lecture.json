@@ -3,36 +3,36 @@
   "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 15 讲整理，配图来自该课程的材料。这一讲的内容来自嘉宾 Rajesh Bhatia。",
   "nav": [
     ["index", "总览"],
-    ["shift", "一 从辅助到委托"],
+    ["shift", "一 把活交出去"],
     ["architecture", "二 一张架构图"],
     ["principles", "三 七条原则"],
-    ["pipeline", "四 流水线和第二版"]
+    ["pipeline", "四 例子和第二版"]
   ],
   "pages": {
     "index": {
       "eyebrow": "第 15 讲 · Cloudflare 的后台 agent",
       "title": "离开笔记本电脑：<br>Cloudflare 怎样搭后台 agent",
-      "lede": "agent 从笔记本电脑搬到云端，要补上哪些东西。Cloudflare 用什么架构来做，做完之后留下了哪些原则。"
+      "lede": "agent 从笔记本电脑搬到云端，要补上哪些东西，Cloudflare 是怎么做的，又留下了哪些原则。"
     },
     "shift": {
       "eyebrow": "第一部分",
-      "title": "从辅助到委托：<br>笔记本电脑成了瓶颈",
-      "lede": "把任务整个交给 agent 和让它在旁边帮忙有什么不同，笔记本电脑原来替 agent 做了哪些事。"
+      "title": "把活整个交给 agent，<br>先要离开笔记本电脑",
+      "lede": "让 agent 在旁边帮忙，和把活整个交给它，有什么不同。笔记本电脑原来替它做了哪些事。"
     },
     "architecture": {
       "eyebrow": "第二部分",
-      "title": "一张架构图，<br>六项工作",
-      "lede": "笔记本电脑原来做的六项工作，在 Cloudflare 的后台 agent 平台里分别由哪个部件来做。"
+      "title": "一张架构图，<br>六件事",
+      "lede": "笔记本电脑原来做的六件事，搬到云端以后，分别由哪个部分来做。"
     },
     "principles": {
       "eyebrow": "第三部分",
-      "title": "架构背后的<br>七条原则",
-      "lede": "搭完这套系统之后留下来的七条原则各是什么，怎样用在工具上和成群的 agent 上。"
+      "title": "留下来的<br>七条原则",
+      "lede": "Cloudflare 搭完后台 agent 平台，留下来的七条原则各是什么，用起来是什么样子。"
     },
     "pipeline": {
       "eyebrow": "第四部分",
-      "title": "从告警到 PR，<br>从第一版到第二版",
-      "lede": "一条自动修问题的流水线怎样走，好的委托是什么样子，平台的第二版改了什么，还有哪些问题没有解决。"
+      "title": "从报警到 PR，<br>从第一版到第二版",
+      "lede": "大家还没醒，agent 怎样把问题修好。平台的第二版改了什么，还有哪些问题没有答案。"
     }
   }
 }

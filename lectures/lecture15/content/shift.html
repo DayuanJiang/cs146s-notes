@@ -1,51 +1,60 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>委托的单位是一个任务，收回来的是带证据的 PR，运行的地方是不会休眠的基础设施。</li>
-    <li>委托出去的 agent 出了错，没有人会发现，除非事先为此做了设计。</li>
-    <li>Cloudflare 的瓶颈是笔记本电脑：盖子不能合，agent 还在跑。</li>
-    <li>笔记本电脑同时在做六项工作：触发、状态、计算、身份、网络、监督。</li>
+    <li>交给后台 agent 的是一整个任务，收回来的是一个 PR，还带着证据。</li>
+    <li>没有人盯着，agent 出了错就没人知道，所以要事先想好怎么发现。</li>
+    <li>在 Cloudflare，麻烦出在笔记本电脑上：agent 还在跑，盖子就不能合。</li>
+    <li>笔记本电脑一直在替 agent 做六件事。搬到云端，每一件都要有别的东西来做。</li>
   </ul>
 </section>
 
 <section class="sec" id="blocks">
-  <h2>Cloudflare 有哪些现成的零件</h2>
+  <h2>Cloudflare 手上有哪些现成的服务</h2>
   {{fig 2 |}}
-  <p>后面讲的平台，搭在 Cloudflare 自己的几类服务上，底层是覆盖全球的网络和 GPU。计算有三种：<a href="https://developers.cloudflare.com/workers/">Workers</a>（代码在 Cloudflare 的全球网络上运行，不用管服务器）、<a href="https://developers.cloudflare.com/durable-objects/">Durable Objects</a>（自带存储的 Worker）和 <a href="https://developers.cloudflare.com/containers/">Containers</a>（容器）。存储也有三种：KV 存键值对，R2 存文件，D1 是 SQL 数据库。模型有 Kimi、GLM、DeepSeek，还有 Cloudflare 自己的 Clef 和 Clairic。</p>
+  <p>Cloudflare 正在搭一套给 agent 用的云服务。图上是几类现成的服务，有跑代码的，有存数据的，也有模型。这一讲说的平台就是用它们搭起来的。</p>
+  <p>这些名字里，后面常用到的有两个。一个是<a href="https://developers.cloudflare.com/containers/">容器</a>，agent 在里面动手干活。另一个叫 <a href="https://developers.cloudflare.com/durable-objects/">Durable Object</a>，agent 的对话和计划存在里面。</p>
   <aside class="supp">
-    <p>读懂这一讲，最要紧的是 Durable Object。每个 Durable Object 有一个<a href="https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/">全球唯一的名字</a>和只归自己用的存储，收到请求时很快启动，空闲时关掉；Cloudflare 的做法是<a href="https://developers.cloudflare.com/agents/">每个 agent 就是一个 Durable Object</a>。图上的两个自有模型各有专门的用途：<a href="https://developers.cloudflare.com/workers-ai/concepts/decision-models/">Clef</a> 在给定的选项里做选择，<a href="https://blog.cloudflare.com/clairic-extraction-model/">Clairic</a> 从内容里提取或推算具体的值。</p>
+    <p>Durable Object 可以理解成一小段带着自己存储的程序。每个都有<a href="https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/">全球唯一的名字</a>，有事的时候很快启动，没事的时候就关掉。Cloudflare 的做法是<a href="https://developers.cloudflare.com/agents/">每个 agent 就是一个 Durable Object</a>。</p>
   </aside>
 </section>
 
 <section class="sec" id="demo">
   <h2>一次没人盯着的演示</h2>
   {{fig 3 |}}
-  <p>任务是在聊天里用一句话交出去的：在 <a href="https://github.com/bhatiarajesh/cs146s-demo-shop">cs146s-demo-shop</a> 这个仓库里，找出最不稳定的测试（flaky test，代码没有变，却有时通过、有时失败），修好根本原因，开一个草稿 PR，再回到这里通知。后台 agent 答应之后，开始准备沙箱、克隆仓库，人就走开了。</p>
+  <p>这一讲的嘉宾 Rajesh Bhatia 在聊天里给 agent 派了一个活。在<a href="https://github.com/bhatiarajesh/cs146s-demo-shop">这个仓库</a>里找出最不稳定的测试，从根本上修好，开一个草稿 PR，再回来说一声。agent 说要几分钟，人就走开了。</p>
+  <p>不稳定的测试英文叫 flaky test：代码没有变，它却有时通过，有时失败。</p>
   {{fig 4 |}}
-  <p>几分钟后，结果回到了同一个聊天线程，图上用的是试跑时的结果：草稿 PR 已经开好，还没有合并。最不稳定的是 checkout.test.js，在主分支上跑 50 次，失败 21 次，原因是几个测试共用一个临时文件夹，每次调用都会把它清空，同时运行的测试就删掉了彼此的收据。修好以后，做修改的会话报告 50 次全部通过，发消息的 agent 又自己跑了 20 次，没有失败。全程没有人看着，重点就在这里。</p>
+  <p>几分钟后，agent 在同一个聊天里回话了：草稿 PR 已经开好，还没有合并。</p>
+  <p>问题出在哪里？几个测试共用一个临时文件夹，每次调用都会把它清空。测试同时跑的时候，就删掉了彼此存的收据。</p>
+  <p>修之前跑 50 次，失败了 21 次。修好以后，改代码的那个会话报告 50 次全部通过。来回话的 agent 又自己跑了 20 次，也没有失败。</p>
+  <p>整个过程没有人看着，要演示的就是这一点。图上用的是试跑时的结果。</p>
   <aside class="supp">
-    <p>这个测试是为演示<a href="https://github.com/bhatiarajesh/cs146s-demo-shop">故意写成不稳定的</a>，图上的结果对应仓库里的 <a href="https://github.com/bhatiarajesh/cs146s-demo-shop/pull/1">PR #1</a>。</p>
+    <p>这个测试是为了演示<a href="https://github.com/bhatiarajesh/cs146s-demo-shop">故意写成不稳定的</a>。图上的结果就是仓库里的 <a href="https://github.com/bhatiarajesh/cs146s-demo-shop/pull/1">PR #1</a>。</p>
   </aside>
 </section>
 
 <section class="sec" id="delegate">
-  <h2>辅助和委托的差别</h2>
+  <h2>让 agent 帮忙，和把活整个交给它</h2>
   {{fig 6 |}}
-  <p>辅助（assisted）帮人打字，委托（delegated）帮人交付。委托时，交出去的是一个任务，收回来的是带证据的 PR，agent 跑在不会休眠的基础设施上。人从参与每一步（in the loop）变成在一旁看着整个过程（on the loop），最稀缺的东西从打字变成了注意力。最后一行最要紧：辅助时出了错，人自己会发现；委托时没有人会发现，除非事先为此做了设计。</p>
+  <p>让 agent 在旁边帮忙，英文叫 assisted。人说一句，它改一点，出了错人自己会看到。</p>
+  <p>把活整个交给它，英文叫 delegated。交出去的是一个任务，收回来的是一个 PR，还带着证据。以前最费的是打字，现在最缺的是人的注意力。</p>
+  <p>最要紧的是图上最后一行。没有人盯着，agent 出了错就没人知道，除非事先想好怎么发现。</p>
 </section>
 
 <section class="sec" id="laptop">
-  <h2>瓶颈是笔记本电脑</h2>
+  <h2>麻烦出在笔记本电脑上</h2>
   {{fig 7 |}}
-  <p>让大家用起来，在 Cloudflare 已经不成问题：研发部门 <a href="https://cloudflare.net/files/doc_financials/2026/q1/CORRECTED-TRANSCRIPT-Cloudflare-Inc-NET-US-Q1-2026-Earnings-Call-7-May-2026-5-00-PM-ET.pdf">97%</a> 的人在用 AI 编程工具，截至 2026 年 10 月的 90 天里有 <a href="https://www.cloudflare.com/connect/2026/session/customer-zero-how-cloudflare-runs-ai-engineering-for-5-000-employees">5,400 人</a>用过公司的 AI 工具，3 月以来 AI 做了 100 多万次代码评审。瓶颈是笔记本电脑：agent 还在上面跑，盖子就不能合，有人只好捧着半开的电脑在办公室里走。</p>
+  <p>在 Cloudflare，让大家用上 AI 不成问题。研发部门有 <a href="https://cloudflare.net/files/doc_financials/2026/q1/CORRECTED-TRANSCRIPT-Cloudflare-Inc-NET-US-Q1-2026-Earnings-Call-7-May-2026-5-00-PM-ET.pdf">97%</a> 的人在用 AI 编程工具。截至 2026 年 10 月的 90 天里，有 <a href="https://www.cloudflare.com/connect/2026/session/customer-zero-how-cloudflare-runs-ai-engineering-for-5-000-employees">5,400 人</a>用过公司的 AI 工具。</p>
+  <p>卡住他们的是笔记本电脑。agent 在电脑上跑，盖子一合它就停了。所以有人只好半开着电脑，捧着它在办公室里走。</p>
   {{fig 8 |}}
-  <p>笔记本电脑一直在悄悄做六项工作，下一部分的架构图就按这六项来讲。</p>
+  <p>笔记本电脑一直在替 agent 做六件事，只是没有人留意。</p>
   <ul>
-    <li><b>触发</b>（Trigger）：人按下回车</li>
-    <li><b>状态</b>（State）：硬盘，和终端里往上翻能看到的历史输出</li>
-    <li><b>计算</b>（Compute）：CPU 和风扇</li>
-    <li><b>身份</b>（Identity）：密钥和 cookie</li>
-    <li><b>网络</b>（Network）：VPN</li>
-    <li><b>监督</b>（Supervision）：人的眼睛</li>
+    <li><b>触发。</b>人按下回车，agent 就开始干活。</li>
+    <li><b>状态。</b>做到哪里了，记在硬盘上，在终端里往上翻也能看到。</li>
+    <li><b>计算。</b>跑代码用的是这台电脑的 CPU。</li>
+    <li><b>身份。</b>密钥和登录信息都在这台电脑里。</li>
+    <li><b>网络。</b>连网用的是电脑上的 VPN。</li>
+    <li><b>监督。</b>人用眼睛盯着它。</li>
   </ul>
+  <p>搬到云端，这六件事都要有别的东西来做。下一部分的图就一件一件地讲。</p>
 </section>

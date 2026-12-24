@@ -1,12 +1,12 @@
 <section class="sec" id="thesis">
   <h2>先看结论</h2>
-  <p class="lead-in">真实的编程 agent 里，第 1 讲的那个循环还在，外面多了一层 harness，也就是包在模型外面的整套程序和提示词。<mark>用户打的一句话只占请求的一小部分，其余的由 harness 放进去：工具的定义、系统提示词、项目的说明文件</mark>。</p>
+  <p class="lead-in">真实的编程 agent 里，还是第 1 讲的那个循环，只是外面多了一层 harness，也就是模型以外的整套程序和提示词。<mark>用户打的一句话，只占请求的一小部分。其余的都是 harness 放进去的，比如工具的说明和系统提示词。</mark></p>
   <ul class="takeaways">
-    <li>harness 常见的部分有八个：系统提示词、配置文件、工具列表、计划模式、子 agent、技能、钩子（hook，在固定时机运行的代码或提示词）、上下文压缩。</li>
-    <li>工具的名字、说明和参数都是提示词的一部分，无关的内容越多，agent 越容易做不好。</li>
+    <li>harness 常见的部分有八个，比如工具列表、计划模式和子 agent。</li>
+    <li>工具的名字、说明和参数也是提示词。无关的内容越多，agent 越容易做不好。</li>
     <li>系统提示词由 harness 写好，CLAUDE.md 和 AGENTS.md 由用户自己写。</li>
-    <li>计划模式、技能和压缩靠放进一段提示词来实现，子 agent 靠一次工具调用来启动。</li>
-    <li>现在的趋势是简单：工具少而强，提示词越来越短。</li>
+    <li>计划模式、技能和压缩，靠的都是放进一段提示词。子 agent 靠一次工具调用来启动。</li>
+    <li>现在的趋势是简单：工具少而能干，提示词越来越短。</li>
   </ul>
   <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容、讲解时说的话和课程公开的提示词文件。带底色、标着「补充」的框是另外查资料加的内容。</p>
 </section>
@@ -14,14 +14,22 @@
 <section class="sec" id="modules">
   <h2>按部分阅读</h2>
   <div class="modlist">
-    <a href="harness.html"><span class="m">第一部分</span><span><b>每次请求里都带着什么</b><p>harness 的组成，怎样截下请求来看，工具列表、系统提示词和配置文件。</p></span></a>
-    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>用到时才启用的五种机制</b><p>计划模式、技能、子 agent、钩子、上下文压缩，以及设计 harness 的三条原则。</p></span></a>
+    <a href="harness.html"><span class="m">第一部分</span><span><b>每次请求里都带着什么</b><p>harness 有哪些部分，怎样把请求截下来看，里面有什么。</p></span></a>
+    <a href="mechanisms.html"><span class="m">第二部分</span><span><b>用到时才启用的五种机制</b><p>从计划模式到上下文压缩，各做什么，以及设计 harness 的三条原则。</p></span></a>
   </div>
 </section>
 
 <section class="sec" id="practice">
   <h2>动手练习</h2>
-  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week1">第 1 周作业</a>是给 Claude Code 接上代理 mitmproxy，截下一次真实会话的请求，再逐段分析。会话要在自己的仓库里做，至少涉及两个文件，至少失败一次，并且有明确的计划。分析包括：系统提示词的每一段想要什么行为、防什么问题，工具有多少个、来自哪里，挑两个差别大的工具分析它们的设计，再看出错恢复、计划、子 agent 和上下文管理，最后写出会照搬哪两个设计、会改哪一个。做好的标准是每个判断都引用截下的请求，并标明是亲眼看到的还是推断的；引用之前要去掉密钥和私有内容。</p>
+  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week1">第 1 周作业</a>是给 Claude Code 接上一个叫 mitmproxy 的代理，截下一次真实会话的请求，再一段一段分析。</p>
+  <p>会话要在自己的仓库里做，有明确的计划，至少动到两个文件，至少失败一次。然后回答这些问题：</p>
+  <ul>
+    <li>系统提示词的每一段，想让模型怎样做，是防什么问题的？</li>
+    <li>有多少个工具，从哪里来？再挑两个差别大的，看它们是怎样设计的。</li>
+    <li>出了错，agent 怎样恢复？它怎样做计划、用子 agent、管理上下文？</li>
+    <li>哪两个设计你会照搬，哪一个你会改？</li>
+  </ul>
+  <p>每个判断都要引用截下来的请求，并写明是亲眼看到的，还是推断的。引用之前，先去掉密钥和私有内容。</p>
 </section>
 
 <section class="sec" id="sources">

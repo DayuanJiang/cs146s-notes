@@ -1,5 +1,5 @@
 {
-  "brand": "第 3 讲 · 用 RePPIT 做规格驱动开发",
+  "brand": "第 3 讲 · 先写方案，再写代码",
   "credit": "内容根据 Stanford CS146S: The Modern Software Developer 第 3 讲整理，配图来自该课程的材料。",
   "nav": [
     ["index", "总览"],
@@ -8,19 +8,19 @@
   ],
   "pages": {
     "index": {
-      "eyebrow": "第 3 讲 · 用 RePPIT 做规格驱动开发",
+      "eyebrow": "第 3 讲 · 先写方案，再写代码",
       "title": "先写清楚要做什么，<br>再让 agent 写代码",
-      "lede": "在一个大而陌生的代码库里做复杂的功能，怎样一步步把任务交给编程 agent。"
+      "lede": "代码库很大，功能又复杂，怎样一步步把任务交给编程 agent。"
     },
     "reppit": {
       "eyebrow": "第一部分",
-      "title": "RePPIT 的五步，<br>每一步让 agent 做什么",
-      "lede": "为什么随手写 prompt 不够用，RePPIT 的五步各让 agent 做什么、产出什么。"
+      "title": "RePPIT 的五步，<br>用一个任务走一遍",
+      "lede": "为什么随手写 prompt 不够用，怎样用五步给一个记账应用加一条趋势线。"
     },
     "usage": {
       "eyebrow": "第二部分",
-      "title": "管好上下文，<br>按任务的难度选做法",
-      "lede": "上下文窗口有多少真正好用，什么样的任务值得先研究、先计划，还有哪些现成的框架。"
+      "title": "管好上下文，<br>看任务有多难再选做法",
+      "lede": "上下文有多少真正好用，什么任务要先研究、先写计划，还有哪些现成的办法。"
     }
   }
 }

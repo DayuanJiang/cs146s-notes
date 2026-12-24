@@ -1,55 +1,72 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>Factory 的判断是，agent 的失败多数来自环境，新同事在同样的环境里也会吃力。</li>
-    <li>就绪程度看九个方面，分五个等级，一级的标准通过 80% 才能进下一级。</li>
-    <li>受欢迎和容易检查是两回事：Factory 给 CockroachDB 评了 4 级，给 Express 评了 2 级。</li>
-    <li>检查变好，agent 做得更多，工程师省下时间，又能继续改进检查。</li>
-    <li>可以从六件事开始，包括写 AGENTS.md、让一条命令跑完测试、加 pre-commit 钩子，图上估计要一个下午。</li>
+    <li>Factory 认为，agent 失败多半是环境的问题。新同事在这样的环境里也会吃力。</li>
+    <li>给代码库打分，看九个方面，分五级。一级的标准通过 80%，才能进下一级。</li>
+    <li>受欢迎和容易检查是两回事。Factory 给 CockroachDB 评了 4 级，给 Express 评了 2 级。</li>
+    <li>检查变好，agent 做得更多，省下的时间又能用来改进检查。</li>
+    <li>想改进自己的项目，可以先做六件事，图上估计要一个下午。</li>
   </ul>
 </section>
 
 <section class="sec" id="failures">
   <h2>三种常见的环境问题</h2>
   {{fig 19 |}}
-  <p>agent 的失败多数来自环境，这是 Factory 的判断，图上没有给出统计数字。没有 pre-commit 钩子，linter（检查代码写法的工具）5 秒能说清的问题，agent 要等 10 分钟的 CI 才知道；配置没有写成文档，agent 只能反复猜有哪些环境变量；构建步骤只在 Slack 里说过，agent 就没有办法检查自己的工作。新同事遇到这三种情况，同样会吃力。</p>
+  <p>Factory 认为，agent 失败多半是环境的问题。图上没有给出统计数字，举了三种情况：</p>
+  <ul>
+    <li>提交代码前没有自动检查。linter（检查代码写法的工具）5 秒能指出的毛病，agent 要等 10 分钟的 CI 才知道。</li>
+    <li>配置没有写成文档。有哪些环境变量，agent 只能猜，猜错了再猜。</li>
+    <li>怎样构建，只在 Slack 里说过。agent 找不到写下来的办法，就没法检查自己做得对不对。</li>
+  </ul>
+  <p>换成刚来的新同事，遇到这三种情况也会吃力。</p>
 </section>
 
 <section class="sec" id="score">
   <h2>九个方面，五个等级</h2>
   {{fig 20 |}}
-  <p>Factory 把就绪程度分成九个方面，每个方面都是 agent 需要能自己检查的一件事：代码风格和校验（写得规范吗）、构建系统（能编译吗）、测试（能用吗）、文档（这里的做法是什么）、开发环境（能复现吗）、可观测性（到底发生了什么）、安全（能放心上线吗）、任务发现（下一步该做什么）、产品和实验（帮到人了吗）。</p>
+  <p>Factory 会给代码库打分，看它适不适合 agent 工作，英文叫 Agent Readiness。打分看九个方面，每个方面是一个问题，agent 要能自己查到答案。</p>
+  <p>有些问题只和代码有关，比如能不能编译，能不能用。有些问题更大，比如下一步该做什么，做出来的东西有没有帮到人。</p>
   {{fig 21 |}}
-  <p>代码库分五个等级，一级的标准通过 80% 才能进下一级。从低到高是：Functional（代码能运行）、Documented（做法写下来了）、Standardized（检查强制执行）、Optimized（有度量）、Autonomous（不用人插手）。检查越多，agent 能自主做的事越多：1 级靠人来检查，3 级的检查自动运行并且强制执行，从 4 级开始反馈很快，适合让 agent 长时间独自工作。</p>
+  <p>代码库分五级，一级的标准通过 80%，才能进下一级。检查越多，agent 能自己做的事就越多。</p>
+  <ul>
+    <li>1 级：代码能运行，对不对靠人来查。</li>
+    <li>2 级：做法都写下来了。</li>
+    <li>3 级：检查自动运行，而且必须通过。</li>
+    <li>4 级：做得怎么样有数字可看，反馈也快。从这一级起，可以让 agent 长时间独自工作。</li>
+    <li>5 级：不用人插手。</li>
+  </ul>
   <aside class="supp">
-    <p>图上的「标准」是一条条具体的检查项，每条只有通过和不通过两种结果。<a href="https://docs.factory.com/web/agent-readiness/overview">Factory 的产品文档</a>举的例子是：1 级看 README、linter 和单元测试，2 级看 AGENTS.md、pre-commit 钩子和分支保护，3 级看集成测试和密钥扫描，4 级看 CI 反馈快不快、能不能找出时好时坏的测试，5 级看系统能不能自我改进。</p>
+    <p>「标准」是一条条具体的检查，每条只有通过和不通过。<a href="https://docs.factory.com/web/agent-readiness/overview">Factory 的产品文档</a>举了例子：1 级看有没有 README 和单元测试，2 级看有没有 AGENTS.md，4 级看 CI 快不快。</p>
   </aside>
 </section>
 
 <section class="sec" id="compare">
   <h2>两个项目的对比</h2>
   {{fig 22 |}}
-  <p>两个都很成功的项目，就绪程度不一样。<a href="https://factory.com/agent-readiness/cockroachdb_cockroach">CockroachDB</a> 是 4 级，CI 和测试很全，文档清楚，有安全扫描；<a href="https://factory.com/agent-readiness/expressjs_express">Express</a> 是 2 级，用的人很多，也经过长期的实际使用，却缺几项基础的条件。受欢迎和容易检查是两回事。等级来自 Factory 2026 年 1 月公开的报告，由 Factory 自己评定。</p>
+  <p>两个项目都很成功，等级却不一样。<a href="https://factory.com/agent-readiness/cockroachdb_cockroach">CockroachDB</a> 是 4 级，测试很全，文档也清楚。<a href="https://factory.com/agent-readiness/expressjs_express">Express</a> 是 2 级，用的人非常多，也经过长期的实际使用，却缺几样基本的东西。</p>
+  <p>所以，受欢迎和容易检查是两回事。等级由 Factory 自己评定，来自它 2026 年 1 月公开的报告。</p>
   <aside class="supp">
-    <p>按 Factory 的报告，Express（Node.js 的网页框架）缺的条件包括 AGENTS.md 这类说明文件、代码格式化工具和类型检查，这几项 CockroachDB（分布式数据库）都有。图上说 CockroachDB 有安全扫描，报告里却没有结果：自动安全审查和密钥扫描两条标准都因为缺少 GitHub 的管理员权限而跳过。</p>
+    <p>Express（Node.js 的网页框架）缺什么？按 Factory 的报告，它没有 AGENTS.md 这类说明文件，也没有代码格式化工具和类型检查。CockroachDB（分布式数据库）这三样都有。</p>
+    <p>图上说 CockroachDB 有安全扫描，报告里却没有结果。相关的两条标准要有 GitHub 的管理员权限才能查，所以都跳过了。</p>
   </aside>
 </section>
 
 <section class="sec" id="start">
-  <h2>越积越多的好处，和开始的六件事</h2>
+  <h2>先做六件事，好处越积越多</h2>
   {{fig 23 |}}
-  <p>就绪程度带来的好处会越积越多：检查变好，agent 做得更多，工程师省下时间，再把时间用来改进检查。这对所有 agent 都有用，不限于 Factory 自己的。它对人也有用，因为新同事第一天需要的就是这些东西。</p>
+  <p>检查变好，agent 就能做得更多，工程师也省下了时间。再把这些时间用来改进检查，好处就越积越多。</p>
+  <p>换成别家的 agent，这些改进也一样有用。对人也有用，新同事第一天需要的就是这些东西。</p>
   {{fig 24 |}}
-  <p>让自己的项目适合 agent 工作，可以先做六件事，图上估计要一个下午：</p>
+  <p>想让自己的项目适合 agent 工作，可以先做六件事，图上估计要一个下午：</p>
   <ol>
-    <li>写一份 AGENTS.md（放在仓库里、给 agent 看的说明文件），用平常的话写清怎样构建、测试和运行；</li>
-    <li>加一个 <code>.env.example</code> 文件，列出有哪些环境变量，agent 就不用猜；</li>
-    <li>让一条命令就能跑完测试，把它写进 AGENTS.md；</li>
-    <li>先写一个会失败的测试，再让 agent 去修 bug；</li>
-    <li>用 pre-commit 钩子在提交时检查写法、整理格式，5 秒就有反馈；</li>
+    <li>写一份 AGENTS.md（给 agent 看的说明文件），用平常的话写清怎样构建、测试和运行。</li>
+    <li>加一个 <code>.env.example</code> 文件，列出有哪些环境变量，agent 就不用猜。</li>
+    <li>让一条命令就能跑测试，把它写进 AGENTS.md。</li>
+    <li>修 bug 时，先写一个会失败的测试，再让 agent 去修。</li>
+    <li>每次提交代码时，自动检查写法、整理格式，5 秒就有反馈。</li>
     <li>运行 <code>/readiness-report</code>，看自己在哪一级，先补最大的缺口。</li>
   </ol>
   <aside class="supp">
-    <p><code>/readiness-report</code> 是 Factory 的编程 agent Droid 里的<a href="https://docs.factory.com/cli/features/readiness-report">一条命令</a>，在自己的仓库里运行。它给仓库评级，再列出两三条对升到下一级最有用的建议。</p>
+    <p><code>/readiness-report</code> 是 Factory 的编程 agent Droid 里的<a href="https://docs.factory.com/cli/features/readiness-report">一条命令</a>。在自己的仓库里运行，它会评出等级，再给两三条最有用的建议，说明怎样升到下一级。</p>
   </aside>
 </section>

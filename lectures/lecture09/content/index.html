@@ -1,11 +1,11 @@
 <section class="sec" id="thesis">
   <h2>先看结论</h2>
-  <p class="lead-in">今天的大多数代码库没有为 agent 做好准备。<mark>LLM 弄不清情况，很大一部分原因是开发环境杂乱或者不完整</mark>，所以要先改进代码库和环境，再把更大的任务交给 agent。</p>
+  <p class="lead-in">大多数代码库还没有为 agent 做好准备。<mark>模型弄不清情况，很大一部分原因是开发环境太乱，或者缺东西。</mark>所以要先把代码库收拾好，再把更大的任务交给 agent。</p>
   <ul class="takeaways">
-    <li>测试不够、文档过时、构建不稳定这些问题，人有办法绕过去，agent 会被它们挡住。</li>
-    <li>准备好的环境有五样东西：足够的测试覆盖，每次结果都一样的构建系统，写清楚且一致的设计模式，能验证结果的检查，专门给 agent 的说明。</li>
-    <li>就绪程度可以打分：Factory 公司的报告从八个方面检查 60 多项标准，给出五个成熟度等级里的一级。</li>
-    <li>让 agent 在后台同时做多个任务，要求和上面几乎一样，另外还要给每个 agent 隔离的开发环境。</li>
+    <li>测试太少、文档过时、构建时好时坏，这些人都能想办法绕过去，agent 会被卡住。</li>
+    <li>要准备的东西有五样，比如足够的测试、稳定的构建和专门写给 agent 的说明。</li>
+    <li>准备得怎么样，可以让工具来打分。Factory 公司的工具会查 60 多项，再给出五级里的一级。</li>
+    <li>想让几个 agent 在后台同时干活，还要给每个 agent 一个单独的开发环境。</li>
   </ul>
   <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容、课程的备注和课程公开的作业说明。带底色、标着「补充」的框是另外查资料加的内容。</p>
 </section>
@@ -13,14 +13,22 @@
 <section class="sec" id="modules">
   <h2>按部分阅读</h2>
   <div class="modlist">
-    <a href="ready.html"><span class="m">第一部分</span><span><b>什么样的代码库适合 agent 工作</b><p>人能绕过去的八个问题，挡住 agent 的六个问题，一份就绪清单，一份给代码库打分的报告。</p></span></a>
-    <a href="background.html"><span class="m">第二部分</span><span><b>让 agent 在后台工作</b><p>编程 agent 能力的三个阶段，后台 agent 的要求，隔离的两种做法，云端 agent 的五类入口。</p></span></a>
+    <a href="ready.html"><span class="m">第一部分</span><span><b>什么样的代码库适合 agent 工作</b><p>哪些毛病会卡住 agent，要准备哪五样东西，怎样给代码库打分。</p></span></a>
+    <a href="background.html"><span class="m">第二部分</span><span><b>让 agent 在后台工作</b><p>还要多准备什么，怎样把几个 agent 隔开，从哪里启动云端的 agent。</p></span></a>
   </div>
 </section>
 
 <section class="sec" id="practice">
   <h2>动手练习</h2>
-  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week5">第 5 周的作业</a>：挑三个语言、大小和历史长短都不同的开源代码库，用 Factory 的命令行工具 Droid 各生成一份就绪报告，再把三份报告放在一起比较。要回答四个问题：哪些方面失败最多，什么能解释这个规律，每个代码库最便宜又最有用的一处修改是什么，这套评分标准本身有什么不足。做好的标准是：三份结果记录完整、格式可以对照，结论来自数据，说的范围也没有超出三个代码库能支持的程度。</p>
+  <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week5">第 5 周的作业</a>是给三个开源代码库打分。三个代码库的语言、大小和历史长短都要不一样。用 Factory 的命令行工具 Droid 各生成一份报告，再放在一起比。</p>
+  <p>比完要回答四个问题：</p>
+  <ul>
+    <li>哪些方面没通过的最多？</li>
+    <li>为什么会这样？</li>
+    <li>每个代码库如果只改一处，改哪里最省事又最有用？</li>
+    <li>这套打分标准自己有什么不足？</li>
+  </ul>
+  <p>结论要从数据里来。三个代码库很少，话不能说得太满。</p>
 </section>
 
 <section class="sec" id="sources">

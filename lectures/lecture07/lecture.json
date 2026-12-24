@@ -10,17 +10,17 @@
     "index": {
       "eyebrow": "第 7 讲 · 定制自己的 agent",
       "title": "定制自己的<br>编程 agent",
-      "lede": "定制编程 agent 有哪几种办法，每一种适合做什么，AGENTS.md 应该写什么、不写什么。"
+      "lede": "定制编程 agent 有哪几种办法，每一种适合做什么，AGENTS.md 里该写什么。"
     },
     "files": {
       "eyebrow": "第一部分",
       "title": "为什么要定制，<br>AGENTS.md 怎么写",
-      "lede": "MCP 除了接入外部服务还有什么好处，定制 agent 有哪四种办法，第一种办法 AGENTS.md 里应该写什么。"
+      "lede": "MCP 还有哪些好处，定制 agent 有哪四种办法，AGENTS.md 里该写什么。"
     },
     "mechanisms": {
       "eyebrow": "第二部分",
       "title": "钩子、技能、子 agent<br>和 MCP 服务器",
-      "lede": "另外三种定制的办法和 MCP 服务器各适合做什么，这些内容在上下文里怎样排列。"
+      "lede": "钩子、技能、子 agent 和 MCP 服务器各适合做什么，上下文里的东西按什么顺序放。"
     }
   }
 }

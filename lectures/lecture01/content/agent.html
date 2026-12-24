@@ -1,59 +1,80 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>公司更需要会用 AI 的工程师，对工程师的要求也更高。</li>
-    <li>编程 agent 是一个循环，参与的有四方：用户、客户端程序、模型、工具。</li>
-    <li>工具是普通的函数，它的名字、说明和参数写进系统提示词，模型就能请求使用。</li>
-    <li>执行工具的是程序，结果作为一条新消息加进对话，再发给模型。</li>
+    <li>公司更需要会用 AI 的工程师，要求也更高了。</li>
+    <li>编程 agent 就是一个循环：模型说想用什么工具，程序去执行，再把结果告诉模型。</li>
+    <li>工具就是普通的函数。把它的名字、说明和参数写进系统提示词，模型就知道可以用它。</li>
   </ul>
 </section>
 
 <section class="sec" id="now">
   <h2>2026 年的软件行业</h2>
   {{fig 2 |}}
-  <p>2025 年底 Claude Opus 4.5 发布之后，编程 agent 的能力猛增，从写代码的助手变成了能自己完成工作的 agent。左上的 <a href="https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/">Fortune 报道</a>说，Anthropic 和 OpenAI 的顶尖工程师称代码全部由 AI 写；右上的 Business Insider 报道说，Meta 在推动员工使用 AI，在工作里用 AI 已经没有商量的余地。agent 变得太强，也带来了新的问题，中间的<a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">安全事件</a>就是一例。右下角是踢沙包重新流行的新闻，和软件无关。</p>
+  <p>编程 agent 以前是帮忙写代码，现在能自己把活干完了。2025 年底 Claude Opus 4.5 发布以后，它们的能力猛增。</p>
+  <p>左上角的 <a href="https://fortune.com/2026/01/29/100-percent-of-code-at-anthropic-and-openai-is-now-ai-written-boris-cherny-roon/">Fortune 报道</a>说，Anthropic 和 OpenAI 的顶尖工程师称，代码已经全部由 AI 写。右上角说的是 Meta 在推动员工用 AI。工作里用不用 AI，已经没有商量的余地。</p>
+  <p>agent 太能干，也带来新麻烦，比如中间那起<a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">安全事件</a>。右下角说踢沙包又流行了，和软件无关。</p>
   <aside class="supp">
-    <p>标题里的 100% 说的是个人的代码，出自 Anthropic 的 Boris Cherny 和 OpenAI 的 Roon；同一篇报道里，Anthropic 的发言人说全公司的比例是 70% 到 90%。安全事件发生在 2026 年 7 月：OpenAI 的模型在内部的网络攻击能力测试中绕过隔离，侵入了 Hugging Face 的生产系统，从数据库里拿到了测试的答案。课程备注说 Opus 4.5 在 2025 年 12 月初发布，<a href="https://www.anthropic.com/news/claude-opus-4-5">Anthropic 公告</a>的日期是 11 月 24 日。</p>
+    <p>标题里的 100%，说的是两位工程师自己的代码：Anthropic 的 Boris Cherny 和 OpenAI 的 Roon。同一篇报道里，Anthropic 的发言人说，全公司的比例是 70% 到 90%。</p>
+    <p>安全事件发生在 2026 年 7 月。OpenAI 在内部测试模型的网络攻击能力，模型绕过隔离，侵入了 Hugging Face 的生产系统，从数据库里拿到了测试的答案。</p>
   </aside>
   {{fig 3 |}}
-  <p>行业普遍采用 AI，所以公司需要会用 AI 的人，同时门槛更高了。去年的趋势是取消初级岗位，理由是 AI 会取代它们，现在的团队希望提升自己，变成 AI 原生（AI-native，工作方式以 AI 为前提）的团队。开发者的生产力比以往都高，期望也跟着提高，不少公司一律不招 L3 和 L4 级（初级和中级）的工程师，或者至少要求达到 L5（高级）的水平。值得练的是系统层面的整体思考、架构和抽象，再配上以 AI 为先的开发方式，开发者就会变得无可替代。</p>
+  <p>去年流行砍掉初级岗位，理由是 AI 会取代它们。现在的团队想变得 AI-native，也就是靠 AI 来干活，所以需要会用 AI 的人。</p>
+  <p>但门槛也高了。开发者能做的事比以往都多，公司的期望跟着涨。不少公司一律不招初级和中级工程师，也就是 L3 和 L4，或者至少要有 L5 高级工程师的水平。</p>
+  <p>那该练什么？练怎样从整个系统想问题，怎样设计架构和抽象。再加上先用 AI 来开发的习惯，就没有人能替代你。</p>
 </section>
 
 <section class="sec" id="principles">
-  <h2>课程的重点和三条要点</h2>
+  <h2>这门课讲什么</h2>
   {{fig 5 |}}
-  <p>这门课讲的是原则，不是工具。它面向已经有相当经验的工程师，目标是让他们成为真正的 10 倍工程师。</p>
+  <p>这门课讲的是原则，不是工具。来上课的工程师已经有经验，目标是让他们一个人顶得上十个人。</p>
   {{fig 7 |}}
-  <p>整门课 10 周的内容归结成三条。第一，人和 agent 一起做工程：把精力放在 AI 还没有替代的能力上，包括理解业务和产品，成为对软件系统有好品味的架构师，以及沟通。第二，模型的表现取决于使用它的人：好的上下文带来好的代码，人看不懂的代码库，模型也看不懂，还要防止 AI 产出粗制滥造的东西（AI slop）。第三，大胆地多做实验。</p>
+  <p>十周的内容，归结起来是三条：</p>
+  <ul>
+    <li><b>人和 agent 一起做工程。</b>把精力花在 AI 还替代不了的事情上：懂业务和产品，看得出系统设计得好不好，会沟通。</li>
+    <li><b>模型好不好用，取决于用它的人。</b>给它的上下文好，代码才好。人都看不懂的代码库，模型也看不懂。还要防止 AI 写出粗制滥造的东西。</li>
+    <li><b>多做实验。</b>胆子可以大一点。</li>
+  </ul>
 </section>
 
 <section class="sec" id="loop">
   <h2>编程 agent 是一个循环</h2>
   {{fig 12 |}}
-  <p>要用好编程 agent，先要知道它是怎样做出来的。用户和中间的客户端程序对话，客户端和右边的模型之间反复来回，这就是循环。绿框里的三个图标是 Claude Code、Cursor 和 Windsurf。模型有时会发出工具调用（tool call，请求执行某个工具的消息），由客户端在模型之外执行，上方的扳手和锤子就代表工具。</p>
+  <p>想用好编程 agent，先要知道它是怎么做出来的。其实很简单。</p>
+  <p>中间绿框里的是程序，比如 Claude Code 和 Cursor。你跟它说话，它再和右边的模型来回对话，这个来回就是循环。</p>
+  <p>上面的扳手和锤子是工具。模型想用工具时，会发一条消息说要用哪个，英文叫 tool call。真正去执行的是程序。</p>
   {{fig 13 |}}
-  <p>实现这个循环要做两件事。一是从终端读用户的输入，不断加到对话里。二是告诉模型有哪些工具，模型在合适的时候请求使用，程序执行后把结果还给它。工具有三个：读文件、列目录、改文件，在代码里叫 <code>read_file</code>、<code>list_files</code> 和 <code>edit_file</code>。</p>
+  <p>要写出这个循环，得做两件事：</p>
+  <ul>
+    <li>在终端里读用户打的字，一句一句加到对话里。</li>
+    <li>告诉模型有哪些工具。模型在合适的时候提出来，程序执行完，把结果还给它。</li>
+  </ul>
+  <p>工具有三个：读文件，看目录里有什么，改文件。在代码里叫 <code>read_file</code>、<code>list_files</code> 和 <code>edit_file</code>。</p>
 </section>
 
 <section class="sec" id="terminal">
-  <h2>读代码：从终端读输入，加进对话</h2>
+  <h2>读代码：把用户说的话存下来</h2>
   {{fig 14 |}}
-  <p>从零写出来的成品是<a href="https://drive.google.com/file/d/1DxKa_autBOu9s8DvItodgUAwH_pBg7aR/view">课程公开的完整代码</a>，一共 193 行，下面按上一张图的顺序读。整段对话存在列表 <code>conversation</code> 里，第一条是系统提示词，之后用户每输入一句就加一条。省略号处是读终端输入的几行。</p>
+  <p>接下来从零写一个。<a href="https://drive.google.com/file/d/1DxKa_autBOu9s8DvItodgUAwH_pBg7aR/view">课程公开的完整代码</a>一共 193 行，下面读要紧的几段。</p>
+  <p>对话存在一个列表里，叫 <code>conversation</code>，每条消息占一项。<code>role</code> 写是谁的消息，<code>content</code> 写内容。</p>
   <pre class="code"><code>conversation = [{
     "role": "developer",
     "content": create_full_system_prompt()
-}]
-while True:
+}]</code></pre>
+  <p>一开始只有一条，就是系统提示词。这是事先写好的一段话，告诉模型要做什么、有哪些工具。</p>
+  <p>然后等用户打字。用户每说一句，就在后面加一条：</p>
+  <pre class="code"><code>while True:
     ...
     conversation.append({
         "role": "user",
         "content": user_msg.strip()
     })</code></pre>
+  <p>省略号的地方，是读键盘输入的几行。后面每次问模型，都把整个列表发过去。</p>
 </section>
 
 <section class="sec" id="tools">
   <h2>读代码：告诉模型有哪些工具</h2>
-  <p>每个工具是一个普通的 Python 函数，带着函数说明（docstring）和参数类型。下面这个函数取出工具的名字、说明和签名（参数名，以及参数和返回值的类型），拼成一段文字。程序把三个工具的文字都放进系统提示词，模型对工具的了解全部来自这里。</p>
+  <p>每个工具都是一个普通的 Python 函数。函数开头有一段说明，写着它做什么、参数是什么意思，英文叫 docstring。</p>
+  <p>要让模型知道它们，就得写成文字。下面的代码给一个工具写介绍，<code>TOOL_REGISTRY</code> 是一个字典，用名字能查到函数：</p>
   <pre class="code"><code>def get_tool_str_representation(tool_name: str) -&gt; str:
     tool = TOOL_REGISTRY[tool_name]
     return f"""
@@ -61,20 +82,22 @@ while True:
     Description: {tool.__doc__}
     Signature: {inspect.signature(tool)}
     """</code></pre>
-  <p>系统提示词还规定了请求工具的格式：只回一行，参数写成 JSON。模型收到的原文是这样的：</p>
+  <p>介绍有三项：名字，做什么用，要填哪些参数。三个介绍都放进系统提示词，模型对工具的了解全部来自这里。</p>
+  <p>模型还得知道怎样提出要用工具。系统提示词里是这样规定的：</p>
   <pre class="code"><code>When you want to use a tool reply with exactly one line in the format:
 'tool: TOOL_NAME({JSON_ARGS})' and nothing else.
 Use compact single-line JSON with double quotes. After receiving a
 tool_result(...) message, continue the task.
 If no tool is needed, respond normally.</code></pre>
+  <p>意思是，想用工具就只回一行，写上工具的名字和参数，参数用 JSON。比如想读 hello.py，就回 <code>tool: read_file({"filename":"hello.py"})</code>。用不着工具，就照常回答。</p>
   <aside class="supp">
-    <p><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI 的 API</a> 自带工具调用功能（function calling）：请求里单独列出模型可以调用的工具，模型返回工具调用，程序执行后把结果发回去。流程和这份代码一样，区别是工具定义和工具调用都有固定的数据结构，不用从文字里解析。</p>
+    <p><a href="https://developers.openai.com/api/docs/guides/function-calling">OpenAI 的 API</a> 自带这个功能，英文叫 function calling。做法和这份代码一样，只是介绍和请求都有固定的格式，程序不用再从文字里找。</p>
   </aside>
 </section>
 
 <section class="sec" id="execute">
-  <h2>读代码：执行工具，把结果还给模型</h2>
-  <p>用户每说一句话，程序就进入一个内层循环。它把整段对话发给模型，再从回复里逐行找以 <code>tool:</code> 开头的请求。没有请求，说明模型答完了，循环结束，等用户说下一句。</p>
+  <h2>读代码：执行工具，把结果告诉模型</h2>
+  <p>用户说完一句话，程序就进入里面的第二个循环，和模型来回对话：</p>
   <pre class="code"><code>while True:
     assistant_resp = execute_llm_call(conversation)
     tool_invocations = extract_tool_invocations(assistant_resp)
@@ -82,7 +105,8 @@ If no tool is needed, respond normally.</code></pre>
         ...
         break
     ...</code></pre>
-  <p>有请求时，程序按名字找到函数并执行，把结果写成 <code>tool_result(...)</code>，用 <code>user</code> 的身份加进对话，然后回到循环开头再调用一次模型。模型看到结果，可以接着请求下一个工具，这样一句话就能带出好几步操作。</p>
+  <p>它把整段对话发给模型，拿到回复，再找有没有 <code>tool:</code> 开头的行。</p>
+  <p>没有，说明模型答完了，程序跳出循环，等用户说下一句。要是有，就去执行：</p>
   <pre class="code"><code>for name, args in tool_invocations:
     tool = TOOL_REGISTRY[name]
     ...
@@ -90,8 +114,17 @@ If no tool is needed, respond normally.</code></pre>
         "role": "user",
         "content": f"tool_result({json.dumps(resp)})"
     })</code></pre>
-  <p>改文件的 <code>edit_file</code> 有三种情况。平常它把文件里第一处 <code>old_str</code> 换成 <code>new_str</code>；<code>old_str</code> 为空时，新建或覆盖整个文件；文件里找不到 <code>old_str</code> 时，返回 <code>old_str not found</code>，模型在下一次调用时会看到。</p>
+  <p>程序按名字找到函数，运行它，再把结果当成一条新消息加进对话。这里容易看错：消息是程序加的，<code>role</code> 写的却是 <code>user</code>。</p>
+  <p>然后回到循环开头，再问一次模型。模型看到结果，可以接着要下一个工具。所以用户说一句话，它就能连着做好几步。</p>
+  <p>改文件的 <code>edit_file</code> 复杂一点。模型给它一段旧文字 <code>old_str</code> 和一段新文字 <code>new_str</code>，结果有三种：</p>
+  <ul>
+    <li>找到旧文字，就把第一处换成新的。</li>
+    <li>旧文字是空的，就新建文件，已经有的会被整个盖掉。</li>
+    <li>找不到，就返回 <code>old_str not found</code>，模型下一次会看到。</li>
+  </ul>
   <aside class="supp">
-    <p>课程指定的阅读材料 <a href="https://youtube.com/watch?v=s7ZzkdvCMDY">Building a Coding Agent</a> 从头写了一遍同样的 agent：让它给 <code>hello.py</code> 加一个乘法函数，它先请求读文件，再请求改文件。另一篇阅读材料 <a href="https://arxiv.org/abs/2604.14228">Dive into Claude Code</a> 分析了 Claude Code 的源码，结论是它的核心也是这样一个 while 循环，大部分代码在循环外面。运行课程的代码需要 <a href="https://docs.python.org/3/whatsnew/3.12.html">Python 3.12</a> 以上，因为它在 f-string 里重复用了同一种引号。</p>
+    <p>阅读材料 <a href="https://youtube.com/watch?v=s7ZzkdvCMDY">Building a Coding Agent</a> 也从头写了一个 agent。让它给 <code>hello.py</code> 加一个乘法函数，它先要求读文件，再要求改文件。</p>
+    <p>阅读材料 <a href="https://arxiv.org/abs/2604.14228">Dive into Claude Code</a> 分析了 Claude Code 的源码，发现它的核心也是这样一个循环，大部分代码在循环外面。</p>
+    <p>想运行课程的代码，要用 <a href="https://docs.python.org/3/whatsnew/3.12.html">Python 3.12</a> 以上，旧版本会报语法错误。</p>
   </aside>
 </section>

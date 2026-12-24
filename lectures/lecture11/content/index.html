@@ -1,11 +1,11 @@
 <section class="sec" id="thesis">
   <h2>先看结论</h2>
-  <p class="lead-in">代码评审没有跟上生成代码的速度，成了新的瓶颈。许多公司正在走向同一种做法：<mark>由多个 agent 按风险分级评审，并且让评审系统不断自我改进</mark>。</p>
+  <p class="lead-in">写代码的速度上去了，代码评审没有跟上，成了新的瓶颈。许多公司正在走向同一种做法：<mark>让几个 agent 一起评审，风险越高看得越细，评审系统自己也不断改进。</mark></p>
   <ul class="takeaways">
-    <li>Blake Smith 的一篇文章给代码评审的作用排过顺序：让团队成员对系统的理解保持一致最重要，找 bug 排在第四。</li>
-    <li>评审是好几层检查里的一层，每一层都会漏掉一些问题，最后还要能快速回滚。</li>
-    <li>有两种架构可以参考：一种先按风险分流，低风险的 PR 自动批准；另一种让几个 agent 各看一个方面，再由一个 agent 汇总。</li>
-    <li>设计评审 agent 要考虑五件事：换一个模型来评审，给够上下文，运行代码来验证，按难度选模型，用真实的 bug 来评测。</li>
+    <li>评审最重要的用处，是让团队对系统的理解保持一致。这是 Blake Smith 排的顺序，找 bug 排在第四。</li>
+    <li>检查要有好几层，因为每一层都会漏掉一些问题。全都漏过去的，要能很快退回去。</li>
+    <li>让 agent 评审有两种做法。一种先看风险，风险低的 PR 自动通过。另一种让几个 agent 各看一个方面，再由一个 agent 汇总。</li>
+    <li>自己搭要想清楚五件事，第一件就是评审和写代码要用不同的模型。</li>
   </ul>
   <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注。带底色、标着「补充」的框是另外查资料加的内容。</p>
 </section>
@@ -13,8 +13,8 @@
 <section class="sec" id="modules">
   <h2>按部分阅读</h2>
   <div class="modlist">
-    <a href="why.html"><span class="m">第一部分</span><span><b>代码评审的作用，和它为什么成了瓶颈</b><p>评审能发现的五类问题，它们的重要程度，评审的三个阶段，六层检查加上回滚。</p></span></a>
-    <a href="design.html"><span class="m">第二部分</span><span><b>评审 agent 怎么搭</b><p>按风险分流的流程，分工评审再汇总的架构，一段安全评审的提示词，设计时的五件事，现成的工具。</p></span></a>
+    <a href="why.html"><span class="m">第一部分</span><span><b>代码评审有什么用，为什么跟不上了</b><p>评审能发现什么，哪种用处最重要，为什么检查要有六层。</p></span></a>
+    <a href="design.html"><span class="m">第二部分</span><span><b>怎样搭一套评审 agent</b><p>两家公司的做法，一段真实的提示词，自己搭时要想清楚的五件事。</p></span></a>
   </div>
 </section>
 

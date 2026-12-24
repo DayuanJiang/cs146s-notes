@@ -1,55 +1,69 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>Vibe coding 适合做着玩的项目，在复杂的代码库里解决难题要用更有步骤的办法。</li>
-    <li>RePPIT 的五步是研究、提方案、计划、实现、测试，顺序和内容都可以按自己的需要改。</li>
-    <li>前三步各产出一份给人看的文字：代码库现状、两个方案、一份实现计划。</li>
-    <li>实现的提示词只有一句话，测试可以由 agent 自己打开浏览器完成。</li>
+    <li>Vibe coding 适合做着玩的项目。要在复杂的代码库里解决难题，得更有步骤。</li>
+    <li>前三步各写出一份东西给人看：代码现在的样子，两个方案，一份计划。</li>
+    <li>让 agent 写代码的 prompt 只有一句话。测试时，agent 可以自己打开浏览器去试。</li>
   </ul>
 </section>
 
 <section class="sec" id="why">
   <h2>为什么要有一套步骤</h2>
   {{fig 4 |}}
-  <p>目标有两个：一是把随手写 prompt 换成一套稳定可靠的同步开发流程（人和 agent 实时配合），二是用 AI 尽快熟悉陌生的代码库、完成复杂的任务。代码到了几百上千个文件、几百万行，就会碰到上下文窗口的限制：有的模型能读一百万 token，但性能下降之前能用来做事的大概没有这么多。规格驱动开发（先把要做什么、怎么做写成文档，再让 agent 照着写代码）大概是业界解决较难任务时最通行的做法。</p>
+  <p>目标有两个。一是不再随手写 prompt，换成一套靠得住的做法，人和 agent 配合着来。二是用 AI 尽快看懂没见过的代码库，做完复杂的任务。</p>
+  <p>代码到了几百上千个文件、几百万行，上下文窗口就不够用了。有的模型能读一百万 token，可是读多了表现会变差，真正能用的大概没有这么多。</p>
+  <p>所以先把要做什么、怎么做写成文档，再让 agent 照着写代码。这叫规格驱动开发，英文是 spec-driven engineering。业界遇到难一点的任务，大概最常这样做。</p>
   {{fig 5 |}}
-  <p>Vibe coding 这个词出自 Andrej Karpathy 2025 年 2 月的<a href="https://x.com/karpathy/status/1886192184808149383">一条推文</a>，意思是完全跟着感觉走，忘掉代码的存在。推文里的做法是总点「全部接受」，不读 diff，报错就原样贴回去，用来做周末的一次性项目还不错。要在复杂的代码库里解决难题，得比这更进一步。</p>
+  <p>Vibe coding 这个词出自 Andrej Karpathy 2025 年 2 月的<a href="https://x.com/karpathy/status/1886192184808149383">一条推文</a>，意思是完全跟着感觉走，忘掉还有代码这回事。</p>
+  <p>他说自己总是点「全部接受」，不看 diff，报错就原样贴回去。周末做个用完就扔的项目，这样还不错。要在复杂的代码库里解决难题，就得更进一步。</p>
   {{fig 6 |}}
-  <p>Vibe coding 这个词容易让人误会。它有好几种定义，最常见的一种是看也不看就接受 AI 写的代码，而这里要讲的是使用编程 agent 的系统方法。</p>
+  <p>这个词有好几种意思，容易误会。最常见的一种，是 AI 写了什么都接受，看也不看。这里要讲的，是怎样有步骤地用编程 agent。</p>
   {{fig 7 |}}
-  <p>一道思考题：怎样做一个 Mint 的仿制品？Mint 曾是一款记账应用，可以设预算、连信用卡、看每一类花了多少钱，后来被 Intuit 收购。再进一步，如果仿制品已经有了，要按生产级的标准给它加功能，又该怎么做？</p>
+  <p>先想一个问题：怎样做一个 Mint 的仿制品？Mint 是以前的一款记账应用，能设预算，也能看每一类花了多少钱。</p>
+  <p>再进一步：仿制品已经有了，要按正式产品的标准给它加功能，又该怎么做？</p>
   {{fig 8 |}}
-  <p>写生产级的代码要有条理：即使代码由 agent 来写，自己心里也要一直清楚，这个功能应该怎样做出来。</p>
+  <p>要写正式产品的代码，就得有条理。代码可以交给 agent 写，但你自己心里要一直清楚，这个功能该怎样做出来。</p>
 </section>
 
 <section class="sec" id="five">
   <h2>五条原则和 RePPIT</h2>
   {{fig 9 |}}
-  <p>五条原则是：弄懂陌生的代码库，提出几个方案，把最有希望的方案写成计划，实现它，测试它。现在的坏代码既有架构上的错误决定，也有模型的幻觉造成的功能错误。顺序可以调整，习惯测试驱动开发（先写测试，再写让测试通过的代码）的人可以把测试提前。</p>
+  <p>拿到一个没见过的代码库，要加功能，该怎么做？先看懂代码，再想几个办法。挑最有希望的那个写成计划，照着做出来，最后测试。</p>
+  <p>现在的坏代码有两种毛病。一种是架构定错了，另一种是模型产生了幻觉，写出来的功能是错的。</p>
+  <p>顺序可以换。习惯先写测试、再写代码的人，把测试提到前面就行。</p>
   {{fig 11 |}}
-  <p>把这五步的英文开头连起来就是 RePPIT：研究、提方案、计划、实现、测试。它是一个起点，用的人应该不断修改，直到适合自己。</p>
+  <p>把五步的英文开头连起来，就是 RePPIT。它是一个起点，可以一直改到适合自己为止。</p>
   {{fig 12 |}}
-  <p>演示的任务是给一个现成的 Mint 仿制品加一条趋势线，显示每一类支出随时间的变化。这个应用是用 vibe coding 做的，能上传 CSV、看基本的图表、设预算上限。动手的人不知道它的代码是怎么写的，也不熟悉前端，所以从研究开始。</p>
+  <p>下面用一个任务把五步走一遍：给一个现成的 Mint 仿制品加一条趋势线，显示每一类支出随时间怎样变化。</p>
+  <p>这个应用是用 vibe coding 做的，能上传 CSV，也能看基本的图表。动手的人不熟悉前端，也不知道代码是怎么写的，所以从研究开始。</p>
 </section>
 
 <section class="sec" id="steps">
-  <h2>每一步让 agent 做什么，产出什么</h2>
-  <p>除了测试，下面每一步的提示词都做成了技能（skill，存成文件、可以反复调用的一组指令），<a href="https://drive.google.com/drive/folders/1aEHCXzZKkokuA4AYjD_2i6OrcM5iQosW">文件是公开的</a>。</p>
-  <h3>研究</h3>
-  <p><a href="https://drive.google.com/file/d/16VyQt6ncVzqdHe1S0LvbIusPFFAfg959/view">research-codebase</a> 让 agent 读代码，写一份文档放进 <code>research/</code> 文件夹。最要紧的是开头的三条约定，第一条就规定只写现状，改进建议和问题根源的分析（RCA）都不写：</p>
+  <h2>用五步加一条趋势线</h2>
+  <p>除了测试，每一步的 prompt 都做成了技能（skill，存成文件、可以反复用的一组指令）。<a href="https://drive.google.com/drive/folders/1aEHCXzZKkokuA4AYjD_2i6OrcM5iQosW">文件是公开的</a>。</p>
+  <h3>第一步，研究：看懂现在的代码</h3>
+  <p>趋势线的事先不提。用 <a href="https://drive.google.com/file/d/16VyQt6ncVzqdHe1S0LvbIusPFFAfg959/view">research-codebase</a> 让 agent 把代码读一遍，写一份文档，说明这个应用现在是怎样工作的，放进 <code>research/</code> 文件夹。</p>
+  <p>这个技能最要紧的是开头三条规矩。第一条就说，只写现在有什么，不提改进建议，也不分析问题出在哪里：</p>
   <pre class="code"><code>## Behavior contract
 - Only document what exists today; do not suggest improvements, RCA, or future work
 - Provide concrete file paths and line references in findings
 - Read any user-mentioned files fully before decomposing work</code></pre>
-  <p>这份文档有两个用处：给后面的步骤当依据，也帮人弄清代码的大致结构。项目里已有的文档如果维护得好，可以直接拿来用。过时的文档会误导 agent，这时宁可从头研究。</p>
-  <h3>提方案</h3>
-  <p><a href="https://drive.google.com/file/d/1mq6O-GCC0h_r396KnEBjBgWLGcrRI46A/view">make-proposals</a> 根据研究文档和功能需求给出两个不同的方案，各写明概述、主要改动、取舍、验证办法和还没弄清的问题。选哪个由人来定，演示里选了只改前端的方案，因为它比改服务器端的那个更轻。方案可以多要几个，但经验上超过两个收益就变小了。</p>
-  <h3>计划</h3>
-  <p><a href="https://drive.google.com/file/d/1TkGTCb0VJtD2kIg51IqVU5o0uSdXUmYw/view">plan</a> 让 agent 照着<a href="https://drive.google.com/file/d/1KBWZRPeLzfbQVmV858l0USprg9E5Z-DJ/view">设计文档模板</a>写一份计划，放进 <code>plans/</code> 文件夹，这一步不改代码。模板要求列出每个要改的文件和行号，还有测试的办法。这次不做的事也要写明，agent 就不容易去改无关的东西。</p>
-  <h3>实现</h3>
-  <p><a href="https://drive.google.com/file/d/1Xq8Iv341zoMSukZ2KUBpnU-h9F5aJXDX/view">implement</a> 的正文只有一句话：实现某个计划文件里写的计划。</p>
-  <h3>测试</h3>
-  <p>这一步没有单独的技能文件。演示里的 agent 写完代码后自己打开浏览器，造了一批数据，上传 CSV，检查新功能是否正常。性能、可读性这类问题留给代码评审：<a href="https://drive.google.com/file/d/1E-7WCWVm7_c2d3FoJsL_vrLQcHs0X5IA/view">review</a> 检查还没有提交的改动，把问题分成必须改、建议改、可以考虑三档。</p>
+  <p>后面几步都以这份文档为依据，人也能靠它看懂代码的大致结构。</p>
+  <p>项目里本来就有文档怎么办？一直有人维护的，可以直接拿来用。过时的会误导 agent，还不如从头研究。</p>
+  <h3>第二步，提方案：给人两个选择</h3>
+  <p>这时才告诉 agent 要加趋势线。<a href="https://drive.google.com/file/d/1mq6O-GCC0h_r396KnEBjBgWLGcrRI46A/view">make-proposals</a> 让它根据研究文档，想出两个不同的方案，写明各自要改哪里、有什么好处坏处、做完怎样检查。</p>
+  <p>演示里的两个方案，一个要改服务器端，一个只改前端。最后选了只改前端的，因为改动更轻。</p>
+  <p>选哪个由人来定，这个人要懂产品需求，也要懂系统的限制。方案可以多要几个，但按经验，超过两个好处就变小了。</p>
+  <h3>第三步，写计划：说清要改哪些文件</h3>
+  <p>方案选好了，用 <a href="https://drive.google.com/file/d/1TkGTCb0VJtD2kIg51IqVU5o0uSdXUmYw/view">plan</a> 让 agent 写一份加趋势线的计划，放进 <code>plans/</code> 文件夹。这一步还不改代码。</p>
+  <p>计划要照着一份<a href="https://drive.google.com/file/d/1KBWZRPeLzfbQVmV858l0USprg9E5Z-DJ/view">模板</a>来写。要改哪些文件、在第几行、怎样测试，都要写出来。</p>
+  <p>哪些事这次不做，也要写明白。这样 agent 就不容易跑去改无关的东西。</p>
+  <h3>第四步，写代码：只说一句话</h3>
+  <p>计划有了，就让 agent 照着写。<a href="https://drive.google.com/file/d/1Xq8Iv341zoMSukZ2KUBpnU-h9F5aJXDX/view">implement</a> 这个技能的正文只有一句话，说的就是这件事。</p>
+  <h3>第五步，测试：让 agent 自己试</h3>
+  <p>写完趋势线，agent 自己打开浏览器，造了一批数据，用 CSV 传上去，看新功能是不是正常。</p>
+  <p>跑得快不快、代码好不好读，这类问题留给代码评审。<a href="https://drive.google.com/file/d/1E-7WCWVm7_c2d3FoJsL_vrLQcHs0X5IA/view">review</a> 会检查还没提交的改动，把问题分成三档：必须改，建议改，可以考虑。</p>
   <h3>人和模型怎么分工</h3>
-  <p>提方案和计划是人最该参与的两步，要由懂产品需求和系统限制的人来判断。前三步用强的模型，因为大部分思考发生在那里，实现和测试可以用轻一些的模型。</p>
+  <p>人最该参与的，是提方案和写计划这两步。</p>
+  <p>模型呢？前三步用强的，因为大部分思考都在那里。写代码和测试，可以换轻一些的。</p>
 </section>

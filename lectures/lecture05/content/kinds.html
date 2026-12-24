@@ -1,30 +1,34 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>LLM 很擅长照着较长的流程做事，技能就是把这样的流程交给 agent 的办法。</li>
-    <li>一个技能是一个文件夹，里面的 <code>SKILL.md</code> 写着名字、说明和步骤。</li>
+    <li>LLM 很擅长照着一长串步骤做事，技能就是把这些步骤交给它的办法。</li>
+    <li>一个技能就是一个文件夹。里面的 <code>SKILL.md</code> 写着名字、说明和步骤。</li>
     <li>技能分四类：理解代码和做计划，验证，代码风格，其他。</li>
   </ul>
 </section>
 
 <section class="sec" id="why">
-  <h2>为什么需要技能</h2>
+  <h2>有了 MCP，为什么还要技能</h2>
   {{fig 4 |}}
-  <p>编程 agent 接入第三方的服务，用 MCP 很合适。技能管的是另一件事：LLM 非常擅长照着较长的流程做事，让 agent 用上这种能力，是任何一个 harness（agent 里除模型以外的那部分程序）的重要部分。</p>
+  <p>两样东西管的事不一样。想让 agent 连上第三方的服务，用 MCP 很合适。技能管的是做事的步骤。</p>
+  <p>LLM 特别擅长照着一长串步骤做事，所以要有办法把步骤交给它。图上说，这是任何一个 harness（agent 里除了模型以外的那部分程序）的重要部分。</p>
 </section>
 
 <section class="sec" id="what">
   <h2>技能是什么</h2>
   {{fig 5 |}}
-  <p>技能是一个标准，规定怎样给 agent 提供可以动态加载的能力。每个技能针对一个领域，把代码和 prompt 放在一起，agent 需要时才加载，可以看作给 agent 用的脚本。图上举的用途有写文档、做 PowerPoint 和分析数据。</p>
+  <p>可以把技能看成给 agent 用的脚本。每个技能管一个领域，里面把 prompt 和代码放在一起，agent 要用的时候才加载。</p>
+  <p>比如写文档、做 PowerPoint、分析数据，都可以写成技能。怎么写有统一的标准。</p>
   <aside class="supp">
-    <p>「需要时才加载」分三步，见<a href="https://agentskills.io/">这个标准的说明</a>。agent 启动时只读每个技能的名字和说明，任务和说明对得上时再读 <code>SKILL.md</code> 的全文，文件夹里的其他文件用到时才读。</p>
+    <p>agent 怎么知道该用哪个技能？按<a href="https://agentskills.io/">这个标准的说明</a>，它启动时先读每个技能的名字和说明。</p>
+    <p>任务和某个说明对得上，它才去读那个技能的 <code>SKILL.md</code> 全文。文件夹里的其他文件，用到时再读。</p>
   </aside>
 </section>
 
 <section class="sec" id="example">
   <h2>一个真实的技能文件</h2>
-  <p>课程公开的 plan 技能用来写实现计划。它的文件夹里有两个文件：<a href="https://drive.google.com/file/d/1TkGTCb0VJtD2kIg51IqVU5o0uSdXUmYw/view"><code>SKILL.md</code></a> 和设计文档的模板 <code>design_doc_template.md</code>。下面是 <code>SKILL.md</code> 的一部分，省略的地方写成三个点。</p>
+  <p>课程公开了几个技能，其中一个叫 plan，用来写实现计划。它的文件夹里有两个文件：<a href="https://drive.google.com/file/d/1TkGTCb0VJtD2kIg51IqVU5o0uSdXUmYw/view"><code>SKILL.md</code></a> 和一份设计文档的模板。</p>
+  <p>下面是 <code>SKILL.md</code> 的一部分，省略的地方写成三个点。</p>
   <pre class="code"><code>---
 name: plan
 description: Drafts an implementation plan as a markdown file in plans/ using the design document template, without implementing the change. Use when the user asks to plan a code change, write a plan, or invokes /plan.
@@ -35,47 +39,60 @@ disable-model-invocation: true
 ...
 5. Do not actually implement any change. Only create a plan .md reflecting what needs to be implemented.
 6. Only make changes that are directly requested. Keep solutions simple and focused.</code></pre>
-  <p>两行短横线之间是名字和说明。说明的第一句讲这个技能做什么；从 <code>Use when</code> 开始的第二句讲什么时候用：用户要求为改动做计划、写计划，或者输入 <code>/plan</code>。后面的正文是编了号的步骤：第 2 步打开模板，照它的结构写计划，第 5 步规定只写计划，不改代码。</p>
+  <p>两行短横线之间，先是名字，再是说明。说明的第一句讲这个技能做什么。从 <code>Use when</code> 开始讲什么时候用：用户要求做计划，或者输入 <code>/plan</code>。</p>
+  <p>下面编了号的是步骤。第 2 步让 agent 打开模板，照着它的结构写计划。第 5 步规定只写计划，不动手改代码。</p>
   <aside class="supp">
-    <p>按 <a href="https://code.claude.com/docs/en/skills#control-who-invokes-a-skill">Claude Code 的文档</a>，<code>disable-model-invocation: true</code> 表示 Claude 不会自己启用这个技能，要由用户输入 <code>/plan</code>。课程公开的六个技能都有这一行，所以在 Claude Code 里，它们都由用户启用，和上面那张图说的「由 agent 按需加载」不一样。</p>
+    <p>开头还有一行 <code>disable-model-invocation: true</code>。按 <a href="https://code.claude.com/docs/en/skills#control-who-invokes-a-skill">Claude Code 的文档</a>，有了这一行，Claude 不会自己用这个技能，要由人输入 <code>/plan</code>。</p>
+    <p>课程公开的六个技能都有这一行。所以在 Claude Code 里，它们都要人来启动，和上面那张图说的「由 agent 按需加载」不一样。</p>
   </aside>
 </section>
 
 <section class="sec" id="categories">
   <h2>四类技能</h2>
   {{fig 7 |}}
-  <p>技能分成四类：理解代码和做计划，验证，代码风格，其他。「其他」里举的例子是读取网页。</p>
+  <p>技能按用途分成四类，下面一类一类看例子。</p>
 </section>
 
 <section class="sec" id="planning">
   <h2>理解代码和做计划</h2>
   {{fig 8 |}}
-  <p>第一个例子是 RePPIT 的技能，RePPIT 是第 3 讲的工作流程，五步依次是研究、提方案、做计划、实现、测试。<a href="https://drive.google.com/drive/folders/1aEHCXzZKkokuA4AYjD_2i6OrcM5iQosW">公开的技能文件</a>里，前四步各有一个技能：<code>research-codebase</code> 记录代码现在的样子，不提改进意见；<code>make-proposals</code> 必须依据这份研究文档，提出最多两个方案；<code>plan</code> 写出计划文件；<code>implement</code> 照计划文件实现。另外两个例子是 Matt Pocock 的 <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md">grill-me</a> 和 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md">grill-with-docs</a>，用来建立对一个任务的理解。</p>
+  <p>第一组例子来自 RePPIT，也就是第 3 讲的工作流程：先研究，再提方案、做计划，然后实现，最后测试。<a href="https://drive.google.com/drive/folders/1aEHCXzZKkokuA4AYjD_2i6OrcM5iQosW">公开的技能文件</a>里，前四步各有一个技能：</p>
+  <ul>
+    <li><code>research-codebase</code> 记录代码现在是什么样，不提改进意见。</li>
+    <li><code>make-proposals</code> 根据上一步写的文档，提出最多两个方案。</li>
+    <li><code>plan</code> 把计划写成文件。</li>
+    <li><code>implement</code> 照着计划文件去实现。</li>
+  </ul>
+  <p>第二组是 Matt Pocock 写的 <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md">grill-me</a> 和 <a href="https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/SKILL.md">grill-with-docs</a>，用来弄清楚一个任务到底是怎么回事。</p>
   <aside class="supp">
-    <p>grill 是「追问」的意思：agent 就一个计划一轮一轮地向用户提问，每个问题附上它建议的答案，直到双方的理解一致。grill-with-docs 在追问的同时，还把项目的术语和做过的决定写成文档。图上把 grill-me 也列在理解代码这一类，<a href="https://github.com/mattpocock/skills">作者的说明</a>则写它用于和代码无关的事，把 grill-with-docs 归在写代码用的一类。</p>
+    <p>grill 是「追问」的意思。agent 拿着一个计划，一轮一轮地问你，每个问题都附上它建议的答案，直到双方想的一样。grill-with-docs 还会一边问，一边把项目的术语和做过的决定写成文档。</p>
+    <p>图上把 grill-me 也放在理解代码这一类。<a href="https://github.com/mattpocock/skills">作者自己的说明</a>写的是，它用在和代码无关的事上，写代码时用的是 grill-with-docs。</p>
   </aside>
 </section>
 
 <section class="sec" id="verification">
   <h2>验证</h2>
   {{fig 9 |}}
-  <p>验证类的技能让 agent 检查自己的工作，图上的例子是 create-verification-skill。</p>
+  <p>这一类技能让 agent 检查自己做得对不对。图上的例子叫 create-verification-skill。</p>
   <aside class="supp">
-    <p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md">create-verification-skill</a> 来自 pstack，这是 poteto 公开在 Cursor 仓库里的一套技能。它先读代码库，再为这个项目生成一个专用的验证技能，写明怎样启动应用、怎样像用户那样操作它、要留下哪些证据，例如截图和日志。</p>
+    <p><a href="https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md">create-verification-skill</a> 是用来写技能的：它先读代码库，再为这个项目写出一个专门做检查的技能。写出来的技能会讲怎样启动应用，怎样像用户那样操作它，要留下哪些证据，比如截图。</p>
+    <p>它来自 pstack，这是 poteto 公开在 Cursor 仓库里的一套技能。</p>
   </aside>
 </section>
 
 <section class="sec" id="style">
   <h2>代码风格</h2>
   {{fig 10 |}}
-  <p>代码风格类的技能写下代码层面的好做法，对做代码评审的 agent 有用。课程公开的 <a href="https://drive.google.com/file/d/1E-7WCWVm7_c2d3FoJsL_vrLQcHs0X5IA/view"><code>review</code> 技能</a>做的就是代码评审：它检查所有还没有提交的改动，列出一张带文件名和行号的清单，每一条标明必须修、建议修，还是可以考虑。</p>
+  <p>这一类技能把写代码的好做法记下来，评审代码的 agent 用得上。</p>
+  <p>课程公开的 <a href="https://drive.google.com/file/d/1E-7WCWVm7_c2d3FoJsL_vrLQcHs0X5IA/view"><code>review</code> 技能</a>就是做代码评审的。它检查所有还没提交的改动，列出一张清单，每条都写明在哪个文件、哪一行。每条还会标出是必须改、建议改，还是可以考虑。</p>
 </section>
 
 <section class="sec" id="browser">
   <h2>其他：读取网页</h2>
   {{fig 11 |}}
-  <p>「其他」一类的例子是读取网页，用的是 <a href="https://browse.sh/">browse.sh</a>。</p>
+  <p>这一类的例子是让 agent 读取网页，用的是 <a href="https://browse.sh/">browse.sh</a>。</p>
   <aside class="supp">
-    <p>browse.sh 有两样东西：一个给 agent 用的浏览器命令行工具，和一个公开的技能目录。目录里的每个技能讲怎样在某一个网站上做一件事，例如在 Ticketmaster 上查演出，用 <code>browse skills add</code> 加网站名来安装。</p>
+    <p>browse.sh 有两样东西：一个给 agent 用的浏览器命令行工具，和一个公开的技能目录。</p>
+    <p>目录里的每个技能，教 agent 在某个网站上做一件事，比如在 Ticketmaster 上查演出。用 <code>browse skills add</code> 加上网站名就能安装。</p>
   </aside>
 </section>

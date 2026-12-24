@@ -1,55 +1,79 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>先判断 PR 的风险，低风险的自动批准，其余的逐行检查。</li>
-    <li>让每个评审 agent 只看一个方面，再由一个 agent 汇总它们的结论。</li>
-    <li>提示词要写清楚报告什么，也要写清楚不报告什么。</li>
-    <li>评审用的模型要和写代码的模型不同，还要让它看到文档、任务单和代码库。</li>
-    <li>让评审 agent 运行代码来验证，按任务的难度选模型，用历史上的 bug 和事故来评测它。</li>
+    <li>先看一个 PR 的风险高不高。风险低的自动通过，其余的逐行检查。</li>
+    <li>也可以让每个 agent 只看一个方面，最后由一个 agent 汇总。</li>
+    <li>提示词里要写清楚报告什么，也要写清楚不报告什么。</li>
+    <li>评审和写代码要用不同的模型，还要让评审的 agent 看到文档和任务单。</li>
+    <li>让它把代码跑起来检查，再用以前真的出过的 bug 来考它。</li>
   </ul>
 </section>
 
 <section class="sec" id="risk">
-  <h2>按风险分流</h2>
+  <h2>先看风险，再决定怎么评审</h2>
   {{fig 9 |}}
-  <p>这是 <a href="https://www.augmentcode.com/blog/solving-code-review-with-cosmos">Augment 公司</a>的流程。PR Author 从头到尾负责一个 PR，不断修改，直到问题解决、PR 合并。PR Risk Analyzer 按风险给每个 PR 分流：低风险的自动批准，其余的交给 Deep Code Review 逐行检查代码对不对，再发出评论、批准或者修改要求。评审的结果存进 Code Review Memory，这份组织级的记忆存着 agent 的技能和开发者的最佳实践，并且和 PR Author 互相传递信息。</p>
+  <p>这是 <a href="https://www.augmentcode.com/blog/solving-code-review-with-cosmos">Augment 公司</a>的做法。假设有一个 PR 改了登录的代码，跟着它走一遍。</p>
+  <p>第一步，PR Risk Analyzer 看风险高不高。要是一个 PR 只改了错别字，风险低，就自动批准。改登录的这个 PR 假设被判成高风险，就交给 Deep Code Review 一行一行地检查。</p>
+  <p>检查完，可能是批准，也可能是留下评论，或者要求修改。要改的话，由 PR Author 接着改，一直改到 PR 合并。</p>
+  <p>评审的结果还会存进最下面的 Code Review Memory。整个组织的经验都放在这里，比如 agent 的技能和开发者的好做法。PR Author 和它之间有虚线，表示两边会互相传信息。</p>
   <aside class="supp">
-    <p>图上的 PR Author 也是一个 agent：它按任务单写代码、开 PR，再根据评论修改。图上比 Augment 的原图少了一条需要人参与的路：原图里 PR 还会交给 Pair Reviewer，由它带着人判断架构、安全、设计这些问题。另外，图上写的是组织级的记忆，原文写的是按代码库分开整理。</p>
+    <p>图上的 PR Author 也是 agent，它照着任务单写代码、开 PR，再按评论修改。</p>
+    <p>Augment 的原图里还有人。碰到架构、安全和设计的问题，一个叫 Pair Reviewer 的 agent 会带着人来判断，这张图上没有画。</p>
+    <p>还有一处不同：图上说整个组织共用一份记忆，原文说按代码库分开整理。</p>
   </aside>
 </section>
 
 <section class="sec" id="split">
-  <h2>分工评审，再汇总</h2>
+  <h2>几个 agent 分头看，再汇总</h2>
   {{fig 10 |}}
-  <p>这个架构让每个 agent 专门负责评审的一个方面。一个 PR 分别交给安全、架构、代码质量和性能四个评审 agent，最后由一个汇总的裁判（Aggregate Judge）合并它们的结论。<a href="https://blog.cloudflare.com/internal-ai-engineering-stack/">Cloudflare 内部的评审系统</a>是这种架构的一个例子。</p>
+  <p>还是那个改登录的 PR，换一种做法。这次交给四个 agent，每个只看一个方面，比如有一个专门看安全。</p>
+  <p>它们看完，再由一个 agent 把四份意见合成一份，图上叫 Aggregate Judge。<a href="https://blog.cloudflare.com/internal-ai-engineering-stack/">Cloudflare 内部的评审系统</a>就是一个例子。</p>
   <aside class="supp">
-    <p>Cloudflare 的实际安排和图上有一处不同。<a href="https://blog.cloudflare.com/ai-code-review">它的系统</a>最多用七个评审 agent，看安全、性能、代码质量、文档、发布、内部规范和 AGENTS.md，没有单独的架构评审，还把判断架构列为 AI 评审常常做不好的事。</p>
+    <p>Cloudflare 的实际做法有一处不同：它没有专门看架构的 agent，还说 AI 常常判断不好架构。<a href="https://blog.cloudflare.com/ai-code-review">它的系统</a>最多用七个评审 agent，除了安全和性能，还会看文档、发布等方面。</p>
   </aside>
   {{fig 11 |}}
-  <p>这是安全评审 agent 的提示词。要报告的有五类：注入漏洞，改动的代码里能绕过身份验证或授权的地方，写死在代码里的密钥，不安全的加密用法，在信任边界（外部数据进入系统的地方）没有校验不可信的输入。不要报告的有四类：前提不太可能成立的理论风险，主要的防护已经足够时再多加一层的建议，这次改动没有影响到的旧代码里的问题，「可以考虑用某个库」这类建议。</p>
+  <p>专门看安全的那个 agent，提示词是这样写的。上半段说要报告什么，下半段说不要报告什么。</p>
+  <p>拿改登录的 PR 来说。改完以后有人能绕过登录，或者密钥直接写在代码里，都要报告。旧代码里的问题，这次改动没有影响到，就不用报告。</p>
+  <p>trust boundary 是外部数据进入系统的地方，在这里没有检查数据，就要报告。defense in depth 是再多加一层防护，主要的防护已经够了，就不用提。</p>
   <aside class="supp">
-    <p>这段提示词来自 <a href="https://blog.cloudflare.com/ai-code-review">Cloudflare 的同一篇文章</a>。文章认为，写清楚不要报告什么最有用：没有这些限制，模型会冒出大量猜测性的警告，开发者很快就学会忽略它们。</p>
+    <p>这段提示词来自 <a href="https://blog.cloudflare.com/ai-code-review">Cloudflare 的同一篇文章</a>。文章认为，写清楚不要报告什么最有用。不写的话，模型会冒出大量猜测的警告，开发者很快就不看了。</p>
   </aside>
   {{fig 12 |}}
-  <p>这是 Cloudflare 的评审 agent 在一个 MR（merge request，GitLab 里对 PR 的叫法）下面留的评论。最上面是总的结论：批准，之前指出的问题都解决了。下面按方面分节，图上能看到安全、AGENTS.md、代码质量和性能四节，结论都是 LGTM（looks good to me，没有意见）。每一节还写出检查了什么，比如访问令牌没有写进日志，远程文件的内容先经过校验再使用。</p>
+  <p>评审完，开发者会看到这样一条评论。这是 Cloudflare 的一个真实例子，图上的 MR 就是 GitLab 里的 PR。</p>
+  <p>最上面先说结论：批准，之前指出的问题都解决了。下面再分方面写。LGTM 是 looks good to me 的缩写，意思是没有意见。</p>
+  <p>每个方面都写了查过什么，比如访问令牌没有写进日志。</p>
 </section>
 
 <section class="sec" id="five">
-  <h2>设计评审 agent 的五件事</h2>
+  <h2>自己搭，要想清楚五件事</h2>
   {{fig 13 |}}
-  <p>第一件事，评审用的模型要和写代码的模型不同，图上把做这种切换的部分叫作 model inverter。第二件事，认真准备上下文：文档和任务单（来自 Jira、Linear 这类工具）通过 MCP 网关交给评审 agent，代码库通过一个索引程序（codebase indexer）交给它。</p>
+  <p>第一件事，换一个模型来评审。写代码用了一个模型，评审就用另一个。图上把负责换模型的部分叫 model inverter。</p>
+  <p>第二件事，让评审的 agent 看到该看的资料。文档和 Jira、Linear 里的任务单，通过一个统一的入口交给它，这个入口叫 MCP gateway。代码库先由一个程序做好索引，再交给它。</p>
   <aside class="supp">
-    <p>这两条来自 <a href="https://www.greptile.com/blog/how-to-build-a-code-review-agent">Greptile 的文章</a>，换模型的理由是，同一家的模型写代码和做评审时有相似的盲点。文章说这样找到的 bug 多了约 10%，它引用的<a href="https://www.greptile.com/blog/model-inversion">测试</a>里差距要小一些：Claude 写的 PR，GPT 找到 62.0% 的严重 bug，Claude 找到 60.0%；Codex 写的 PR，Claude 找到 53.7%，GPT 找到 50.5%。代码库的索引可以这样做：让 agent 定期浏览代码库，维护一份说明文档。</p>
+    <p>为什么要换模型？<a href="https://www.greptile.com/blog/how-to-build-a-code-review-agent">Greptile</a>（做代码评审工具的公司）说，同一家的模型写代码和做评审，会漏掉差不多的问题。</p>
+    <p>文章说换了以后，找到的 bug 多了约 10%。它引用的<a href="https://www.greptile.com/blog/model-inversion">测试</a>里差距要小一些：Claude 写的 PR，GPT 找到 62.0% 的严重 bug，Claude 找到 60.0%。</p>
+    <p>代码库的索引可以这样做：让 agent 定期把代码库看一遍，维护一份说明文档。</p>
   </aside>
   {{fig 14 |}}
-  <p>第三件事是验证：启动一个开发容器，测试不同的代码流程。第四件事是控制成本，按任务的难度选模型：查找代码的上下文用便宜、快的模型，操作浏览器用小型或中型的模型，并且调高推理强度，深入分析 bug 用最前沿的模型。第五件事是评测：题目可以来自已知有 bug 的历史 PR，和已经发现、后来做了回滚的事故。</p>
+  <p>第三件事，把代码跑起来检查。启动一个开发容器，试一试不同的流程。比如那个改登录的 PR，密码对和密码错都要试。</p>
+  <p>第四件事，省钱。活有难有易，用的模型也不一样：</p>
+  <ul>
+    <li>找相关的代码，用便宜、快的模型。</li>
+    <li>操作浏览器，用小型或者中型的模型，但要让它多想一会儿。</li>
+    <li>深入分析 bug，用最强的模型。</li>
+  </ul>
+  <p>第五件事，出题考它。以前的 PR 里有哪些 bug 早就知道了，看它找不找得出来。出过事故、后来退回去的改动，也可以当题目。</p>
 </section>
 
 <section class="sec" id="tools">
   <h2>现成的工具</h2>
   {{fig 15 |}}
-  <p>现成的工具分两类。通用的有 <a href="https://code.claude.com/docs/en/code-review">Claude Code</a>、<a href="https://www.greptile.com/">Greptile</a>、<a href="https://www.coderabbit.ai/">CodeRabbit</a> 和 <a href="https://devin.ai/">Devin</a>；专门查安全的有 <a href="https://github.com/vercel-labs/deepsec">Vercel deepsec</a>、<a href="https://www.wiz.io/">Wiz</a> 和 <a href="https://semgrep.dev/">Semgrep</a>。</p>
+  <p>不想自己搭，可以用现成的。通用的有 <a href="https://code.claude.com/docs/en/code-review">Claude Code</a> 和 <a href="https://devin.ai/">Devin</a>，还有 <a href="https://www.greptile.com/">Greptile</a> 和 <a href="https://www.coderabbit.ai/">CodeRabbit</a>。专门查安全的有 <a href="https://github.com/vercel-labs/deepsec">Vercel deepsec</a>、<a href="https://www.wiz.io/">Wiz</a> 和 <a href="https://semgrep.dev/">Semgrep</a>。</p>
   <aside class="supp">
-    <p>deepsec 用编程 agent 扫描代码库，找不容易发现的漏洞。Wiz 把代码、云和运行中的系统的信息连在一起，用来找风险。Semgrep 检查代码里的漏洞、有问题的开源依赖和写死的密钥。</p>
+    <ul>
+      <li>deepsec 让编程 agent 扫一遍代码库，找不容易发现的漏洞。</li>
+      <li>Wiz 把代码、云和运行中的系统放在一起看，找出风险。</li>
+      <li>Semgrep 查代码里的漏洞、有问题的开源依赖和写死的密钥。</li>
+    </ul>
   </aside>
 </section>

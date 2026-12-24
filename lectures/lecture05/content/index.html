@@ -1,12 +1,12 @@
 <section class="sec" id="thesis">
   <h2>先看结论</h2>
-  <p class="lead-in">技能（skill）是一套写成文件的做法：<mark>原来每次都要粘贴进对话的步骤和检查清单，写进一个文件夹，agent 需要时再加载</mark>。</p>
+  <p class="lead-in">有些步骤和检查清单，每次都要重新粘贴给 agent。<mark>把它们写进一个文件夹，agent 需要时再去读，这就是技能（skill）。</mark></p>
   <ul class="takeaways">
-    <li>MCP（Model Context Protocol，让 agent 用统一的方式调用外部工具的协议）适合接入第三方的服务，技能适合让 agent 照着一套较长的流程做事。</li>
-    <li>技能的核心是一个 <code>SKILL.md</code> 文件，开头写名字和说明，正文写步骤，旁边可以再放别的文件。</li>
+    <li>想连上第三方的服务，用 MCP（Model Context Protocol，让 agent 调用外部工具的统一协议）。想让 agent 照着一长串步骤做事，用技能。</li>
+    <li>技能的核心是一个 <code>SKILL.md</code> 文件。开头写名字和说明，后面写步骤。</li>
     <li>技能分四类：理解代码和做计划，验证，代码风格，其他。</li>
-    <li>说明里要写清哪些情况、哪些说法应该触发这个技能，因为多数技能没起作用，原因是从来没有被触发。</li>
-    <li>一个技能只管一件事，长的参考资料放进单独的文件，再备一个验证技能让 agent 检查自己的工作。</li>
+    <li>技能没起作用，多半是因为从来没有被触发。所以要写清楚，什么情况下、用户怎么说的时候该用它。</li>
+    <li>一个技能只管一件事。另外准备一个技能，让 agent 检查自己做得对不对。</li>
   </ul>
   <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容和课程的备注，以及课程公开的技能文件和作业说明。带底色、标着「补充」的框是另外查资料加的内容。</p>
 </section>
@@ -14,14 +14,15 @@
 <section class="sec" id="modules">
   <h2>按部分阅读</h2>
   <div class="modlist">
-    <a href="kinds.html"><span class="m">第一部分</span><span><b>技能是什么，有哪四类</b><p>技能和 MCP 的分工，一个真实的技能文件，四类技能各自的例子。</p></span></a>
-    <a href="writing.html"><span class="m">第二部分</span><span><b>怎样写好一个技能</b><p>七条做法，作业说明里的四条要求，API、MCP、技能三者的区别。</p></span></a>
+    <a href="kinds.html"><span class="m">第一部分</span><span><b>技能是什么，有哪四类</b><p>有了 MCP 为什么还要技能，一个真实的技能长什么样，四类技能各有什么例子。</p></span></a>
+    <a href="writing.html"><span class="m">第二部分</span><span><b>怎样写好一个技能</b><p>内容从哪里来，怎样让它在该用的时候用上，它和 API、MCP 有什么区别。</p></span></a>
   </div>
 </section>
 
 <section class="sec" id="practice">
   <h2>动手练习</h2>
-  <p>选一个会做不止一次、中间至少有一处需要判断的工作流程，先自己动手做一遍，再把它写成技能，用在一个开源仓库上。写好后用三条应该触发它的 prompt 和一条看着相似、但不该触发它的 prompt 测试，记下实际的结果，再在选定的仓库上从头到尾用一遍。做得好的技能，说明能可靠地触发，正文写出了怎样判断，命令准确，正文简短。</p>
+  <p>挑一件会反复做、中间至少有一处要自己判断的事。先自己动手做一遍，再把它写成技能，用在一个开源仓库上。</p>
+  <p>写好以后，测一测它会不会触发。准备三句应该触发它的话，再准备一句看着像、但不该触发它的话，记下实际的结果。最后在那个仓库上从头到尾用一遍。</p>
   <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week3">第 3 周的作业说明</a></p>
 </section>
 

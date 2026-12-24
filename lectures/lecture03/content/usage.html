@@ -1,40 +1,61 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>上下文窗口里大约只有一半到四分之三的 token 好用，写着一百万 token 的模型也一样。</li>
-    <li>最要紧的习惯是仔细看规格文档。</li>
-    <li>选定方案之后清空上下文，很大的功能拆成清单，每做完一项就写成文件。</li>
-    <li>小改动直接说，几个文件的小功能先做计划，更大的功能先研究再计划。</li>
-    <li>Superpowers 和 OpenSpec 是另外两套可以试的框架，核心原则和 RePPIT 相近。</li>
+    <li>上下文窗口大约只有一半到四分之三好用，一百万 token 的窗口也一样。</li>
+    <li>最要紧的习惯，是仔细看写出来的方案和计划。</li>
+    <li>选好方案就清空上下文。功能很大时拆成清单，每做完一项就写成文件。</li>
+    <li>小改动直接说。要动几个文件的小功能，先写计划。再大一些的，先研究再写计划。</li>
   </ul>
 </section>
 
 <section class="sec" id="context">
-  <h2>上下文窗口里好用的部分</h2>
+  <h2>上下文窗口里，好用的只有一部分</h2>
   {{fig 13 |}}
-  <p>上下文窗口里大约只有一半、最多四分之三的 token 好用，再往后就进了图上说的 dumb zone（变笨的区域），模型的表现开始变差。系统提示词、AGENTS.md 或 CLAUDE.md、和任务有关的上下文，都要占用好用的这部分。这个比例更多是凭直觉，来自大家发现模型开始出错的时候。<a href="https://langwatch.ai/blog/context-tax-when-to-compact">一篇分析</a>的建议是，上下文到了 25 万到 45 万 token 之间就压缩（compaction，把对话换成一段摘要再继续）。</p>
+  <p>上下文窗口大约只有一半好用，最多四分之三。再往后，模型的表现就开始变差，图上叫它 dumb zone，就是变笨的区域。</p>
+  <p>这个比例更多是凭感觉，来自大家发现模型开始出错的时候。</p>
+  <p>好用的这部分，还要先分一些给系统提示词和 AGENTS.md 这类文件，剩下的才归手上的任务。</p>
+  <p>对话太长，可以换成一段摘要再继续，这叫压缩，英文是 compaction。什么时候做？<a href="https://langwatch.ai/blog/context-tax-when-to-compact">一篇分析</a>建议在 25 万到 45 万 token 之间。</p>
   <aside class="supp">
-    <p>图上的比例没有写出处。Dex Horthy 在<a href="https://ai.engineer/talks/rmvDxxNubIg-context-engineering-for-complex-codebases">讲 dumb zone 的演讲</a>里以 Claude Code 为例，说大约用到 40% 效果就可能开始变差，具体随模型和任务变化。讲解时说压缩的位置取决于模型，那篇分析的原文是按工作的种类分的，比如写代码是 30 万到 45 万 token，数据全部来自作者自己的使用记录。</p>
+    <p>图上的比例没有写出处。Dex Horthy 在<a href="https://ai.engineer/talks/rmvDxxNubIg-context-engineering-for-complex-codebases">讲 dumb zone 的演讲</a>里说得更早：以 Claude Code 为例，大约用到 40%，效果就可能开始变差。具体要看模型和任务。</p>
+    <p>什么时候压缩，讲解时说要看模型。那篇分析的原文是看工作的种类，比如写代码是 30 万到 45 万 token，数据全部来自作者自己的使用记录。</p>
   </aside>
   {{fig 14 |}}
-  <p>三条建议里最要紧的是第一条：仔细看规格文档，研究、提方案、计划这几步都要认真参与。很大的功能拆成任务清单，做完一项就让 agent 把做了什么写成文件，下一项从这份文件接着做。选定方案之后最好清空上下文，否则没选的那个方案还留在里面，可能把 agent 弄糊涂。</p>
+  <p>最要紧的是第一条：仔细看写出来的文档。研究、提方案、写计划这几步，人都要认真参与。</p>
+  <p>功能很大时，先拆成一张清单。做完一项，就让 agent 把做了什么写成文件，下一项从这份文件接着做。</p>
+  <p>选好方案，最好就清空上下文。不然没选的那个方案还留在里面，agent 可能会弄混该做哪一个。</p>
 </section>
 
 <section class="sec" id="delegate">
   <h2>什么任务用什么做法</h2>
   {{fig 15 |}}
-  <p>把任务交给 agent 有四种做法，准备工作从少到多：直接说，先做计划，先研究再做计划，把研究和计划重复多轮。</p>
+  <p>把任务交给 agent 有四种做法，准备工作一种比一种多：</p>
+  <ul>
+    <li>直接说要做什么。</li>
+    <li>先写计划，再动手。</li>
+    <li>先研究代码，再写计划。</li>
+    <li>研究和计划反复做好几轮。</li>
+  </ul>
   {{fig 16 |}}
-  <p>横轴是在压缩和管理上下文上花的功夫，纵轴是能解决的最难的问题：任务越难，动手之前的研究和计划就越多（图出自 <a href="https://www.youtube.com/watch?v=rmvDxxNubIg">Dex Horthy 的演讲</a>）。四个圆圈从左到右是：改文案和修小问题直接跟 Claude 说，三到五个文件的小功能和中等复杂的新应用先做简单的计划，跨多个项目和仓库的中等功能先研究一次再计划、再分阶段实现，大规模重构和全新的功能要多次研究、多份计划、多次实现。特别大的项目可以拆成多个 issue，每个 issue 用单独的 agent，后面的接着前面的成果做。坐标上的位置可能随模型变强而移动，但方向是对的。</p>
+  <p>什么时候用哪一种？任务越难，动手之前的研究和计划就越多。这张图来自 <a href="https://www.youtube.com/watch?v=rmvDxxNubIg">Dex Horthy 的演讲</a>，四个圆圈从左到右是：</p>
+  <ul>
+    <li>改文案、修小问题，直接跟 Claude 说。</li>
+    <li>小功能，要动三到五个文件，先写一份简单的计划。从零做中等复杂的应用也一样。</li>
+    <li>中等的功能，要跨好几个项目和仓库，先研究一次，再写计划，然后分阶段做。</li>
+    <li>大规模重构，或者全新的功能，要研究好几次，写好几份计划，分很多次做。</li>
+  </ul>
+  <p>特别大的项目可以拆成多个 issue，各用一个 agent，后面的接着前面的成果做。</p>
+  <p>模型变强以后，圆圈的位置可能会变，但大方向是对的。</p>
 </section>
 
 <section class="sec" id="others">
-  <h2>其他框架，和规格文档的存放</h2>
+  <h2>别的现成办法，和文档放在哪里</h2>
   {{fig 17 |}}
-  <p><a href="https://github.com/obra/superpowers">Superpowers</a> 是一组技能，带着 agent 走完整个流程：写规格和计划、实现、测试，以测试驱动开发为基础，还能让多个 agent 并行工作。它相当于更复杂的 RePPIT，2026 年 9 月时在 GitHub 上大约有 30 万颗星。<a href="https://github.com/Fission-AI/OpenSpec/">OpenSpec</a> 更轻，也用来写规格和实现计划，特点是单独记录规格的改动，代码改完之后再合并进作为依据的那份规格。</p>
+  <p><a href="https://github.com/obra/superpowers">Superpowers</a> 相当于更复杂的 RePPIT。它是一组技能，从写方案、写代码到测试，一路带着 agent 走。它要求先写测试再写代码，还能让几个 agent 同时干活。</p>
+  <p><a href="https://github.com/Fission-AI/OpenSpec/">OpenSpec</a> 更轻，也是先写方案和计划。它有一份总的文档作为依据，每次要改什么，先单独记下来，代码改完再合并进去。</p>
   <aside class="supp">
-    <p>按 <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md">OpenSpec 的文档</a>，<code>specs/</code> 文件夹写系统现在的行为，<code>changes/</code> 里每个改动占一个文件夹，写明增加、修改、删除了哪些要求。改动归档时，这些内容合并进 <code>specs/</code>。</p>
+    <p>按 <a href="https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md">OpenSpec 的文档</a>，<code>specs/</code> 文件夹写系统现在怎样工作。<code>changes/</code> 里每个改动占一个文件夹，写明改了哪些要求。改动归档时，再合并进 <code>specs/</code>。</p>
   </aside>
   {{fig 18 |}}
-  <p>规格文档可以放在 Linear（任务管理工具）里，也可以像 OpenSpec 那样放在本地，跟代码一起进 Git。代码库某一部分的设计取舍和决定，可以记在 <code>.notes/</code> 文件夹里。</p>
+  <p>方案和计划可以放在 Linear（任务管理工具）里，也可以像 OpenSpec 那样，跟代码一起放进 Git。</p>
+  <p>某一块代码当初为什么这样设计，可以记在 <code>.notes/</code> 文件夹里。</p>
 </section>

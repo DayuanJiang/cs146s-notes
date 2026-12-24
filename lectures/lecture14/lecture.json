@@ -10,17 +10,17 @@
     "index": {
       "eyebrow": "第 14 讲 · 后台 agent",
       "title": "后台 agent：<br>在云端同时做很多任务",
-      "lede": "这一讲说明后台 agent 为什么能带来更大的效率提升，运行它们的平台由什么组成，多个 agent 怎样配合。"
+      "lede": "后台 agent 好在哪里，搭一个平台要有什么，多个 agent 怎样配合。"
     },
     "platform": {
       "eyebrow": "第一部分",
       "title": "后台 agent 平台：<br>接任务，交回 PR",
-      "lede": "为什么要把 agent 放到云端的后台去跑，搭一个这样的平台需要什么。"
+      "lede": "为什么要让 agent 在云端的后台干活，搭一个这样的平台要有什么。"
     },
     "patterns": {
       "eyebrow": "第二部分",
       "title": "多个 agent<br>怎样配合",
-      "lede": "多个 agent 一起工作有哪几种组织方式，管理它们的人要练哪些能力。"
+      "lede": "几个 agent 一起干活有哪几种做法，管它们的人要练什么。"
     }
   }
 }

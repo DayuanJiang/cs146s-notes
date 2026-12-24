@@ -1,48 +1,72 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>钩子在规定的事件发生时运行脚本，适合拦住敏感操作、格式化代码、运行测试。</li>
-    <li>技能把常用的 prompt 存成文件，用来跑测试、做计划、评审代码。</li>
-    <li>子 agent 把不同工作的上下文分开，只交回最后一条消息，适合附带的任务。</li>
-    <li>MCP 服务器接入产品管理、文档、监控、数据库这类外部软件。</li>
+    <li>钩子是到了规定的时刻就自动运行的脚本，可以拦住敏感的操作，也可以整理代码格式。</li>
+    <li>技能把常用的 prompt 存成文件，比如怎样做计划、怎样评审代码。</li>
+    <li>子 agent 在自己的上下文里做事，只交回最后一条消息，适合做附带的任务。</li>
+    <li>MCP 服务器让 agent 用上外部的软件，比如 Jira、监控软件和数据库。</li>
   </ul>
 </section>
 
 <section class="sec" id="hooks">
   <h2>钩子</h2>
   {{fig 9 |}}
-  <p>钩子是在规定的事件发生时运行的脚本，行为是确定的。图上列出的事件有：工具调用之前（PreToolUse）、工具调用之后（PostToolUse）、用户提交 prompt 时（UserPromptSubmit）、压缩上下文之前（PreCompact）。用途有清理用户的 prompt，拦住敏感的操作，对生成的代码运行 linter 和格式化工具，任务完成后运行测试。Claude Code 和 Cursor 都支持钩子。</p>
+  <p>钩子是一段脚本，到了规定的时刻就自动运行，每次都按同样的规则做。图上列了四个时刻：</p>
+  <ul>
+    <li><code>PreToolUse</code>：agent 调用工具之前。</li>
+    <li><code>PostToolUse</code>：agent 调用工具之后。</li>
+    <li><code>UserPromptSubmit</code>：用户提交 prompt 的时候。</li>
+    <li><code>PreCompact</code>：压缩上下文之前。</li>
+  </ul>
+  <p>能用来做什么？agent 要做敏感的操作，可以拦住它。它写完代码，可以自动检查和整理格式。任务做完，可以自动运行测试。</p>
+  <p>Claude Code 和 Cursor 都支持钩子。</p>
   <aside class="supp">
-    <p>Claude Code 的作者 Boris Cherny 举过<a href="https://x.com/bcherny/status/2007179852047335529">一个例子</a>：团队用 PostToolUse 钩子格式化 Claude 写的代码，免得之后在 CI 里因为格式出错。按 <a href="https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more">Anthropic 的文章</a>，PreToolUse 钩子的脚本以退出码 2 结束，就能拒绝这次工具调用。图上说钩子是行为确定的脚本，这篇文章还列出两种由 Claude 判断的钩子，它们只有触发的时机是确定的。</p>
+    <p>Claude Code 的作者 Boris Cherny 举过<a href="https://x.com/bcherny/status/2007179852047335529">一个例子</a>：团队用 PostToolUse 钩子整理 Claude 写的代码，这样之后跑 CI 就不会因为格式出错。</p>
+    <p>怎样拦住一次工具调用？<a href="https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more">Anthropic 的文章</a>说，让 PreToolUse 钩子的脚本以退出码 2 结束就行。</p>
+    <p>这篇文章还提到两种由 Claude 来判断的钩子。它们只有触发的时刻是固定的，图上说的是整个脚本都固定。</p>
   </aside>
 </section>
 
 <section class="sec" id="skills">
   <h2>技能</h2>
   {{fig 10 |}}
-  <p>技能把常用的 prompt 存成文件，交给 agent 执行。用途有跑测试、做计划、做调研、评审代码、验证结果。技能的分类和写法见<a href="../lecture05/index.html">第 5 讲</a>。</p>
+  <p>经常要用的 prompt，可以存成文件，交给 agent 照着做，这就是技能。比如怎样跑测试，怎样做计划，怎样评审代码。</p>
+  <p>技能的分类和写法见<a href="../lecture05/index.html">第 5 讲</a>。</p>
   <aside class="supp">
-    <p>一个简短的例子是 Cursor 公开的 <a href="https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md">deslop</a>。它让 agent 对照 main 分支检查改动，删掉 AI 写进来的多余内容，例如没有必要的注释、不合常规的 try/catch、为了绕开类型检查写的 <code>any</code>。除非要修明显的 bug，程序的行为要保持不变。</p>
+    <p>Cursor 公开的 <a href="https://github.com/cursor/plugins/blob/main/cursor-team-kit/skills/deslop/SKILL.md">deslop</a> 是一个简短的例子。它让 agent 把改动和 main 分支对比，删掉 AI 写进来的多余东西，比如没有必要的注释。</p>
   </aside>
 </section>
 
 <section class="sec" id="subagents">
   <h2>子 agent</h2>
   {{fig 11 |}}
-  <p>子 agent 用来在运行时分派工作，作用是把不同工作的上下文干净地分开，并把最常做的流程自动化。会话开始时加载它的名字、说明和工具列表，做完以后只交回最后一条消息；它可以由用户点名启用，也可以由 agent 自己决定启用。适合它做的有探索和理解代码库、改完以后简化代码、端到端地测试应用，以及各种附带的任务。和它相比，<code>CLAUDE.md</code> 这类文件主要用来固定 agent 的行为。</p>
+  <p>agent 干活的时候，可以把一部分活交给子 agent。子 agent 在单独的上下文里做，做完只交回最后一条消息。这样，不同的活就不会混在同一个上下文里。</p>
+  <p>什么活适合交给它？比如弄懂一个代码库，改完以后把代码简化，从头到尾测试一遍应用。各种附带的任务都很合适。</p>
+  <p>可以由人点名让它做，也可以由 agent 自己决定。会话开始时，它的名字、说明和工具列表就加载好了。</p>
+  <p><code>CLAUDE.md</code> 这类文件的用处不一样，主要是让 agent 的行为保持稳定。</p>
 </section>
 
 <section class="sec" id="mcp">
   <h2>MCP 服务器</h2>
   {{fig 12 |}}
-  <p>图上按六类软件举例说明 MCP 服务器的用途。产品管理软件（<a href="https://www.atlassian.com/blog/announcements/remote-mcp-server">Jira</a>、<a href="https://linear.app/docs/mcp">Linear</a>）用来创建和更新 issue，读取 issue 后开始做任务；文档软件（<a href="https://developers.notion.com/guides/mcp/mcp">Notion</a>、<a href="https://www.atlassian.com/blog/announcements/remote-mcp-server">Confluence</a>）用来根据功能说明创建 issue。监控软件（<a href="https://docs.datadoghq.com/bits_ai/mcp_server/">Datadog</a>、<a href="https://docs.sentry.io/product/sentry-mcp/">Sentry</a>）用来实时排查生产环境的问题；数据库（<a href="https://awslabs.github.io/mcp/servers/redshift-mcp-server">Redshift</a>）用来排查数据问题，弄清数据是怎样组织的。技术文档（<a href="https://github.com/upstash/context7">Context7</a>）用来查最新的库定义，减少幻觉；实验跟踪（<a href="https://arize.com/docs/phoenix/integrations/phoenix-mcp-server">Arize</a>）用来根据一次测试的结果提出新的实验。</p>
+  <p>接上 MCP 服务器，agent 就能用外部的软件：</p>
+  <ul>
+    <li><b>产品管理。</b>接上 <a href="https://www.atlassian.com/blog/announcements/remote-mcp-server">Jira</a> 或 <a href="https://linear.app/docs/mcp">Linear</a>，agent 可以创建和更新 issue，也可以读了 issue 就开始做。</li>
+    <li><b>文档。</b>接上 <a href="https://developers.notion.com/guides/mcp/mcp">Notion</a> 或 <a href="https://www.atlassian.com/blog/announcements/remote-mcp-server">Confluence</a>，它可以根据功能说明创建 issue。</li>
+    <li><b>监控。</b>接上 <a href="https://docs.datadoghq.com/bits_ai/mcp_server/">Datadog</a> 或 <a href="https://docs.sentry.io/product/sentry-mcp/">Sentry</a>，它可以实时排查线上的问题。</li>
+    <li><b>数据库。</b>接上 <a href="https://awslabs.github.io/mcp/servers/redshift-mcp-server">Redshift</a>，它可以查数据哪里出了错，弄清数据是怎样组织的。</li>
+    <li><b>技术文档。</b>接上 <a href="https://github.com/upstash/context7">Context7</a>，它查得到最新的库定义，不那么容易瞎编。</li>
+    <li><b>实验记录。</b>接上 <a href="https://arize.com/docs/phoenix/integrations/phoenix-mcp-server">Arize</a>，它可以根据一次测试的结果，提出接下来做什么实验。</li>
+  </ul>
 </section>
 
 <section class="sec" id="context">
-  <h2>这些内容在上下文里的顺序</h2>
+  <h2>这些内容在上下文里怎样排</h2>
   {{fig 13 |}}
-  <p>图上从上到下是上下文里依次放的内容：系统提示词、Memory.md、环境信息、MCP 工具、技能、全局的 <code>AGENTS.md</code>、局部的 <code>AGENTS.md</code>。</p>
+  <p>前面讲的 MCP 工具、技能和 <code>AGENTS.md</code>，都要放进 agent 的上下文，而且有先后。这张图从上往下看，最先放的是系统提示词。</p>
+  <p><code>AGENTS.md</code> 排在最后。它有两份，全局的在前，局部的在后。</p>
   <aside class="supp">
-    <p>图上没有写明是哪个 agent，这个顺序和 <a href="https://code.claude.com/docs/en/context-window">Claude Code 文档</a>里的示例一致：Memory.md 是 Claude 自己记下的笔记，全局和局部的 <code>AGENTS.md</code> 对应用户主目录和项目里的 <code>CLAUDE.md</code>。MCP 工具在开始时只加载名字，技能只加载说明。文档的示例会话里，这七项一共约 7,850 个 token，实际的数量因项目而异。</p>
+    <p>图上没有写是哪个 agent，不过这个顺序和 <a href="https://code.claude.com/docs/en/context-window">Claude Code 文档</a>里的例子一样。在 Claude Code 里，这两份文件叫 <code>CLAUDE.md</code>，全局的放在用户主目录，局部的放在项目里。图上的 Memory.md 是 Claude 自己记下的笔记。</p>
+    <p>MCP 工具开始时只加载名字，技能只加载说明。文档的例子里，这七样一共约 7,850 个 token，实际多少因项目而异。</p>
   </aside>
 </section>

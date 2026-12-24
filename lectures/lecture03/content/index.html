@@ -1,12 +1,12 @@
 <section class="sec" id="thesis">
   <h2>先看结论</h2>
-  <p class="lead-in">在一个有几百上千个文件的代码库里做复杂的功能，<mark>先让 agent 研究代码、提出方案、写好计划，人看过之后再让它写代码和测试</mark>。这种先写文档、再写代码的做法叫规格驱动开发（spec-driven engineering），这里用的一套步骤叫 RePPIT。</p>
+  <p class="lead-in">代码库有几百上千个文件，功能又复杂，随手写一句 prompt 就不够用了。<mark>先让 agent 读懂代码、提出方案、写好计划，人看过以后，再让它写代码和测试。</mark>这种做法叫规格驱动开发，这里用的一套步骤叫 RePPIT。</p>
   <ul class="takeaways">
-    <li>RePPIT 是五步：研究（Research）、提方案（Propose）、计划（Plan）、实现（Implement）、测试（Test）。</li>
-    <li>研究这一步只记录代码库现在的样子，写成一份文档，后面的步骤都以它为依据。</li>
-    <li>人最该参与的是提方案和计划这两步：选哪个方案由人来定，写好的计划也要仔细看。</li>
-    <li>上下文窗口里大约只有一半到四分之三的 token 好用，要经常压缩或清空上下文。</li>
-    <li>任务越难，动手之前的研究和计划越多。改文案、修小问题，直接跟 agent 说就行。</li>
+    <li>RePPIT 有五步：先研究代码，再提方案、写计划，然后写代码，最后测试。</li>
+    <li>研究这一步只记下代码现在的样子，后面几步都以它为依据。</li>
+    <li>选哪个方案由人来定，写好的计划也要人仔细看。</li>
+    <li>上下文窗口大约只有一半到四分之三好用，所以要经常压缩或者清空。</li>
+    <li>任务越难，动手之前的研究和计划越多。修个小问题，直接跟 agent 说就行。</li>
   </ul>
   <p class="muted small legend">各部分的页面按课程的顺序放课程的原图，图下面的文字讲图上的内容、讲解时说的话、课程的备注和课程公开的技能文件。带底色、标着「补充」的框是另外查资料加的内容。</p>
 </section>
@@ -14,8 +14,8 @@
 <section class="sec" id="modules">
   <h2>按部分阅读</h2>
   <div class="modlist">
-    <a href="reppit.html"><span class="m">第一部分</span><span><b>RePPIT 的五步，每一步让 agent 做什么</b><p>vibe coding（凭感觉让 AI 写程序，不看代码）的局限，生产级代码的五条原则，五步各用什么提示词、产出什么。</p></span></a>
-    <a href="usage.html"><span class="m">第二部分</span><span><b>管好上下文，按任务的难度选做法</b><p>上下文窗口里好用的部分有多大，四种交代任务的做法怎么选，Superpowers 和 OpenSpec，规格文档放在哪里。</p></span></a>
+    <a href="reppit.html"><span class="m">第一部分</span><span><b>RePPIT 的五步，用一个任务走一遍</b><p>为什么要分步骤，怎样用五步给一个记账应用加一条趋势线。</p></span></a>
+    <a href="usage.html"><span class="m">第二部分</span><span><b>管好上下文，看任务有多难再选做法</b><p>上下文有多少真正好用，什么任务要先研究、先写计划。</p></span></a>
   </div>
 </section>
 

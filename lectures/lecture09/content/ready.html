@@ -1,42 +1,71 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>改进代码库的目标，是让人和 agent 都能看明白里面在发生什么。</li>
-    <li>缺测试、缺文档、构建不可靠、看不到程序的运行情况、安装复杂、缺安全检查，这六个问题会挡住 agent。</li>
-    <li>就绪清单有五条：足够的测试覆盖，每次结果都一样的构建系统，一致的设计模式，能验证结果的检查，给 agent 的说明。</li>
-    <li>可以用一份自动生成的报告给代码库打分，再决定先改什么。</li>
+    <li>有六种毛病会卡住 agent。比如没有测试，它就不知道自己改得对不对。</li>
+    <li>要准备五样东西，其中一样是专门写给 agent 的说明，比如 AGENTS.md。</li>
+    <li>可以让工具给代码库打分，再决定先改哪里。</li>
   </ul>
 </section>
 
 <section class="sec" id="context">
-  <h2>agent 的上下文里有什么</h2>
+  <h2>agent 干活时能看到什么</h2>
   {{fig 3 |}}
-  <p>图上把 agent 的上下文画成七层，从上到下是系统提示词、Memory.md、环境信息、MCP 工具、技能、全局的 AGENTS.md 和本地的 AGENTS.md。</p>
+  <p>这一摞就是 agent 的上下文，也就是它干活时能看到的东西。最上面是系统提示词，最下面是 AGENTS.md，里面是写给 agent 的说明。</p>
+  <p>AGENTS.md 有两份，一份是全局的，一份是本地的。后面要准备的五样东西里，就有这个文件。</p>
 </section>
 
 <section class="sec" id="why">
-  <h2>为什么要先准备代码库</h2>
+  <h2>为什么要先收拾代码库</h2>
   {{fig 5 |}}
-  <p>大多数代码库还没有为 agent 做好准备。LLM 弄不清情况，很大一部分原因是它要在一个杂乱或者不完整的开发环境里把任务做完。改进代码库和环境的目标，是让人和 agent 都能看明白里面在发生什么。</p>
+  <p>大多数代码库还没有为 agent 做好准备。模型弄不清情况，很大一部分原因是开发环境太乱，或者缺东西，它却要在里面把任务做完。</p>
+  <p>收拾好以后，人和 agent 都应该能看懂里面在发生什么。</p>
   {{fig 6 |}}
-  <p>图上的八个问题，人都有办法绕过去。测试覆盖不够，就手动测；文档过时、安装配置复杂，就去问同事；没有 linter（自动检查代码写法的工具），就自己看有没有漏分号；构建时好时坏，就重试。可观测性（observability，从程序输出的数据看出它内部在做什么）很差或者没有，就翻日志；没有安全扫描，就先不管；写法不统一，就靠团队里没有写下来的惯例。</p>
+  <p>假设有人刚接手一个老代码库。测试不够，就自己动手测一遍。文档过时了，就去问同事。构建时好时坏，就再跑一次。</p>
+  <p>图上的八个毛病，人都能这样绕过去。最后一条是写法不统一：该怎么写，团队里的人都知道，只是没有写下来。</p>
   {{fig 7 |}}
-  <p>图上的六个问题会挡住 agent。没有测试，它无法验证结果对不对；没有文档和规范，它无法保证写法一致；构建不可靠，它无法验证改动；没有可观测性，它无法调试；安装配置复杂，环境就无法重现；没有安全检查，它会引入漏洞。代码库的「乱」可以是很小的事，比如访问数据库有几种不同的写法，变量命名不统一，好几个函数做同一件事。</p>
+  <p>把同一个代码库交给 agent，它就会被卡住：</p>
+  <ul>
+    <li>没有测试，它不知道自己改得对不对。</li>
+    <li>没有文档和规范，它没法保证写法一致。</li>
+    <li>构建不可靠，它没法验证自己的改动。</li>
+    <li>看不到程序运行时在做什么，它就没法查 bug。这种能力英文叫 observability。</li>
+    <li>安装步骤太复杂，它就没法重新搭出一样的环境。</li>
+    <li>没有安全检查，它会带进漏洞。</li>
+  </ul>
+  <p>代码库的乱，可以是很小的事。比如访问数据库有几种写法，变量命名不统一，好几个函数做同一件事。</p>
 </section>
 
 <section class="sec" id="checklist">
-  <h2>就绪清单</h2>
+  <h2>要准备哪五样东西</h2>
   {{fig 8 |}}
-  <p>一个准备好的环境有五样东西：足够的测试覆盖；封闭的构建系统（hermetic build，同样的源代码在哪台机器上都构建出同样的结果）；写清楚、前后一致的设计模式，README 不能过时；能验证结果的检查；专门给 agent 的说明，比如 <a href="https://agents.md">AGENTS.md</a>。</p>
+  <p>要有这五样东西，才算准备好：</p>
+  <ul>
+    <li>有足够的测试。</li>
+    <li>构建稳定，同样的代码在哪台机器上都构建出同样的结果。英文叫 hermetic build。</li>
+    <li>写法前后一致，并且写进了文档。README 也不能过时。</li>
+    <li>有能验证结果的检查，做得对不对一查就知道。</li>
+    <li>有一份专门写给 agent 的说明，比如 <a href="https://agents.md">AGENTS.md</a>。</li>
+  </ul>
   {{fig 9 |}}
-  <p>环境准备好以后，可以交给 agent 的工作有五类：迁移这样的大任务，团队里多个人各自用多个 agent，自动的代码评审，结果可以验证的长时间任务，在已有的老代码库（brownfield codebase）里的工作。</p>
+  <p>准备好以后，就能把更大的活交给 agent。比如做一次迁移，或者跑一个很长的任务，只要结果可以验证。团队里的每个人也可以各自用好几个 agent。</p>
+  <p>最后一行的 brownfield codebase，说的是已经有很多旧代码的代码库。</p>
 </section>
 
 <section class="sec" id="score">
-  <h2>给就绪程度打分</h2>
-  <p>Factory 公司的 <a href="https://factory.ai/news/agent-readiness">Agent Readiness</a> 是一套给代码库打分的标准。在代码库的根目录打开它的命令行工具 Droid，运行 <code>/readiness-report</code>，它会自动检查 60 多项标准，分成八个方面：风格和检查（Style &amp; Validation）、构建系统（Build System）、测试（Testing）、文档（Documentation）、开发环境（Dev Environment）、代码质量（Code Quality）、可观测性（Observability）、安全和治理（Security &amp; Governance）。</p>
-  <p>报告给出五个成熟度等级里的一级，列出每项标准有没有通过，再给出改进建议。<a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week5">第 5 周的作业</a>要求从报告里记下四样东西：等级和挡住下一级的标准，每个方面的得分，按方面归类的没通过的标准，报告排在最前面的建议。</p>
+  <h2>给代码库打分</h2>
+  <p>想知道前面那个老代码库准备得怎么样，可以用 Factory 公司的 <a href="https://factory.ai/news/agent-readiness">Agent Readiness</a> 给它打分。</p>
+  <p>在代码库的根目录打开 Factory 的命令行工具 Droid，运行 <code>/readiness-report</code>，它会自动检查 60 多项。每一项都很具体，比如有没有配置 linter（自动检查代码写法的工具），测试能不能在本地跑。这些项目分八个方面，比如测试、文档和安全。</p>
+  <p>查完会得到一份报告，里面有三样东西：</p>
+  <ul>
+    <li>这个代码库在哪一级，一共有五级。</li>
+    <li>每一项通过了没有。</li>
+    <li>建议怎么改。</li>
+  </ul>
+  <p>拿到报告以后，留意两件事：哪几项挡住了下一级，哪些建议排在最前面。<a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week5">第 5 周的作业</a>也要求记下它们。</p>
   <aside class="supp">
-    <p>按 Factory <a href="https://docs.factory.com/web/agent-readiness/overview">现在的文档</a>，五个等级依次是 Functional、Documented、Standardized、Optimized、Autonomous，通过前一级 80% 的标准才能升到下一级。作业说明里写的是八个方面，这份文档已经改成九个：去掉了代码质量，加上了任务发现（Task Discovery）和产品与实验（Product &amp; Experimentation）。</p>
+    <p>拿 Express（一个 Node.js 网页框架）来看。<a href="https://factory.com/agent-readiness/expressjs_express">它的公开报告</a>是第 2 级，算分的 61 项里通过了 17 项。</p>
+    <p>为什么是第 2 级？第 1 级的标准它全通过了，第 2 级的只通过了 40%。按 Factory <a href="https://docs.factory.com/web/agent-readiness/overview">现在的文档</a>，这一级要通过 80%，才能升到第 3 级。</p>
+    <p>它缺的东西里有 AGENTS.md，也有提交代码之前自动跑的检查。</p>
+    <p>作业里说标准分八个方面，这份文档已经改成了九个。</p>
   </aside>
 </section>

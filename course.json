@@ -2,7 +2,7 @@
   "hero": {
     "eyebrow": "Stanford CS146S: The Modern Software Developer · 2026 年秋季",
     "title": "CS146S 中文学习笔记",
-    "lede": "这门课由 Mihail Eric 讲授，讲怎样用编程 agent 做真实的软件开发：agent 的内部结构、上下文工程、技能、代码评审、后台 agent，一直到软件工厂。这里按课程的顺序，把有公开材料的每一次课写成中文。"
+    "lede": "这门课由 Mihail Eric 讲，教的是怎样用编程 agent 做真正的软件。先自己写一个 agent，再学怎样用好它，最后讲到一个团队、一家公司怎么用。有公开材料的每一讲，都按原来的顺序写成了中文。"
   },
   "footer": "<section class=\"sec\" id=\"about\">\n  <div class=\"sec-head\"><h2>关于这些内容</h2></div>\n  <p>内容根据课程主页 <a href=\"https://themodernsoftware.dev/\">themodernsoftware.dev</a> 的材料整理，配图来自课程材料，版权属于课程和嘉宾。每张配图点击可以看大图。</p>\n</section>",
   "modules": [
@@ -13,7 +13,7 @@
           "n": 1,
           "date": "9 月 22 日",
           "title": "用 200 行代码写一个 Claude Code",
-          "summary": "用一份不到 200 行的 Python 代码，讲清编程 agent 的核心：程序、模型和三个工具怎样在一个循环里配合，完成读文件和改文件。",
+          "summary": "编程 agent 没有那么神秘。用不到 200 行 Python，就能写出一个会读文件、会改文件的 agent。",
           "slides": "https://docs.google.com/presentation/d/1uztIhjHAG6O_9QOD1N_3wdhwhABml1fANXEN2dGwdbg/edit",
           "dir": "lecture01"
         },
@@ -21,7 +21,7 @@
           "n": 2,
           "date": "9 月 24 日",
           "title": "拆开一个真实的编程 agent",
-          "summary": "截下 Claude Code 发给模型的请求，逐块看工具列表、系统提示词和配置文件，再看计划模式、技能、子 agent 和压缩怎样工作。",
+          "summary": "把 Claude Code 发给模型的请求截下来，看看里面到底写了什么，它和 200 行的版本差在哪里。",
           "slides": "https://docs.google.com/presentation/d/1RZu-p18Qybbgm8WVP2RH04ESc4Bn377B-T9j5-TBFdQ/edit",
           "dir": "lecture02",
           "transcript": "https://themodernsoftware.dev/materials/9-24-26-transcript.txt"
@@ -34,8 +34,8 @@
         {
           "n": 3,
           "date": "9 月 29 日",
-          "title": "用 RePPIT 做规格驱动开发",
-          "summary": "在大而陌生的代码库里做复杂功能，怎样用研究、提方案、计划、实现、测试五步把任务交给 agent，哪些任务值得这样做。",
+          "title": "先写方案，再写代码",
+          "summary": "代码库很大、功能又复杂的时候，怎样分五步把任务交给 agent。这套步骤叫 RePPIT。",
           "slides": "https://docs.google.com/presentation/d/17brqoQQZHF3K82WgYaV6urAV3Q7iIwyGUBYRvSuY8QY/edit",
           "dir": "lecture03",
           "transcript": "https://themodernsoftware.dev/materials/9-29-26-transcript.txt"
@@ -44,7 +44,7 @@
           "n": 4,
           "date": "10 月 1 日",
           "title": "用 MCP 把外部工具接给 agent",
-          "summary": "MCP 怎样把外部工具接给 agent，一次工具调用经过哪几步，工具太多时怎样设计服务器，它和 API、技能有什么区别。",
+          "summary": "MCP 省掉了哪些重复的活，用户说一句话以后发生了什么，工具太多了怎么办。",
           "slides": "https://docs.google.com/presentation/d/1q2cB1a7P4XsR0UJqE0RmtZFeggNOLdPaSnOpbBVewHA/edit",
           "dir": "lecture04",
           "transcript": "https://themodernsoftware.dev/materials/10-1-26-transcript.txt"
@@ -58,7 +58,7 @@
           "n": 5,
           "date": "10 月 6 日",
           "title": "agent 的技能：分类和写法",
-          "summary": "技能是什么、有哪四类，用课程公开的真实技能文件作例子，并说明怎样写出一个会被触发、用起来可靠的技能。",
+          "summary": "把常做的事写成技能，agent 就能照着做。技能有哪四类，怎样写才能在该用的时候用上。",
           "slides": "https://docs.google.com/presentation/d/15bPu5c-i8D8McTh6l7SpUPk2n9M_Y-CdDQLfyzL8RD8/edit",
           "dir": "lecture05"
         },
@@ -66,7 +66,7 @@
           "n": 6,
           "date": "10 月 8 日",
           "title": "嘉宾 Lee Robinson：一直在线的 agent 怎样工作",
-          "summary": "怎样把终端里的 agent 搬到服务器上，用云端电脑、事件唤醒、帮手 agent、缓存和记忆，让它连续工作几个月。",
+          "summary": "在终端里运行的 agent，关掉终端就停了。怎样把它搬到服务器上，让它一直工作下去。",
           "slides": "https://drive.google.com/file/d/1b8WiBk_lcB3ue-jZMLijSUMLj6SDiF6Z/view",
           "video": "https://www.youtube.com/watch?v=L1OBRtfPS34",
           "dir": "lecture06"
@@ -80,7 +80,7 @@
           "n": 7,
           "date": "10 月 13 日",
           "title": "定制自己的编程 agent",
-          "summary": "定制编程 agent 的几种办法各适合做什么，AGENTS.md 应该写什么、不写什么，以及这些内容在上下文里怎样排列。",
+          "summary": "AGENTS.md 里该写什么、不该写什么，钩子、技能和子 agent 各适合做什么。",
           "slides": "https://docs.google.com/presentation/d/152VaUifBKH4T6hxd6fCKKM9kJTSAuBmkF8zSYwuTYAo/edit",
           "dir": "lecture07"
         },
@@ -99,7 +99,7 @@
           "n": 9,
           "date": "10 月 20 日",
           "title": "把代码库准备好交给 agent",
-          "summary": "哪些问题会挡住 agent，代码库要准备好哪五样东西，怎样给就绪程度打分，以及怎样隔开在后台同时工作的几个 agent。",
+          "summary": "agent 为什么在很多代码库里干不好活，该先准备哪五样东西，怎样让几个 agent 同时干活。",
           "slides": "https://docs.google.com/presentation/d/1yCxocmUrGIN7IrC42WB6NW08PtYYFLe1ombDj3Ay6_8/edit",
           "dir": "lecture09"
         },
@@ -107,7 +107,7 @@
           "n": 10,
           "date": "10 月 22 日",
           "title": "嘉宾 Eno Reyes：能验证的事，agent 就能做成",
-          "summary": "agent 做不好多半是环境的问题。检查为什么要精确、频繁、快，Factory 怎样给代码库打分，以及先做哪六件事。",
+          "summary": "agent 做不好，问题多半出在代码库。怎样给代码库打分，一个下午可以先改哪六件事。",
           "slides": "https://drive.google.com/file/d/1Nbi1QEdiLXFBFAu1lRKkTkd85QRGpWOx/view",
           "dir": "lecture10"
         }
@@ -120,7 +120,7 @@
           "n": 11,
           "date": "10 月 27 日",
           "title": "代码评审 agent 的架构和设计",
-          "summary": "代码评审为什么成了瓶颈，怎样按风险分流、让多个 agent 分工评审再汇总，以及设计评审 agent 要考虑的五件事。",
+          "summary": "写代码变快了，评审跟不上。怎样让几个 agent 来评审代码，自己搭一套要想清楚什么。",
           "slides": "https://docs.google.com/presentation/d/1u8WYtFj0O9yc4H4JX9D4URYKhDzvrAGKLzn38DXSrak/edit",
           "dir": "lecture11"
         },
@@ -150,7 +150,7 @@
           "n": 14,
           "date": "11 月 10 日",
           "title": "后台 agent：在云端同时做很多任务",
-          "summary": "后台 agent 为什么能大幅提高效率，运行它们的平台由什么组成，多个 agent 怎样配合，人要练哪些能力。",
+          "summary": "怎样把任务交给云端的 agent，不用在旁边等。几个 agent 一起干活，怎样分工。",
           "slides": "https://docs.google.com/presentation/d/1R8Pr3RNAFQiw8mHKbXopOhxi_h9zuEeUKrJkxCZ5Fio/edit",
           "dir": "lecture14"
         },
@@ -158,7 +158,7 @@
           "n": 15,
           "date": "11 月 12 日",
           "title": "嘉宾 Rajesh Bhatia：Cloudflare 怎样搭后台 agent",
-          "summary": "Cloudflare 把 agent 从笔记本电脑搬到云端用的架构，和处理等待、崩溃、密钥、打断人这些问题的七条原则。",
+          "summary": "电脑一合上，agent 就停了。Cloudflare 怎样把它搬到云端，过程中留下了哪七条原则。",
           "slides": "https://off-the-laptop.rajesh.workers.dev",
           "dir": "lecture15"
         }
@@ -171,7 +171,7 @@
           "n": 16,
           "date": "11 月 17 日",
           "title": "软件工厂：agent 做，人来管",
-          "summary": "软件工厂由什么组成，一个任务怎样从进来走到上线，人在哪里把关，怎样衡量和改进工厂，从哪里开始搭。",
+          "summary": "一批 agent 怎样把一个任务从提出做到上线，人还要做什么，从哪里开始搭。",
           "slides": "https://docs.google.com/presentation/d/1hxlLspHQ2WOs2tZmCN3gdDi7dfbbRorxzPr65HyyE6Y/edit",
           "dir": "lecture16"
         },
@@ -190,7 +190,7 @@
           "n": 18,
           "date": "12 月 1 日",
           "title": "全公司都用 AI 编程时，怎么管",
-          "summary": "公司怎样统一管理 agent 用的模型、工具和知识，防住供应链威胁，控制 token 花费，并用指标看出钱换来了产出。",
+          "summary": "agent 能用什么由谁来管，会出什么安全问题，token 的钱怎么花才值。",
           "slides": "https://docs.google.com/presentation/d/1_IFHgkackR6CIrV-emKKN65FD-1GJxvT0fmifVgSf-8/edit",
           "dir": "lecture18"
         },
@@ -198,7 +198,7 @@
           "n": 19,
           "date": "12 月 3 日",
           "title": "软件的品味，和留给人的事",
-          "summary": "什么是软件的品味，人怎样练，基准测试量出 agent 还差多少，以后哪些问题、岗位和技能会留给工程师。",
+          "summary": "agent 写代码越来越好，还有哪些决定要人来做，哪些岗位和技能会留下来。",
           "slides": "https://docs.google.com/presentation/d/1aNInh2nx8cvw5hy3qW6Nt3RfKoiw2oIMXml9min_H5I/edit",
           "dir": "lecture19"
         }

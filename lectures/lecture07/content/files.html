@@ -1,52 +1,73 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>MCP 除了接入外部服务，还有四个好处：认证省事，更新容易，不同的客户端通用，远程服务器自带沙箱。</li>
-    <li>定制 agent 有四种办法：行为说明文件、钩子、技能、子 agent。</li>
-    <li><code>AGENTS.md</code> 每次都进入上下文，所以要短，每一行都要是这个仓库特有的，命令要能直接复制运行。</li>
-    <li>大的仓库在子目录里放各自的说明文件，根目录的文件负责指路。</li>
+    <li>MCP 除了能连外部服务，还有别的好处，比如认证省事、更新容易。</li>
+    <li>定制 agent 有四种办法：写说明文件，加钩子，写技能，用子 agent。</li>
+    <li><code>AGENTS.md</code> 每次都会进入上下文，所以要短。每一行都要讲这个仓库自己的事，命令要能直接复制来用。</li>
+    <li>仓库很大，就在各个目录里各放一份说明。</li>
   </ul>
 </section>
 
 <section class="sec" id="compare">
   <h2>API、MCP、技能的区别</h2>
   {{fig 3 |}}
-  <p>API 给开发者调用，MCP 给 agent 调用，技能教 agent 怎样完成一件事。三者的详细比较见<a href="../lecture05/writing.html#compare">第 5 讲</a>。</p>
+  <p>API 给开发者用，MCP 给 agent 用，技能教 agent 怎样做完一件事。同样的图在<a href="../lecture05/writing.html#compare">第 5 讲</a>里讲得更细。</p>
 </section>
 
 <section class="sec" id="perks">
   <h2>MCP 的另外四个好处</h2>
   {{fig 4 |}}
-  <p>除了接入外部的服务，MCP 还有四个好处：认证省事，版本管理和更新容易，可以在不同的客户端之间通用，远程的 MCP 服务器天然把能力限制在沙箱（和本机隔开的运行环境）里。</p>
+  <p>MCP 除了能连上外部的服务，还有四个好处：</p>
+  <ul>
+    <li>认证省事。</li>
+    <li>管理版本和更新都容易。</li>
+    <li>换一个客户端也照样能用。</li>
+    <li>远程的 MCP 服务器天然就在沙箱（sandbox，和本机隔开的运行环境）里，能做的事有限。</li>
+  </ul>
   <aside class="supp">
-    <p>阅读材料 <a href="https://david.coffee/i-still-prefer-mcp-over-skills">I Still Prefer MCP Over Skills</a> 解释了这四点：远程服务器常用 OAuth 登录，用户不用保管明文的密钥；服务器一更新，所有客户端立刻用上新版本；同一个服务器在电脑、手机和网页上都能用；服务器只开放规定好的接口，LLM 不会因此得到在本机执行命令的能力。作者的主张是，连接外部服务用 MCP，技能用来写知识和用法。</p>
+    <p>阅读材料 <a href="https://david.coffee/i-still-prefer-mcp-over-skills">I Still Prefer MCP Over Skills</a> 解释了为什么。远程服务器常用 OAuth 登录，用户不用自己保管明文的密钥。服务器一更新，所有客户端马上用上新版本。</p>
+    <p>同一个服务器，在电脑、手机和网页上都能用。它只开放规定好的接口，LLM 连上它，也拿不到在本机执行命令的能力。</p>
+    <p>作者主张，连外部服务用 MCP，技能用来写知识和用法。</p>
   </aside>
 </section>
 
 <section class="sec" id="why">
   <h2>为什么要定制</h2>
   {{fig 6 |}}
-  <p>要让编程 agent 发挥最大的作用，就要自己掌握整套工具的配置，可以用来定制的机制有很多种。</p>
+  <p>想让编程 agent 发挥最大的作用，就要自己掌握整套工具怎么配置。能用来定制的办法有很多种。</p>
 </section>
 
 <section class="sec" id="techniques">
   <h2>四种定制的办法</h2>
   {{fig 7 |}}
-  <p>定制 agent 有四种办法：行为说明文件（<code>CLAUDE.md</code> 或 <code>AGENTS.md</code>）、钩子、技能、子 agent。</p>
+  <p>定制 agent 有这四种办法。下面先讲说明文件，也就是 <code>CLAUDE.md</code> 或 <code>AGENTS.md</code>。钩子、技能和子 agent 放在第二部分讲。</p>
 </section>
 
 <section class="sec" id="agents-md">
   <h2>AGENTS.md 怎么写</h2>
   {{fig 8 |}}
-  <p><a href="https://agents.md/"><code>AGENTS.md</code></a> 是写给 agent 看的 README，同样的写法也适用于 <code>CLAUDE.md</code>，真实的例子有 <a href="https://github.com/vercel/next.js/blob/canary/AGENTS.md">Next.js 仓库的 <code>AGENTS.md</code></a>。结构分五部分：项目概况，也就是代码库的地图；构建和测试的命令，例如「用 maven，不用 gradle」；代码风格；测试说明；安全方面的注意事项。另外写上语言和技术栈特有的容易出错的地方，指令尽量普遍适用；代码片段很快会过时，尽量不要放；长度控制在 300 行以内。大的仓库要在各个目录里放各自的说明文件，根目录的 <code>AGENTS.md</code> 负责指路，例如写「API 网关的设计见 docs/API-GATEWAY.md」。</p>
+  <p><a href="https://agents.md/"><code>AGENTS.md</code></a> 就是写给 agent 看的 README，<code>CLAUDE.md</code> 也是一样的写法。真实的例子可以看 <a href="https://github.com/vercel/next.js/blob/canary/AGENTS.md">Next.js 仓库的那一份</a>。</p>
+  <p>里面写五样东西：</p>
+  <ul>
+    <li>项目概况：代码库里什么东西在哪里。</li>
+    <li>构建和测试用什么命令，比如「用 maven，不用 gradle」。</li>
+    <li>代码要写成什么风格。</li>
+    <li>怎样测试。</li>
+    <li>安全上要注意什么。</li>
+  </ul>
+  <p>用的语言和技术哪里容易出错，也要写上。代码片段很快会过时，尽量不要放。</p>
+  <p>写进去的指令，最好做什么任务都用得上。整个文件控制在 300 行以内。</p>
+  <p>仓库很大，就在各个目录里各放一份说明，根目录的 <code>AGENTS.md</code> 告诉 agent 该去看哪一份。比如写「API 网关的设计见 docs/API-GATEWAY.md」。</p>
   <aside class="supp">
-    <p>图上的「React 18 with Typescript, Vite NOT React」是说技术栈要写具体，<a href="https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/">GitHub 的一篇文章</a>里有几乎相同的例子：写「React 18、TypeScript、Vite 和 Tailwind CSS」，不要写「React 项目」。「普遍适用」指对这个仓库里的各种任务都用得上，见阅读材料 <a href="https://hlyr.dev/blog/writing-a-good-claude-md">Writing a Good CLAUDE.md</a>。图上说要写代码风格、长度在 300 行以内，这份阅读材料主张把代码风格交给 linter，<a href="https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more">Anthropic 的文章</a>建议 200 行以内。</p>
+    <p>图上的「React 18 with Typescript, Vite NOT React」容易看错。它是说技术栈要写具体，只写「React 项目」不够。<a href="https://github.blog/ai-and-ml/github-copilot/how-to-write-a-great-agents-md-lessons-from-over-2500-repositories/">GitHub 的一篇文章</a>里有几乎相同的例子。</p>
+    <p>有两点，别人的建议和图上不一样。阅读材料 <a href="https://hlyr.dev/blog/writing-a-good-claude-md">Writing a Good CLAUDE.md</a> 主张把代码风格交给 linter 去管。<a href="https://claude.com/resources/articles/steering-claude-code-skills-hooks-rules-subagents-and-more">Anthropic 的文章</a>建议控制在 200 行以内。</p>
   </aside>
 </section>
 
 <section class="sec" id="order">
-  <h2>多个文件的加载顺序</h2>
-  <p>不同的服务、不同团队的目录可以有各自的约定，所以会有好几个文件。<code>CLAUDE.md</code> 从根目录开始，依次加载到最近的目录，和当前工作最直接相关的指令最后被 LLM 读到。</p>
+  <h2>好几份说明文件，先读哪份</h2>
+  <p>不同的服务、不同团队的目录，约定可能不一样，所以会有好几份说明文件。</p>
+  <p><code>CLAUDE.md</code> 从根目录开始，一层一层往里加载，最近的那份排在最后。所以和手上的工作最相关的指令，是 LLM 最后读到的。</p>
 </section>
 
 <section class="sec" id="criteria">
@@ -54,10 +75,11 @@
   <p><a href="https://github.com/mihail911/modern-software-dev-assignments/tree/master/week4">第 4 周的作业说明</a>要求至少写五项：</p>
   <ul>
     <li><b>项目是什么。</b>两三句话，让 agent 知道这是什么领域。</li>
-    <li><b>架构。</b>主要的目录、程序的入口、各部分的关系。</li>
-    <li><b>命令。</b>构建、测试、lint 和运行的准确命令，能直接复制，例如 <code>pixi run pytest tests/</code>，只写「运行测试」不够。</li>
-    <li><b>约定。</b>仓库实际在用的测试写法、风格和命名。</li>
-    <li><b>边界。</b>哪些东西不能动，哪些命令或目录看着合理、其实是错的。</li>
+    <li><b>架构。</b>主要的目录有哪些，程序从哪里开始运行，各部分是什么关系。</li>
+    <li><b>命令。</b>构建、测试、lint 和运行的命令，都要能直接复制。比如写 <code>pixi run pytest tests/</code>，只写「运行测试」不够。</li>
+    <li><b>约定。</b>这个仓库里的测试怎么写，代码是什么风格，名字怎么起。</li>
+    <li><b>边界。</b>哪些东西不能动。哪些命令或目录看着合理，其实是错的。</li>
   </ul>
-  <p>每一行都要针对这个仓库。有两种内容不用写：能干的模型本来就会照做的一般建议，和 README 里已有的内容。这个文件每次都会进入上下文，长度就是代价，所以篇幅大约一页。</p>
+  <p>每一行都要讲这个仓库自己的事。能干的模型本来就会做的，README 里已经有的，都不用写。</p>
+  <p>这个文件每次都会进入上下文，越长代价越大，大约写一页就好。</p>
 </section>

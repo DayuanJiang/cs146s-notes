@@ -1,58 +1,80 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>模型在服务器上，看不到内部；harness 发出的请求可以截下来看。</li>
-    <li>一次请求里主要有三块：对话、工具定义、系统提示词。</li>
-    <li>Claude Code 大约有 40 个内置工具，MCP 服务器还会带来更多。</li>
-    <li>用户能控制的那一部分是 CLAUDE.md 或 AGENTS.md，它也会放进对话。</li>
+    <li>模型在服务器上，里面看不到，但发给它的请求可以截下来看。</li>
+    <li>一次请求里主要有三块：对话、工具的说明、系统提示词。</li>
+    <li>Claude Code 自带大约 40 个工具，接上 MCP 服务器还会更多。</li>
+    <li>用户自己能写的是 CLAUDE.md 或 AGENTS.md，它也会放进对话。</li>
   </ul>
 </section>
 
 <section class="sec" id="anatomy">
   <h2>循环外面的一层：harness</h2>
   {{fig 4 |}}
-  <p>核心的循环和第 1 讲一样，消息在用户、客户端、模型和工具之间来回传。工具把模型和真实世界连起来，让它能搜索网页、读写文件。模型是私有的，运行在服务器上，看不到内部；能看到的是包在它外面的 harness，这一讲拆的就是它。</p>
+  <p>核心还是第 1 讲的那个循环：人跟程序说话，程序去问模型，模型要用工具，程序就去执行。有了工具，模型才能搜索网页、读写文件。</p>
+  <p>真实的编程 agent 在循环外面还有很多东西，合起来叫 harness。模型是私有的，放在服务器上，里面看不到。harness 看得到，下面拆的就是它。</p>
   {{fig 5 |}}
-  <p>拆的对象是 Claude Code 搭配 <a href="https://www.anthropic.com/news/claude-opus-5-5">Opus 5.5</a>，这个模型当时刚发布大约两天。在 Anthropic 公布的成绩里，图上的六项它有五项领先，只有测业务流程的 AutomationBench 略低于 GPT-6 Astra，是 40.0% 对 41.4%。</p>
+  <p>拆的是 Claude Code，用的模型是 <a href="https://www.anthropic.com/news/claude-opus-5-5">Opus 5.5</a>，当时刚发布大约两天。</p>
+  <p>图上是 Anthropic 公布的成绩，六项里 Opus 5.5 有五项最高。只有测业务流程的 AutomationBench 输了一点，是 40.0% 对 GPT-6 Astra 的 41.4%。</p>
   {{fig 6 |}}
-  <p>harness 的设计大概是编程 agent 里最难、也最重要的问题之一，很多原则放到销售、法律、客服的 agent 上也适用。图上列了常见的八个部分：系统提示词、自定义的配置文件（AGENTS.md 等）、工具列表、计划模式、子 agent、技能、钩子、上下文压缩。</p>
+  <p>怎样设计 harness，大概是编程 agent 里最难、也最重要的问题之一。做销售、法律、客服的 agent，很多道理也一样。</p>
+  <p>图上列了八个常见的部分，后面一个一个讲。</p>
   {{fig 7 |}}
-  <p>中间是核心的循环：上下文窗口里的全部内容交给模型，模型选下一步动作，harness 执行工具，结果再回到上下文窗口。左边是送进上下文窗口的内容：系统提示词、AGENTS.md、工具列表、按需加载的技能。右边是 harness 的机制：压缩用来缩短历史，计划模式限定只用只读的工具，子 agent 在隔离的上下文里工作。</p>
+  <p>这张图说的是那些部分接在循环的哪里。先看中间：上下文窗口里的东西全部交给模型，模型决定下一步做什么，harness 去执行工具。结果放回上下文窗口，再来一遍。</p>
+  <p>左边是放进上下文窗口、给模型看的东西，比如系统提示词和 AGENTS.md。技能也在这里，不过用到时才放。</p>
+  <p>右边是 harness 的三种办法。历史太长，就压缩。进了计划模式，就只能用只读的工具。派出去的子 agent，有自己单独的上下文。</p>
 </section>
 
 <section class="sec" id="trace">
-  <h2>怎样看到 harness：截下请求</h2>
-  <p>办法是用一个代理截下 Claude Code 发出的请求和收到的回复，就像用浏览器的调试面板看网络请求。演示用的项目是一个命令行的待办事项工具。截下的请求是一个 JSON 文件，<code>messages</code> 是对话列表，<code>tools</code> 是工具定义，<code>system</code> 是系统提示词。对话列表和第 1 讲代码里的 <code>conversation</code> 是同一个东西，每条消息也有 user、assistant 这样的角色。</p>
+  <h2>怎样看到 harness：把请求截下来</h2>
+  <p>办法是用一个代理程序，把 Claude Code 发出的请求和收到的回复都截下来。这和在浏览器的调试面板里看网络请求差不多。演示用的项目，是一个命令行的待办事项工具。</p>
+  <p>截下来的请求是一个 JSON 文件，主要看三块：</p>
+  <ul>
+    <li><code>messages</code> 是对话，和第 1 讲代码里的 <code>conversation</code> 是同一个东西。每条消息也写着是谁的，比如 user 或 assistant。</li>
+    <li><code>tools</code> 是工具的说明。</li>
+    <li><code>system</code> 是系统提示词。</li>
+  </ul>
 </section>
 
 <section class="sec" id="tools">
   <h2>工具列表</h2>
   {{fig 8 |}}
-  <p>Claude Code 大约有 40 个内置工具，数量精简、能力很强，<a href="https://drive.google.com/file/d/1hWpX0oyNa_APSatFZH4-Re3MXpRNv8xb/view">课程整理的清单</a>列出了 36 个，管文件、shell、搜索、子 agent、计划、定时等。MCP（把外部工具和数据接进 agent 的协议）服务器带来的工具也在列表里，名字以 <code>mcp__</code> 开头。工具的名字、说明和完整的参数类型都会进提示词，模型靠它们判断什么时候用哪个工具，所以自己写工具时要把说明和类型写清楚。在截下的请求里，加载的每个 MCP 服务器的工具全都在，无关的内容越多，agent 越可能做不好。</p>
+  <p>Claude Code 自带大约 40 个工具，不算多，但很能干。<a href="https://drive.google.com/file/d/1hWpX0oyNa_APSatFZH4-Re3MXpRNv8xb/view">课程整理的清单</a>列出了 36 个，有的读写文件，有的跑命令，有的派子 agent。</p>
+  <p>还可以接上外面的工具，用的协议叫 MCP。这些工具也在同一个列表里，名字以 <code>mcp__</code> 开头。</p>
+  <p>工具的名字、说明和参数类型，都是提示词的一部分。模型就靠这些字，判断什么时候用哪个工具。所以自己写工具时，说明和类型要写清楚。</p>
+  <p>工具多了也有坏处。在截下来的请求里，每个 MCP 服务器的工具全都在。无关的内容越多，agent 越可能做不好。</p>
   <aside class="supp">
-    <p>图上说 MCP 工具会放进上下文，<a href="https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search">Claude Code 的文档</a>说默认是延迟加载：会话开始时只放工具名，用到时才取完整的定义。v2.1.304 之前，请求经过自己设的代理时，这个功能默认关闭，要用 <code>ENABLE_TOOL_SEARCH</code> 打开，第 1 周作业的配置里就写了这一项。</p>
+    <p><a href="https://code.claude.com/docs/en/mcp#scale-with-mcp-tool-search">Claude Code 的文档</a>说法不同：MCP 工具一开始默认只放名字，用到时才取完整的说明。</p>
+    <p>v2.1.304 之前，请求要是经过自己设的代理，这个功能默认是关的，要用 <code>ENABLE_TOOL_SEARCH</code> 打开。</p>
   </aside>
 </section>
 
 <section class="sec" id="system">
   <h2>系统提示词</h2>
   {{fig 9 |}}
-  <p>系统提示词规定 harness 的行为、限制和所处的环境，由 harness 写好，每次请求都带上，用户平时看不到。<a href="https://drive.google.com/file/d/1iABC8ZEqDrazIBxOuZkQeDXjWWhyXuw9/view">Opus 5.5 的系统提示词</a>大约 50 行，依次讲安全方面的限制、harness 的用法、记忆、环境和上下文管理，其中记忆占的篇幅最大。它比以前短得多，一两个月前还有 200 到 250 行，一种猜测是训练已经让模型学会了那些内容。下面这一句规定模型要如实汇报结果：</p>
+  <p>系统提示词告诉模型该怎样做事，有什么限制，现在在什么环境里。它由 harness 写好，每次请求都带上，用户平时看不到。</p>
+  <p><a href="https://drive.google.com/file/d/1iABC8ZEqDrazIBxOuZkQeDXjWWhyXuw9/view">Opus 5.5 的系统提示词</a>大约 50 行，讲记忆的部分最长。一两个月前还有 200 到 250 行，现在短多了。有一种猜测是，模型在训练里已经学会了那些内容。</p>
+  <p>里面有一句，要求模型如实汇报结果：</p>
   <pre class="code"><code>Report outcomes faithfully: if tests fail, say so with the output;
 if a step was skipped, say that; when something is done and verified,
 state it plainly without hedging.</code></pre>
+  <p>意思是，测试没过就说没过，还要附上输出。跳过了哪一步，也要说。做完而且检查过了，就直接说做完了。</p>
   <aside class="supp">
-    <p>文字记录里写着，系统提示词大约一个月前删掉了约 8%，这里很可能是把 80% 听错了。讲解时还说，以前有 200 到 250 行，现在大约 50 行，算下来少了 75% 到 80%。<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">Anthropic 2026 年 7 月的文章</a>也说，针对 Opus 5 和 Fable 5 这类模型删掉了 80% 以上，编程评测的成绩没有可测出的下降。</p>
+    <p>到底删了多少？<a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">Anthropic 2026 年 7 月的文章</a>说，针对 Opus 5 和 Fable 5 这类模型，删掉了 80% 以上，编程评测的成绩没有测出下降。</p>
+    <p>课程的文字记录写的是大约 8%，很可能是把 80% 听错了。从 200 到 250 行减到大约 50 行，就是少了 75% 到 80%。</p>
   </aside>
 </section>
 
 <section class="sec" id="config">
   <h2>配置文件：CLAUDE.md 和 AGENTS.md</h2>
   {{fig 10 |}}
-  <p>配置文件是用户能控制的那部分提示词。CLAUDE.md 是 Claude 专用的名字，AGENTS.md 是更通用的标准，两者作用相同。harness 把文件内容放在用户第一句话的前面，还加了<a href="https://drive.google.com/file/d/1o_mswpLvqwOvIg1oafFi01xx2NU4WkM0/view">一段说明</a>，要求模型优先照它做。通常的看法是，写上运行测试、启动服务的命令有帮助，写得太多会过度限制模型。</p>
+  <p>系统提示词由 harness 定，配置文件由用户自己写。CLAUDE.md 是 Claude 专用的名字，AGENTS.md 是更通用的标准，两个作用一样。</p>
+  <p>harness 把文件的内容放在用户第一句话的前面，还加了<a href="https://drive.google.com/file/d/1o_mswpLvqwOvIg1oafFi01xx2NU4WkM0/view">一段说明</a>，告诉模型这些要求比默认的做法优先，必须照做：</p>
   <pre class="code"><code>IMPORTANT: These instructions OVERRIDE any default behavior
 and you MUST follow them exactly as written.</code></pre>
+  <p>文件里写什么好？一般认为，写上怎样跑测试、怎样启动服务，会有帮助。写得太多，会把模型限制得太死。</p>
   <aside class="supp">
-    <p>模型不一定全部照做：<a href="https://code.claude.com/docs/en/memory">Claude Code 的文档</a>说，CLAUDE.md 是一条用户消息，模型会尽量遵守，但没有保证。Claude Code 从 v2.1.277 起也能直接读 AGENTS.md，默认只在没有 CLAUDE.md 时才读。</p>
+    <p>写了，模型也不一定全部照做。<a href="https://code.claude.com/docs/en/memory">Claude Code 的文档</a>说，CLAUDE.md 是一条用户消息，模型会尽量遵守，但没有保证。</p>
+    <p>从 v2.1.277 起，Claude Code 也能直接读 AGENTS.md，默认只在没有 CLAUDE.md 时才读。</p>
   </aside>
 </section>

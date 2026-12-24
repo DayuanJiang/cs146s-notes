@@ -1,49 +1,67 @@
 <section class="sec" id="key">
   <h2>先看结论</h2>
   <ul class="takeaways">
-    <li>把 API 的每个接口都变成一个工具，效果不好：工具太多，上下文太大，模型容易弄混。</li>
-    <li>第一种设计按结果来定工具，并把参数、说明、报错和名字都当作写给模型的 prompt。</li>
-    <li>第二种设计只提供搜索和执行两个工具，接多少个服务器都不会让上下文变大。</li>
-    <li>公司可以用一个统一的入口管理所有 MCP 服务器，集中记录日志、执行规定。</li>
-    <li>技能是可以反复使用的做事步骤，agent 需要时才加载。</li>
+    <li>把 API 的每个接口都变成一个工具，效果不好。工具太多，上下文太大，模型容易弄混。</li>
+    <li>第一种办法：让一个工具做完一整件事，名字、参数、说明和报错都当作 prompt 来写。</li>
+    <li>第二种办法：只给搜索和执行两个工具，接多少个服务器，上下文都不会变大。</li>
+    <li>公司可以设一个统一的入口，员工从这里用所有的 MCP 服务器。</li>
+    <li>技能是可以反复用的做事步骤，agent 需要时才读。</li>
   </ul>
 </section>
 
 <section class="sec" id="outcome">
-  <h2>第一种设计：按结果来定工具</h2>
+  <h2>第一种办法：一个工具做完一整件事</h2>
   {{fig 11 |}}
-  <p>MCP 服务器不能只是把 REST API 照搬过来，否则小工具太多，上下文又大又复杂，agent 还要花很多精力把它们串起来。四条做法里的第一条是按结果设计：<code>send_payment(user_email)</code> 一次就能付款，照搬接口要先查用户、再列账户、最后付款，三次都得做对，更贵、更慢，也更容易出错。另外三条是参数写明类型，不用嵌套的字典；说明文字和报错信息也是模型会读的 prompt；工具名加上服务的前缀，方便模型找到。一开始很难想得周全，常见的情况是先做了很多工具，再看模型的运行记录，把相近的合并起来。</p>
+  <p>写 MCP 服务器，不能只把 REST API 照搬过来。那样小工具太多，上下文又大又乱，agent 还要费很多力气把它们连起来。</p>
+  <p>拿付款来说。照搬接口，要先查用户，再列出账户，最后付款，三次都得做对。换成 <code>send_payment(user_email)</code>，给一个邮箱，一次就付完了，更便宜、更快，也更少出错。</p>
+  <p>图上另外三条，讲怎样让模型看懂工具：</p>
+  <ul>
+    <li>参数写明类型，不要用一层套一层的字典。</li>
+    <li>说明和报错，模型也会读，所以要当作 prompt 来写。</li>
+    <li>工具名前面加上服务的名字，模型更容易找到。</li>
+  </ul>
+  <p>一开始很难想得周全。常见的情况是先做了很多工具，再看模型实际怎样用，把差不多的合并起来。</p>
 </section>
 
 <section class="sec" id="search">
-  <h2>第二种设计：只提供搜索和执行</h2>
+  <h2>第二种办法：只给搜索和执行两个工具</h2>
   {{fig 12 |}}
-  <p>MCP 服务器越来越多时，可以在它们前面加一个服务器，只提供 <code>search</code> 和 <code>execute</code> 两个工具。agent 先用 search 找到相关的工具和定义，再用 execute 运行一段生成的代码，把几次调用串起来。上下文因此大大减少，也不受服务器数量的影响，有研究说 token 减少了 90% 以上。这种做法的一个常见名字是 code mode。</p>
+  <p>MCP 服务器越接越多怎么办？在它们前面再加一个服务器，只给模型两个工具：<code>search</code> 和 <code>execute</code>。</p>
+  <p>agent 先用 search 找到要用的工具，再用 execute 运行一段临时写的代码，把几次调用连起来做完。这种做法常叫 code mode。</p>
+  <p>这样一来，放进上下文的东西少了很多，有研究说 token 减少了 90% 以上。接多少个服务器，也都是这两个工具。</p>
   <aside class="supp">
-    <p>图上说由 execute 生成代码。下一张图的代码出自 <a href="https://blog.cloudflare.com/enterprise-mcp">Cloudflare 的一篇文章</a>，文章里的说法是代码由模型来写，execute 负责在隔离的环境里运行它。文章给的例子是 52 个工具的定义从大约 9,400 token 减到大约 600，少了 94%，算的只是工具定义占的部分。</p>
+    <p>图上说代码由 execute 生成。下一张图的代码出自 <a href="https://blog.cloudflare.com/enterprise-mcp">Cloudflare 的一篇文章</a>，文章的说法是模型来写代码，execute 负责在隔开的环境里运行它。</p>
+    <p>文章举的例子有 52 个工具，光是说明就要大约 9,400 token，改完大约 600，少了 94%。这里算的只是工具说明的部分。</p>
   </aside>
   {{fig 13 |}}
-  <p>任务是找到一张 Jira 工单，用 Google Drive 里的内容更新它。第一段代码从所有工具里挑出名字带 jira 或 drive 的，返回它们的名字和参数名，这里靠的是关键词，也可以换成按意思搜索。第二段代码先搜到工单，再读出文件，最后把文件内容接在工单描述的后面。两段代码都是针对这个请求临时生成的，在模型之外运行，所以整套工具的定义从来没有进入上下文。</p>
+  <p>看一个具体的任务：找到一张 Jira 工单，把 Google Drive 里的内容加进去。</p>
+  <p>第一段代码找工具，把名字里带 jira 或 drive 的挑出来。这里靠的是关键词，也可以换成按意思来找。</p>
+  <p>第二段代码做事：搜到工单，读出文件，把文件内容接在工单描述的后面。</p>
+  <p>两段代码都是为这个要求临时写的，在模型之外运行。所以整套工具的说明，从来没有进过上下文。</p>
 </section>
 
 <section class="sec" id="portal">
   <h2>公司怎样统一管理 MCP 服务器</h2>
   {{fig 14 |}}
-  <p>在这个架构里，员工的 MCP 客户端只连一个入口（MCP server portal），就能看到自己有权使用的全部服务器，包括公司内部的和第三方的。从入口出去有两条路：一条经过远程 MCP 服务器，到 ClickHouse、Snowflake 这样的内部服务；另一条直接到 Slack、GitHub 这样的外部公司的 MCP 服务器。这个入口还统一记录日志、执行规定，并设有防止数据泄露的检查。</p>
+  <p>员工的 MCP 客户端只连一个入口，就能看到自己有权用的全部服务器，公司内部的和外面的都有。图上叫它 MCP server portal。</p>
+  <p>从入口出去有两条路。要用 Snowflake 这样的内部服务，先经过远程 MCP 服务器。要用 Slack、GitHub 这样的外部服务，直接连对方的 MCP 服务器。</p>
+  <p>这个入口还统一记日志、执行公司的规定，也会检查有没有泄露数据。</p>
   <aside class="supp">
-    <p>图里的 ZTNA（Access）是 Cloudflare 的身份验证服务。按 <a href="https://blog.cloudflare.com/enterprise-mcp">Cloudflare 的那篇文章</a>，它负责员工的登录，并发放访问内部服务用的令牌。</p>
+    <p>图里的 ZTNA (Access) 是 Cloudflare 的身份验证服务。按 <a href="https://blog.cloudflare.com/enterprise-mcp">Cloudflare 的那篇文章</a>，它管员工的登录，也发放访问内部服务用的令牌。</p>
   </aside>
 </section>
 
 <section class="sec" id="skills">
-  <h2>技能，和 API、MCP 的区别</h2>
+  <h2>技能是什么，和 API、MCP 有什么区别</h2>
   {{fig 15 |}}
-  <p>技能是一种标准，让 agent 在需要时才加载某个领域的能力，里面可以同时有代码和提示词。常见的用途有写文档、做 PowerPoint、分析数据，<a href="https://github.com/anthropics/skills/tree/main/skills">Anthropic 公开的技能</a>里还有更多。</p>
+  <p>技能把某一类事情怎么做写成文件，写法有统一的标准。里面可以有 prompt，也可以有代码，agent 需要时才读。</p>
+  <p>常见的用途有写文档、做 PowerPoint、分析数据。<a href="https://github.com/anthropics/skills/tree/main/skills">Anthropic 公开的技能</a>里还有更多。</p>
   <aside class="supp">
-    <p>按 <a href="https://agentskills.io/home">Agent Skills 标准的说明</a>，agent 启动时只读每个技能的名字和描述，任务和描述对得上时，才把完整的 SKILL.md 读进上下文。</p>
+    <p>agent 怎么知道什么时候该读？按 <a href="https://agentskills.io/home">Agent Skills 标准的说明</a>，它启动时只读每个技能的名字和描述。任务和描述对得上，才去读完整的 SKILL.md。</p>
   </aside>
   {{fig 16 |}}
-  <p>图上是一个技能文件的写法，用的是 Markdown：开头写名字和描述，描述要说清它做什么、什么时候用，正文写详细的指令。课程公开的 <a href="https://drive.google.com/file/d/1Xq8Iv341zoMSukZ2KUBpnU-h9F5aJXDX/view">implement</a> 技能是一个很短的例子，描述里先说按计划文件写代码，再说用户要求执行计划时使用，正文只有一句话。</p>
+  <p>技能文件用 Markdown 写。开头是名字和描述，描述要说清它做什么、什么时候用。后面的正文写详细的步骤。</p>
+  <p>课程公开的 <a href="https://drive.google.com/file/d/1Xq8Iv341zoMSukZ2KUBpnU-h9F5aJXDX/view">implement</a> 技能很短，正文只有一句话：</p>
   <pre class="code"><code>---
 name: implement
 description: Implements the plan described in a plan markdown file. Use when the user asks to implement a plan, execute a plan file, or invokes /implement.
@@ -52,8 +70,13 @@ disable-model-invocation: true
 
 Implement the plan described in /path/to/plan_md.</code></pre>
   <aside class="supp">
-    <p>按 <a href="https://code.claude.com/docs/en/skills">Claude Code 的文档</a>，<code>disable-model-invocation: true</code> 这一行让模型不能自己调用这个技能，只有用户输入 <code>/implement</code> 才会运行。</p>
+    <p>有了 <code>disable-model-invocation: true</code> 这一行，模型就不能自己调用这个技能。按 <a href="https://code.claude.com/docs/en/skills">Claude Code 的文档</a>，用户输入 <code>/implement</code> 才会运行。</p>
   </aside>
   {{fig 17 |}}
-  <p>三者的使用者和用途不同。API 是给开发者调用的接口，认证、重试、分页、检查输入都由开发者决定。MCP 是服务器提供给模型的工具定义，模型用统一的方式调用，是接触外部资源、数据和服务的主要途径。技能教 agent 怎样完成一件事，常常要用到好几个工具，相当于一套可以重复的步骤。</p>
+  <p>三样东西，给谁用、用来做什么都不一样：</p>
+  <ul>
+    <li><b>API</b> 是给开发者调用的。怎样登录、失败了要不要重试，都由开发者决定。</li>
+    <li><b>MCP</b> 是给模型用的。服务器列出工具，模型用统一的方式调用，主要靠它接触外部的数据和服务。</li>
+    <li><b>技能</b>教 agent 怎样做完一件事，常常要用到好几个工具，相当于一套可以重复的步骤。</li>
+  </ul>
 </section>
